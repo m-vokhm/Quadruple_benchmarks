@@ -76,6 +76,10 @@ https://m-vokhm.github.io/Quadruple/src/main/javadoc/com/mvohm/quadruple/Quadrup
 Версия зависимости задаётся свойством (`-Dquadruple.version=…`); сравниваемые версии ставятся в `~/.m2` через
 `mvn install` в проекте Quadruple (1.2.1 — из тега `v1.2.1`, рабочая версия рефакторинга — например 1.2.2-SNAPSHOT).
 Одна и та же сборка бенчмарков, одна машина, одинаковые параметры JMH; результаты сохранять (`-rf json`) для сравнения.
+Сравнение двух прогонов — `CompareResults` (медианы по форкам, порог 2 %; `SLOWER`/`faster` — диапазоны форков
+не перекрываются, `?` — перекрываются, перепроверить 10 форками; `ALLOC` — если оба прогона с `-prof gc`):
+`java -cp target/benchmarks-1.2.1.jar com.mvohm.quadruple.quadruple_benchmark.CompareResults <base.json> <cand.json>`.
+Ничего ценного не класть в `target/` — `mvn clean` его стирает.
 Результаты — в `results/` (в git): `<версия>_<дата>.json` (JMH) и `<версия>_<дата>.env.txt` (машина, JDK, профиль питания).
 Базовый замер 1.2.1: `results/1.2.1_2026-11-28.json` (AMD Ryzen 7 170, JDK 21.0.13 BellSoft, профиль «balanced», 35 мин).
 

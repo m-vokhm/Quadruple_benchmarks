@@ -63,6 +63,12 @@ THE POSSIBILITY OF SUCH DAMAGE.
       <scope>provided</scope>
     </dependency>
     <dependency>
+      <!-- For CompareResults, reading JMH JSON results -->
+      <groupId>com.google.code.gson</groupId>
+      <artifactId>gson</artifactId>
+      <version>2.11.0</version>
+    </dependency>
+    <dependency>
       <groupId>com.mvohm.quadruple</groupId>
       <artifactId>Quadruple</artifactId>
       <version>${quadruple.version}</version>
