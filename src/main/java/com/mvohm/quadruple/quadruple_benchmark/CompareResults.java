@@ -128,8 +128,11 @@ public final class CompareResults {
 
   private static Result parseResult(JsonObject json) {
     final String fullName = json.get("benchmark").getAsString();
+    // Drop the package: keep the name from the first class name on (e.g. LargeArrayBench.Size4M.add_instance)
     final String[] parts = fullName.split("\\.");
-    String key = parts[parts.length - 2] + "." + parts[parts.length - 1];   // Class.method
+    int first = 0;
+    while (first < parts.length - 2 && !Character.isUpperCase(parts[first].charAt(0))) first++;
+    String key = String.join(".", Arrays.copyOfRange(parts, first, parts.length));
     if (json.has("params")) {
       key += json.getAsJsonObject("params").entrySet().stream()
           .map(e -> e.getKey() + "=" + e.getValue().getAsString())

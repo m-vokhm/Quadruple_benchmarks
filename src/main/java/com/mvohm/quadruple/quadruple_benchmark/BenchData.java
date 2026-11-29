@@ -1,7 +1,9 @@
 package com.mvohm.quadruple.quadruple_benchmark;
 
 import java.math.BigDecimal;
+import java.util.Arrays;
 import java.util.Random;
+import java.util.stream.IntStream;
 
 import com.mvohm.quadruple.Quadruple;
 
@@ -93,6 +95,37 @@ public final class BenchData {
       }
     }
     return new Operands(first, second);
+  }
+
+  /** The size of the chunks of {@link #largeNormalOperands(int)}, each generated with its own seed. */
+  private static final int LARGE_CHUNK = 4096;
+  private static final long SEED_LARGE = SEED + 1000;
+
+  /**
+   * Generates {@code size} operand pairs with the same distribution as {@link DataSet#NORMAL}, in parallel,
+   * for the large-array benchmarks. The array is divided into chunks, each generated with its own fixed seed,
+   * so the result is reproducible and depends only on {@code size}, regardless of the number of threads.
+   * (The values differ from those of {@code operands(NORMAL, size)}, which is kept unchanged
+   * to keep the data of the other benchmarks.)
+   */
+  public static Operands largeNormalOperands(int size) {
+    final Quadruple[] first = new Quadruple[size], second = new Quadruple[size];
+    IntStream.range(0, (size + LARGE_CHUNK - 1) / LARGE_CHUNK).parallel().forEach(chunk -> {
+      final Random rand = new Random(SEED_LARGE + chunk);
+      final int end = Math.min(size, (chunk + 1) * LARGE_CHUNK);
+      for (int i = chunk * LARGE_CHUNK; i < end; i++) {
+        first[i]  = randomNormal(rand, randomExponent(rand, -NORMAL_EXP_RANGE, NORMAL_EXP_RANGE));
+        second[i] = randomNormal(rand, randomExponent(rand, -NORMAL_EXP_RANGE, NORMAL_EXP_RANGE));
+      }
+    });
+    return new Operands(first, second);
+  }
+
+  /** The same as {@link #toBigDecimals(Quadruple[])}, but in parallel, for large arrays. */
+  public static BigDecimal[] toBigDecimalsParallel(Quadruple[] values) {
+    final BigDecimal[] result = new BigDecimal[values.length];
+    Arrays.parallelSetAll(result, i -> values[i].bigDecimalValue());
+    return result;
   }
 
   // Distinct seeds for the source values of conversions, so that each array is independent of the others
