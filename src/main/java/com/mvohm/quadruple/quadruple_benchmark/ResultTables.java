@@ -37,7 +37,8 @@ import com.google.gson.JsonParser;
  * </ul>
  * The {@code .md} files are Markdown tables for reading, the {@code .tsv} files contain the same tables with
  * tab-separated columns (each number in a separate column) to be pasted into a spreadsheet.
- * If there is a file {@code <name>.env.txt} with the description of the machine, it is included into the headers.
+ * The description of the machine from {@code <name>.env.txt} or from the beginning of {@code <name>.log}
+ * (see {@link RunBenchmarks}) is included into the headers.
  *
  * <p>The value of a benchmark is the <b>median over forks</b> of the mean times of the forks;
  * {@code ±} is the half-range {@code (max - min) / 2} of the fork means. A fork whose mean differs from the median
@@ -68,8 +69,7 @@ public final class ResultTables {
   public static List<Path> process(Path jsonFile) throws IOException {
     final String name = jsonFile.getFileName().toString().replaceFirst("\\.json$", "");
     final Path dir = jsonFile.toAbsolutePath().getParent();
-    final Path envFile = dir.resolve(name + ".env.txt");
-    final List<String> env = Files.exists(envFile) ? Files.readAllLines(envFile) : List.of();
+    final List<String> env = environment(dir, name);
     final Runs runs = Runs.load(jsonFile);
 
     final List<Path> written = new ArrayList<>();
@@ -84,6 +84,22 @@ public final class ResultTables {
       System.out.println("Written " + path);
     }
     return written;
+  }
+
+  /**
+   * The description of the machine: {@code <name>.env.txt}, or the beginning of {@code <name>.log}
+   * as written by {@link RunBenchmarks}, or nothing.
+   */
+  private static List<String> environment(Path dir, String name) throws IOException {
+    final Path envFile = dir.resolve(name + ".env.txt"), log = dir.resolve(name + ".log");
+    if (Files.exists(envFile)) return Files.readAllLines(envFile);
+    if (Files.exists(log))
+      try (var lines = Files.lines(log)) {
+        final List<String> head = lines.limit(200).toList();
+        final int end = head.indexOf(RunBenchmarks.ENV_SEPARATOR);
+        if (end > 0) return head.subList(0, end);
+      }
+    return List.of();
   }
 
   // ==== The data ===================================================================================================

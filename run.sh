@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+#
+# Runs the benchmarks and saves the log, the results and the tables into results/<YYYY_MM_DD>/
+# (see RunBenchmarks).
+#
+# Usage: ./run.sh [-Q <Quadruple version>] [JMH options and benchmark names]
+#   -Q  the version of Quadruple to test (must be in the local Maven repository);
+#       by default, the version set in pom.xml. The jar for it is built if it does not exist.
+# Examples:
+#   ./run.sh                                       all the benchmarks
+#   ./run.sh -prof gc ParseBench                   parsing only, with the allocation profiler
+#   ./run.sh -Q 1.2.2-SNAPSHOT                     all the benchmarks with Quadruple 1.2.2-SNAPSHOT
+#   ./run.sh LargeArrayBench -e Size16M -prof gc \
+#            -prof com.mvohm.quadruple.quadruple_benchmark.CpuTimeProfiler
+
+set -euo pipefail
+cd "$(dirname "$0")"
+
+version=$(sed -n 's:.*<quadruple.version>\(.*\)</quadruple.version>.*:\1:p' pom.xml | head -1)
+if [[ "${1:-}" == "-Q" ]]; then
+  version=$2
+  shift 2
+fi
+
+jar="target/benchmarks-$version.jar"
+if [[ ! -f "$jar" ]]; then
+  echo "Building $jar"
+  mvn -q package -Dquadruple.version="$version"
+fi
+
+exec java -cp "$jar" com.mvohm.quadruple.quadruple_benchmark.RunBenchmarks "$@"
