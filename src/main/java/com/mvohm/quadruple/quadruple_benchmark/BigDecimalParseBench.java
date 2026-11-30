@@ -38,7 +38,7 @@ public class BigDecimalParseBench {
 
   private static final MathContext MC_38 = new MathContext(38, RoundingMode.HALF_EVEN);
 
-  @Param({"SHORT", "FULL", "LONG", "BIG_EXP", "SUBNORMAL", "INTEGER"})
+  @Param({"SHORT", "FULL", "LONG", "BIG_EXP", "SUBNORMAL", "INTEGER", "DIGITS_20", "DIGITS_80"})
   private StringSet stringSet;
 
   private String[] strings;

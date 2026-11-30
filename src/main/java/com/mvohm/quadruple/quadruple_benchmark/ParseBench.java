@@ -36,7 +36,7 @@ public class ParseBench {
 
   static final int SIZE = QuadArithmeticBench.SIZE;
 
-  @Param({"SHORT", "FULL", "LONG", "BIG_EXP", "SUBNORMAL", "INTEGER", "SPECIAL"})
+  @Param({"SHORT", "FULL", "LONG", "BIG_EXP", "SUBNORMAL", "INTEGER", "SPECIAL", "DIGITS_20", "DIGITS_80"})
   private StringSet stringSet;
 
   private String[] strings;

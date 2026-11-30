@@ -17,7 +17,10 @@ public final class ParseData {
   public enum StringSet {
     /** Typical user input: 1..9 significant digits, e.g. {@code 123.45}, {@code -0.001}, {@code 6.02e23}. */
     SHORT,
-    /** 40 significant digits in the {@code toString()} format, e.g. {@code -1.234...e-17}; exponents -40..40. */
+    /**
+     * 40 significant digits in the {@code toString()} format, e.g. {@code -1.234...e-17}; exponents -40..40.
+     * Also the middle one of the three mantissa lengths, with {@link #DIGITS_20} and {@link #DIGITS_80}.
+     */
     FULL,
     /** 60..100 significant digits (more than the precision, require rounding); exponents -40..40. */
     LONG,
@@ -29,6 +32,11 @@ public final class ParseData {
     INTEGER,
     /** Designations of special values and zeros, e.g. {@code NaN}, {@code -Infinity}, {@code MAX_VALUE}, {@code 0.0}. */
     SPECIAL,
+    /** 20 significant digits (less than the precision of {@code Quadruple}), exponents -40..40; compare with {@link #FULL}. */
+    DIGITS_20,
+    /** 80 significant digits (twice the precision, require rounding), exponents -40..40; compare with {@link #FULL}. */
+    DIGITS_80,
+    // New sets go to the end: the seed of a set depends on its ordinal, the strings of the existing sets must not change
   }
 
   /** The decimal exponent of {@code Quadruple.MAX_VALUE} is 646456993, of {@code MIN_NORMAL} is -646456993. */
@@ -56,6 +64,8 @@ public final class ParseData {
         case SUBNORMAL  -> scientific(rand, 40, SUBNORMAL_EXP10_MIN + rand.nextInt(SUBNORMAL_EXP10_MAX - SUBNORMAL_EXP10_MIN + 1));
         case INTEGER    -> sign(rand) + digits(rand, 1 + rand.nextInt(38));
         case SPECIAL    -> SPECIAL_VALUES[rand.nextInt(SPECIAL_VALUES.length)];
+        case DIGITS_20  -> scientific(rand, 20, -40 + rand.nextInt(81));
+        case DIGITS_80  -> scientific(rand, 80, -40 + rand.nextInt(81));
       };
     }
     return result;
