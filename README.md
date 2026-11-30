@@ -68,7 +68,7 @@ By default each benchmark runs in 3 forks (separate JVMs), each with 5 one-secon
 
 To save the results for later comparison:
 
-    java -jar target/benchmarks-1.2.1.jar -rf json -rff results/1.2.1_2026-11-28.json
+    java -jar target/benchmarks-1.2.1.jar -rf json -rff results/2026_11_28/1.2.1_full_1454.json
 
 ### Memory allocation
 
@@ -86,7 +86,7 @@ and 40 (one `Quadruple` instance) for the static ones.
 2. Compare:
 
        java -cp target/benchmarks-1.2.1.jar com.mvohm.quadruple.quadruple_benchmark.CompareResults \
-            results/1.2.1_2026-11-28.json results/1.2.2-SNAPSHOT_<date>.json
+            results/2026_11_28/1.2.1_full_1454.json results/<date>/1.2.2-SNAPSHOT_full_<time>.json
 
 `CompareResults` compares the **medians over forks**. Occasionally the JIT compiles the same code differently in one
 of the forks, which makes that fork several percent (rarely, several times) slower; the median is not affected
