@@ -34,7 +34,9 @@ import com.mvohm.quadruple.quadruple_benchmark.BenchData.Operands;
  * <p>The same benchmarks run on arrays of different sizes, each in its own nested class (JMH requires the number
  * of operations per invocation to be a compile-time constant): {@link Size4K} (the data fit in the CPU cache)
  * as a reference, {@link Size4M}, {@link Size8M}, {@link Size16M}. Each one has its own heap size
- * (2, 4, 8 and 16 GB). To skip some of them, use the JMH exclude option, e.g. {@code -e Size16M}.
+ * (2, 4, 8 and 16 GB). {@link Size8M_Heap6G} and {@link Size8M_Heap5G} run the 8M arrays with smaller heaps,
+ * to show the effect of a nearly full heap. To skip some of them, use the JMH exclude option,
+ * e.g. {@code -e Size16M}.
  *
  * <p>To see the load the GC puts on the other CPU cores, run with
  * {@code -prof com.mvohm.quadruple.quadruple_benchmark.CpuTimeProfiler}.
@@ -197,6 +199,22 @@ public class LargeArrayBench {
   @Warmup(iterations = 3, time = 1)
   @Measurement(iterations = 5, time = 1)
   public static class Size8M extends Base {}
+
+  // ---- The same 8M arrays with smaller heaps, to show how the cost of GC grows as the heap fills up:  ----
+  // ---- the live data of BigDecimal (~2.8 GB) take ~35 % of the 8 GB heap, ~45 % of 6 GB, ~55 % of 5 GB. ----
+  // ---- To exclude only them, use {@code -e Size8M_}; {@code -e Size8M} excludes all three.             ----
+
+  @OperationsPerInvocation(8 * M)
+  @Fork(value = 3, jvmArgsAppend = {"-Xms6g", "-Xmx6g"})
+  @Warmup(iterations = 3, time = 1)
+  @Measurement(iterations = 5, time = 1)
+  public static class Size8M_Heap6G extends Base {}
+
+  @OperationsPerInvocation(8 * M)
+  @Fork(value = 3, jvmArgsAppend = {"-Xms5g", "-Xmx5g"})
+  @Warmup(iterations = 3, time = 1)
+  @Measurement(iterations = 5, time = 1)
+  public static class Size8M_Heap5G extends Base {}
 
   /** Requires a machine with 32 GB of RAM or more; on smaller ones exclude it with {@code -e Size16M}. */
   @OperationsPerInvocation(16 * M)
