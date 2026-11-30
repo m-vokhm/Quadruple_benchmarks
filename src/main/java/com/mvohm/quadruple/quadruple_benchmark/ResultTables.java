@@ -51,7 +51,7 @@ public final class ResultTables {
   static final double OUTLIER_PERCENT = 5.0;
 
   private static final String CPU = "cpu.time.norm", CORES = "cpu.cores", PAUSE = "gc.pause.norm",
-                              ALLOC = "gc.alloc.rate.norm";
+                              ALLOC = "gc.alloc.rate.norm", FREQ = "cpu.freq", TEMP = "cpu.temp";
 
   private ResultTables() {}
 
@@ -753,7 +753,8 @@ public final class ResultTables {
       howToRead(doc, false);
       final String[] arithCols = {"Quad. instance", "Quad. static", "BigDecimal"};
       final String[] convCols = {"Quadruple", "BigDecimal"};
-      final String[][] extras = {{"Allocated, bytes/op", ALLOC}};
+      final String[][] extras = {{"Allocated, bytes/op", ALLOC}, {"CPU frequency, MHz", FREQ},
+                                 {"CPU temperature (max), °C", TEMP}};
 
       for (final String dataSet : DATA_SETS) {
         final List<RowSpec> rows = arithmeticRows(dataSet, true);
@@ -776,7 +777,8 @@ public final class ResultTables {
           forkDetails(doc, "Parsing, " + row.label(), series(convCols, row.runs()), extras);
       }
 
-      final String[][] arrayExtras = {{"Busy cores", CORES}, {"GC pauses, ns/op", PAUSE}, {"Allocated, bytes/op", ALLOC}};
+      final String[][] arrayExtras = {{"Busy cores", CORES}, {"GC pauses, ns/op", PAUSE}, {"Allocated, bytes/op", ALLOC},
+                                      {"CPU frequency, MHz", FREQ}, {"CPU temperature (max), °C", TEMP}};
       for (final Block b : blocks()) {
         doc.heading(2, String.format("Large arrays: %s elements, heap %s", b.sizeLabel(), b.heap()));
         for (final String op : ARRAY_OPS) {
