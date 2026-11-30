@@ -1,0 +1,1734 @@
+Quadruple 1.2.1 benchmarks: details
+
+Source: 1.2.1_full_1454.json
+
+Quadruple version: 1.2.1
+Date: 2026-11-28T14:54:42+02:00
+Benchmarks commit: 1d7029c
+
+CPU: AMD Ryzen 7 170 with Radeon Graphics
+CPU(s):                                  16
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+CPU(s) scaling MHz:                      43%
+CPU max MHz:                             4830.6001
+CPU min MHz:                             407.4000
+L1d cache:                               256 KiB (8 instances)
+L2 cache:                                4 MiB (8 instances)
+L3 cache:                                16 MiB (1 instance)
+
+CPU freq: driver amd-pstate-epp, governor powersave, EPP balance_performance, power profile "balanced", on AC power
+Memory: 14Gi
+OS: Ubuntu 24.04.5 LTS, kernel 7.0.0-42-generic
+
+openjdk version "21.0.13.0.3" 2026-10-24 LTS
+OpenJDK Runtime Environment (build 21.0.13.0.3+5-LTS)
+OpenJDK 64-Bit Server VM (build 21.0.13.0.3+5-LTS, mixed mode, sharing)
+
+JMH 1.37, JDK 21.0.13.0.3 (OpenJDK 64-Bit Server VM 21.0.13.0.3+5-LTS)
+
+JMH settings:
+
+- BigDecimalArithmeticBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+- ConversionBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+- ParseBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+- QuadArithmeticBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+
+How to read:
+
+- Times are in nanoseconds per operation. A value is the median of the mean times of the forks (separate runs of the JVM).
+- ± is the half-range of the fork means, (max - min) / 2: how much the value may differ from run to run.
+- A fork whose mean differs from the median by more than 5% is an outlier (e.g. the JIT compiled the code differently in that run): it is not included in ±, the value is marked with *, and the fork is listed below the table.
+
+Arithmetic, NORMAL
+
+assign (copy) (NORMAL)
+
+Fork 1
+	Quad. instance
+Iteration 1	1.21
+Iteration 2	1.21
+Iteration 3	1.21
+Iteration 4	1.21
+Iteration 5	1.21
+Mean	1.21
+Min	1.21
+Max	1.21
+
+Fork 2
+	Quad. instance
+Iteration 1	1.25
+Iteration 2	1.25
+Iteration 3	1.26
+Iteration 4	1.26
+Iteration 5	1.25
+Mean	1.25
+Min	1.25
+Max	1.26
+
+Fork 3
+	Quad. instance
+Iteration 1	1.24
+Iteration 2	1.25
+Iteration 3	1.26
+Iteration 4	1.25
+Iteration 5	1.26
+Mean	1.25
+Min	1.24
+Max	1.26
+
+All forks
+	Quad. instance
+Median of forks	1.25
+± (half-range)	0.02
+Outlier forks	
+JMH: mean	1.24
+JMH: error (99.9%)	0.02
+
+add (NORMAL)
+
+Fork 1
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	7.21	7.68	392
+Iteration 2	7.13	7.65	388
+Iteration 3	7.02	7.61	383
+Iteration 4	7.20	7.70	387
+Iteration 5	7.07	7.59	383
+Mean	7.13	7.65	387
+Min	7.02	7.59	383
+Max	7.21	7.70	392
+
+Fork 2
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	6.99	7.77	393
+Iteration 2	6.96	7.76	393
+Iteration 3	6.98	7.88	395
+Iteration 4	6.91	7.76	396
+Iteration 5	6.94	7.76	395
+Mean	6.95	7.79	394
+Min	6.91	7.76	393
+Max	6.99	7.88	396
+
+Fork 3
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	6.85	7.63	393
+Iteration 2	6.87	7.63	392
+Iteration 3	6.94	7.51	396
+Iteration 4	6.99	7.66	408
+Iteration 5	6.91	7.62	398
+Mean	6.91	7.61	397
+Min	6.85	7.51	392
+Max	6.99	7.66	408
+
+All forks
+	Quad. instance	Quad. static	BigDecimal
+Median of forks	6.95	7.65	394
+± (half-range)	0.11	0.09	5
+Outlier forks			
+JMH: mean	7.00	7.68	393
+JMH: error (99.9%)	0.12	0.10	7
+
+subtract (NORMAL)
+
+Fork 1
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	7.08	7.79	401
+Iteration 2	7.04	7.81	403
+Iteration 3	7.02	8.06	402
+Iteration 4	7.25	7.79	403
+Iteration 5	7.08	7.73	407
+Mean	7.09	7.83	403
+Min	7.02	7.73	401
+Max	7.25	8.06	407
+
+Fork 2
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	6.86	7.79	409
+Iteration 2	6.92	8.15	412
+Iteration 3	6.92	7.76	410
+Iteration 4	6.87	7.79	412
+Iteration 5	6.80	7.86	407
+Mean	6.88	7.87	410
+Min	6.80	7.76	407
+Max	6.92	8.15	412
+
+Fork 3
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	6.86	8.39	414
+Iteration 2	6.89	9.49	417
+Iteration 3	6.89	8.98	411
+Iteration 4	6.98	8.44	414
+Iteration 5	6.94	8.80	412
+Mean	6.91	8.82	413
+Min	6.86	8.39	411
+Max	6.98	9.49	417
+
+All forks
+	Quad. instance	Quad. static	BigDecimal
+Median of forks	6.91	7.87	410
+± (half-range)	0.11	0.02	5
+Outlier forks		3 (8.82)	
+JMH: mean	6.96	8.18	409
+JMH: error (99.9%)	0.12	0.58	5
+
+multiply (NORMAL)
+
+Fork 1
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	63.4	63.9	505
+Iteration 2	63.7	64.3	504
+Iteration 3	63.6	64.1	506
+Iteration 4	63.9	63.9	499
+Iteration 5	63.6	63.9	498
+Mean	63.6	64.0	502
+Min	63.4	63.9	498
+Max	63.9	64.3	506
+
+Fork 2
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	63.6	64.6	493
+Iteration 2	64.0	64.9	490
+Iteration 3	63.7	64.4	491
+Iteration 4	64.5	63.9	491
+Iteration 5	63.9	64.3	490
+Mean	63.9	64.4	491
+Min	63.6	63.9	490
+Max	64.5	64.9	493
+
+Fork 3
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	63.7	64.1	507
+Iteration 2	64.0	64.2	506
+Iteration 3	63.3	65.6	504
+Iteration 4	63.5	65.5	502
+Iteration 5	64.2	64.2	504
+Mean	63.8	64.7	505
+Min	63.3	64.1	502
+Max	64.2	65.6	507
+
+All forks
+	Quad. instance	Quad. static	BigDecimal
+Median of forks	63.8	64.4	502
+± (half-range)	0.1	0.3	7
+Outlier forks			
+JMH: mean	63.8	64.4	499
+JMH: error (99.9%)	0.3	0.6	7
+
+divide (NORMAL)
+
+Fork 1
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	99.4	98.9	433
+Iteration 2	98.4	99.0	434
+Iteration 3	97.9	99.2	433
+Iteration 4	98.9	98.8	431
+Iteration 5	98.8	99.2	432
+Mean	98.7	99.0	433
+Min	97.9	98.8	431
+Max	99.4	99.2	434
+
+Fork 2
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	97.4	100	423
+Iteration 2	97.4	100	426
+Iteration 3	97.4	101	424
+Iteration 4	97.8	101	422
+Iteration 5	98.2	101	426
+Mean	97.7	101	424
+Min	97.4	100	422
+Max	98.2	101	426
+
+Fork 3
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	98.5	100.0	419
+Iteration 2	98.5	101	420
+Iteration 3	98.1	100	419
+Iteration 4	98.8	101	420
+Iteration 5	99.2	100	419
+Mean	98.6	100	419
+Min	98.1	100.0	419
+Max	99.2	101	420
+
+All forks
+	Quad. instance	Quad. static	BigDecimal
+Median of forks	98.6	100	424
+± (half-range)	0.5	1	7
+Outlier forks			
+JMH: mean	98.3	100	425
+JMH: error (99.9%)	0.7	1	6
+
+sqrt (NORMAL)
+
+Fork 1
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	542	543	3803
+Iteration 2	543	543	3817
+Iteration 3	546	540	3803
+Iteration 4	544	544	3804
+Iteration 5	541	542	3785
+Mean	543	542	3803
+Min	541	540	3785
+Max	546	544	3817
+
+Fork 2
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	493	502	3812
+Iteration 2	501	502	3819
+Iteration 3	500	499	3830
+Iteration 4	501	498	3799
+Iteration 5	498	499	3784
+Mean	498	500	3809
+Min	493	498	3784
+Max	501	502	3830
+
+Fork 3
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	501	501	3806
+Iteration 2	501	500	3798
+Iteration 3	500	497	3806
+Iteration 4	501	499	3832
+Iteration 5	499	498	3812
+Mean	501	499	3811
+Min	499	497	3798
+Max	501	501	3832
+
+All forks
+	Quad. instance	Quad. static	BigDecimal
+Median of forks	501	500	3809
+± (half-range)	1	0	4
+Outlier forks	1 (543)	1 (542)	
+JMH: mean	514	514	3807
+JMH: error (99.9%)	23	22	15
+
+Arithmetic, WIDE_EXP
+
+assign (copy) (WIDE_EXP)
+
+Fork 1
+	Quad. instance
+Iteration 1	1.30
+Iteration 2	1.26
+Iteration 3	1.25
+Iteration 4	1.25
+Iteration 5	1.24
+Mean	1.26
+Min	1.24
+Max	1.30
+
+Fork 2
+	Quad. instance
+Iteration 1	1.32
+Iteration 2	1.39
+Iteration 3	1.34
+Iteration 4	1.31
+Iteration 5	1.38
+Mean	1.35
+Min	1.31
+Max	1.39
+
+Fork 3
+	Quad. instance
+Iteration 1	1.22
+Iteration 2	1.24
+Iteration 3	1.23
+Iteration 4	1.34
+Iteration 5	1.34
+Mean	1.27
+Min	1.22
+Max	1.34
+
+All forks
+	Quad. instance
+Median of forks	1.27
+± (half-range)	0.01
+Outlier forks	2 (1.35)
+JMH: mean	1.29
+JMH: error (99.9%)	0.06
+
+add (WIDE_EXP)
+
+Fork 1
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	4.08	5.45	291
+Iteration 2	4.13	5.60	291
+Iteration 3	4.06	5.56	291
+Iteration 4	4.07	5.52	293
+Iteration 5	4.10	5.66	302
+Mean	4.09	5.56	293
+Min	4.06	5.45	291
+Max	4.13	5.66	302
+
+Fork 2
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	4.28	5.46	293
+Iteration 2	4.05	5.50	294
+Iteration 3	4.05	5.65	293
+Iteration 4	4.05	5.61	293
+Iteration 5	4.11	5.60	293
+Mean	4.11	5.56	293
+Min	4.05	5.46	293
+Max	4.28	5.65	294
+
+Fork 3
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	4.03	5.54	298
+Iteration 2	4.13	5.51	301
+Iteration 3	4.24	5.48	298
+Iteration 4	4.17	5.50	297
+Iteration 5	4.26	5.49	298
+Mean	4.17	5.50	298
+Min	4.03	5.48	297
+Max	4.26	5.54	301
+
+All forks
+	Quad. instance	Quad. static	BigDecimal
+Median of forks	4.11	5.56	293
+± (half-range)	0.04	0.03	3
+Outlier forks			
+JMH: mean	4.12	5.54	295
+JMH: error (99.9%)	0.09	0.07	4
+
+subtract (WIDE_EXP)
+
+Fork 1
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	4.12	5.44	317
+Iteration 2	4.13	5.38	318
+Iteration 3	4.11	5.38	319
+Iteration 4	4.12	5.38	317
+Iteration 5	4.11	5.42	318
+Mean	4.12	5.40	318
+Min	4.11	5.38	317
+Max	4.13	5.44	319
+
+Fork 2
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	4.13	5.50	323
+Iteration 2	4.13	5.55	322
+Iteration 3	4.11	5.44	322
+Iteration 4	4.10	5.46	322
+Iteration 5	4.13	5.48	321
+Mean	4.12	5.49	322
+Min	4.10	5.44	321
+Max	4.13	5.55	323
+
+Fork 3
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	4.13	5.40	322
+Iteration 2	4.14	5.38	324
+Iteration 3	4.09	5.40	322
+Iteration 4	4.10	5.37	325
+Iteration 5	4.13	5.40	326
+Mean	4.12	5.39	324
+Min	4.09	5.37	322
+Max	4.14	5.40	326
+
+All forks
+	Quad. instance	Quad. static	BigDecimal
+Median of forks	4.12	5.40	322
+± (half-range)	0.00	0.05	3
+Outlier forks			
+JMH: mean	4.12	5.42	321
+JMH: error (99.9%)	0.02	0.06	3
+
+multiply (WIDE_EXP)
+
+Fork 1
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	65.3	64.4	342
+Iteration 2	64.9	64.7	343
+Iteration 3	65.2	65.7	346
+Iteration 4	65.6	65.3	345
+Iteration 5	65.2	65.6	347
+Mean	65.2	65.1	345
+Min	64.9	64.4	342
+Max	65.6	65.7	347
+
+Fork 2
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	65.2	65.7	349
+Iteration 2	65.5	66.4	347
+Iteration 3	65.1	66.7	344
+Iteration 4	65.9	66.6	345
+Iteration 5	65.6	66.5	349
+Mean	65.5	66.4	347
+Min	65.1	65.7	344
+Max	65.9	66.7	349
+
+Fork 3
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	65.2	64.9	352
+Iteration 2	65.2	64.8	354
+Iteration 3	65.1	65.2	351
+Iteration 4	65.4	65.1	352
+Iteration 5	65.2	64.9	354
+Mean	65.2	65.0	353
+Min	65.1	64.8	351
+Max	65.4	65.2	354
+
+All forks
+	Quad. instance	Quad. static	BigDecimal
+Median of forks	65.2	65.1	347
+± (half-range)	0.1	0.7	4
+Outlier forks			
+JMH: mean	65.3	65.5	348
+JMH: error (99.9%)	0.3	0.8	4
+
+divide (WIDE_EXP)
+
+Fork 1
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	98.2	98.5	296
+Iteration 2	99.3	98.9	298
+Iteration 3	98.2	98.9	298
+Iteration 4	98.5	98.6	296
+Iteration 5	98.5	98.5	297
+Mean	98.6	98.7	297
+Min	98.2	98.5	296
+Max	99.3	98.9	298
+
+Fork 2
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	98.6	98.4	292
+Iteration 2	97.9	98.3	293
+Iteration 3	98.0	98.3	294
+Iteration 4	97.7	98.7	292
+Iteration 5	97.6	97.8	292
+Mean	98.0	98.3	293
+Min	97.6	97.8	292
+Max	98.6	98.7	294
+
+Fork 3
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	96.7	98.8	292
+Iteration 2	98.0	99.0	292
+Iteration 3	97.1	98.5	293
+Iteration 4	97.3	98.2	292
+Iteration 5	97.4	97.9	293
+Mean	97.3	98.5	293
+Min	96.7	97.9	292
+Max	98.0	99.0	293
+
+All forks
+	Quad. instance	Quad. static	BigDecimal
+Median of forks	98.0	98.5	293
+± (half-range)	0.6	0.2	2
+Outlier forks			
+JMH: mean	97.9	98.5	294
+JMH: error (99.9%)	0.7	0.4	2
+
+sqrt (WIDE_EXP)
+
+Fork 1
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	500	501	2676
+Iteration 2	498	501	2673
+Iteration 3	499	500	2669
+Iteration 4	498	498	2685
+Iteration 5	497	499	2678
+Mean	498	500	2676
+Min	497	498	2669
+Max	500	501	2685
+
+Fork 2
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	498	504	2703
+Iteration 2	498	504	2720
+Iteration 3	506	504	2694
+Iteration 4	503	504	2678
+Iteration 5	494	502	2678
+Mean	500	503	2694
+Min	494	502	2678
+Max	506	504	2720
+
+Fork 3
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	498	503	2724
+Iteration 2	500	502	2721
+Iteration 3	499	500	2711
+Iteration 4	499	500	2701
+Iteration 5	499	500	2689
+Mean	499	501	2709
+Min	498	500	2689
+Max	500	503	2724
+
+All forks
+	Quad. instance	Quad. static	BigDecimal
+Median of forks	499	501	2694
+± (half-range)	1	2	16
+Outlier forks			
+JMH: mean	499	501	2693
+JMH: error (99.9%)	3	2	20
+
+Arithmetic, SUBNORMAL
+
+assign (copy) (SUBNORMAL)
+
+Fork 1
+	Quad. instance
+Iteration 1	1.24
+Iteration 2	1.30
+Iteration 3	1.25
+Iteration 4	1.24
+Iteration 5	1.24
+Mean	1.25
+Min	1.24
+Max	1.30
+
+Fork 2
+	Quad. instance
+Iteration 1	1.22
+Iteration 2	1.22
+Iteration 3	1.21
+Iteration 4	1.21
+Iteration 5	1.22
+Mean	1.22
+Min	1.21
+Max	1.22
+
+Fork 3
+	Quad. instance
+Iteration 1	1.26
+Iteration 2	1.27
+Iteration 3	1.26
+Iteration 4	1.28
+Iteration 5	1.26
+Mean	1.26
+Min	1.26
+Max	1.28
+
+All forks
+	Quad. instance
+Median of forks	1.25
+± (half-range)	0.02
+Outlier forks	
+JMH: mean	1.24
+JMH: error (99.9%)	0.03
+
+add (SUBNORMAL)
+
+Fork 1
+	Quad. instance	Quad. static
+Iteration 1	3.48	5.24
+Iteration 2	3.50	5.19
+Iteration 3	3.48	5.24
+Iteration 4	3.49	5.19
+Iteration 5	3.50	5.26
+Mean	3.49	5.23
+Min	3.48	5.19
+Max	3.50	5.26
+
+Fork 2
+	Quad. instance	Quad. static
+Iteration 1	3.60	5.24
+Iteration 2	3.61	5.17
+Iteration 3	3.48	5.14
+Iteration 4	3.47	5.16
+Iteration 5	3.47	5.19
+Mean	3.53	5.18
+Min	3.47	5.14
+Max	3.61	5.24
+
+Fork 3
+	Quad. instance	Quad. static
+Iteration 1	3.50	5.10
+Iteration 2	3.46	5.20
+Iteration 3	3.49	5.13
+Iteration 4	3.48	5.10
+Iteration 5	3.45	5.18
+Mean	3.47	5.14
+Min	3.45	5.10
+Max	3.50	5.20
+
+All forks
+	Quad. instance	Quad. static
+Median of forks	3.49	5.18
+± (half-range)	0.03	0.04
+Outlier forks		
+JMH: mean	3.50	5.18
+JMH: error (99.9%)	0.05	0.05
+
+subtract (SUBNORMAL)
+
+Fork 1
+	Quad. instance	Quad. static
+Iteration 1	3.46	5.17
+Iteration 2	3.48	5.15
+Iteration 3	3.46	5.14
+Iteration 4	3.50	5.13
+Iteration 5	3.52	5.20
+Mean	3.48	5.16
+Min	3.46	5.13
+Max	3.52	5.20
+
+Fork 2
+	Quad. instance	Quad. static
+Iteration 1	3.45	5.16
+Iteration 2	3.44	5.09
+Iteration 3	3.42	5.10
+Iteration 4	3.43	5.21
+Iteration 5	3.42	5.26
+Mean	3.43	5.16
+Min	3.42	5.09
+Max	3.45	5.26
+
+Fork 3
+	Quad. instance	Quad. static
+Iteration 1	3.46	5.30
+Iteration 2	3.48	5.27
+Iteration 3	3.47	5.26
+Iteration 4	3.46	5.41
+Iteration 5	3.45	5.38
+Mean	3.47	5.33
+Min	3.45	5.26
+Max	3.48	5.41
+
+All forks
+	Quad. instance	Quad. static
+Median of forks	3.47	5.16
+± (half-range)	0.03	0.08
+Outlier forks		
+JMH: mean	3.46	5.22
+JMH: error (99.9%)	0.03	0.10
+
+multiply (SUBNORMAL)
+
+Fork 1
+	Quad. instance	Quad. static
+Iteration 1	4.79	5.74
+Iteration 2	4.80	5.73
+Iteration 3	4.76	5.74
+Iteration 4	4.76	5.74
+Iteration 5	4.75	5.74
+Mean	4.77	5.74
+Min	4.75	5.73
+Max	4.80	5.74
+
+Fork 2
+	Quad. instance	Quad. static
+Iteration 1	4.70	5.77
+Iteration 2	4.71	5.82
+Iteration 3	4.76	5.88
+Iteration 4	4.75	5.79
+Iteration 5	4.69	5.78
+Mean	4.72	5.81
+Min	4.69	5.77
+Max	4.76	5.88
+
+Fork 3
+	Quad. instance	Quad. static
+Iteration 1	4.73	5.77
+Iteration 2	4.74	5.80
+Iteration 3	4.76	5.73
+Iteration 4	4.75	5.83
+Iteration 5	4.74	5.78
+Mean	4.74	5.78
+Min	4.73	5.73
+Max	4.76	5.83
+
+All forks
+	Quad. instance	Quad. static
+Median of forks	4.74	5.78
+± (half-range)	0.03	0.04
+Outlier forks		
+JMH: mean	4.75	5.77
+JMH: error (99.9%)	0.03	0.05
+
+divide (SUBNORMAL)
+
+Fork 1
+	Quad. instance	Quad. static
+Iteration 1	98.3	99.2
+Iteration 2	98.1	100.0
+Iteration 3	98.0	99.6
+Iteration 4	97.6	99.7
+Iteration 5	97.9	99.5
+Mean	98.0	99.6
+Min	97.6	99.2
+Max	98.3	100.0
+
+Fork 2
+	Quad. instance	Quad. static
+Iteration 1	97.0	96.2
+Iteration 2	97.4	96.1
+Iteration 3	96.6	96.0
+Iteration 4	96.9	96.0
+Iteration 5	97.7	95.8
+Mean	97.1	96.0
+Min	96.6	95.8
+Max	97.7	96.2
+
+Fork 3
+	Quad. instance	Quad. static
+Iteration 1	99.5	96.4
+Iteration 2	99.4	96.8
+Iteration 3	99.4	96.4
+Iteration 4	99.1	96.1
+Iteration 5	99.2	96.6
+Mean	99.3	96.5
+Min	99.1	96.1
+Max	99.5	96.8
+
+All forks
+	Quad. instance	Quad. static
+Median of forks	98.0	96.5
+± (half-range)	1.1	1.8
+Outlier forks		
+JMH: mean	98.1	97.4
+JMH: error (99.9%)	1.0	1.8
+
+sqrt (SUBNORMAL)
+
+Fork 1
+	Quad. instance	Quad. static
+Iteration 1	532	508
+Iteration 2	531	510
+Iteration 3	528	506
+Iteration 4	531	511
+Iteration 5	527	511
+Mean	530	509
+Min	527	506
+Max	532	511
+
+Fork 2
+	Quad. instance	Quad. static
+Iteration 1	489	511
+Iteration 2	491	510
+Iteration 3	494	511
+Iteration 4	487	507
+Iteration 5	487	513
+Mean	489	511
+Min	487	507
+Max	494	513
+
+Fork 3
+	Quad. instance	Quad. static
+Iteration 1	491	511
+Iteration 2	492	512
+Iteration 3	490	509
+Iteration 4	490	515
+Iteration 5	492	512
+Mean	491	512
+Min	490	509
+Max	492	515
+
+All forks
+	Quad. instance	Quad. static
+Median of forks	491	511
+± (half-range)	1	1
+Outlier forks	1 (530)	
+JMH: mean	503	510
+JMH: error (99.9%)	21	2
+
+Arithmetic, SUBNORMAL_MIXED
+
+assign (copy) (SUBNORMAL_MIXED)
+
+Fork 1
+	Quad. instance
+Iteration 1	1.24
+Iteration 2	1.25
+Iteration 3	1.25
+Iteration 4	1.24
+Iteration 5	1.25
+Mean	1.24
+Min	1.24
+Max	1.25
+
+Fork 2
+	Quad. instance
+Iteration 1	1.24
+Iteration 2	1.25
+Iteration 3	1.25
+Iteration 4	1.23
+Iteration 5	1.24
+Mean	1.24
+Min	1.23
+Max	1.25
+
+Fork 3
+	Quad. instance
+Iteration 1	1.26
+Iteration 2	1.25
+Iteration 3	1.26
+Iteration 4	1.27
+Iteration 5	1.25
+Mean	1.26
+Min	1.25
+Max	1.27
+
+All forks
+	Quad. instance
+Median of forks	1.24
+± (half-range)	0.01
+Outlier forks	
+JMH: mean	1.25
+JMH: error (99.9%)	0.01
+
+add (SUBNORMAL_MIXED)
+
+Fork 1
+	Quad. instance	Quad. static
+Iteration 1	3.24	5.09
+Iteration 2	3.25	5.15
+Iteration 3	3.28	5.18
+Iteration 4	3.26	5.14
+Iteration 5	3.24	5.21
+Mean	3.26	5.16
+Min	3.24	5.09
+Max	3.28	5.21
+
+Fork 2
+	Quad. instance	Quad. static
+Iteration 1	3.36	5.11
+Iteration 2	3.23	5.09
+Iteration 3	3.20	5.06
+Iteration 4	3.22	5.09
+Iteration 5	3.42	5.20
+Mean	3.29	5.11
+Min	3.20	5.06
+Max	3.42	5.20
+
+Fork 3
+	Quad. instance	Quad. static
+Iteration 1	3.21	5.23
+Iteration 2	3.33	5.21
+Iteration 3	3.51	5.13
+Iteration 4	3.23	5.21
+Iteration 5	3.32	5.19
+Mean	3.32	5.19
+Min	3.21	5.13
+Max	3.51	5.23
+
+All forks
+	Quad. instance	Quad. static
+Median of forks	3.29	5.16
+± (half-range)	0.03	0.04
+Outlier forks		
+JMH: mean	3.29	5.15
+JMH: error (99.9%)	0.09	0.06
+
+subtract (SUBNORMAL_MIXED)
+
+Fork 1
+	Quad. instance	Quad. static
+Iteration 1	3.29	5.13
+Iteration 2	3.29	5.12
+Iteration 3	3.34	5.20
+Iteration 4	3.39	5.23
+Iteration 5	3.41	5.12
+Mean	3.34	5.16
+Min	3.29	5.12
+Max	3.41	5.23
+
+Fork 2
+	Quad. instance	Quad. static
+Iteration 1	3.36	5.08
+Iteration 2	3.33	5.07
+Iteration 3	3.39	5.12
+Iteration 4	3.45	5.22
+Iteration 5	3.29	5.11
+Mean	3.37	5.12
+Min	3.29	5.07
+Max	3.45	5.22
+
+Fork 3
+	Quad. instance	Quad. static
+Iteration 1	3.30	5.01
+Iteration 2	3.30	5.06
+Iteration 3	3.29	5.07
+Iteration 4	3.28	5.05
+Iteration 5	3.33	5.05
+Mean	3.30	5.05
+Min	3.28	5.01
+Max	3.33	5.07
+
+All forks
+	Quad. instance	Quad. static
+Median of forks	3.34	5.12
+± (half-range)	0.03	0.05
+Outlier forks		
+JMH: mean	3.34	5.11
+JMH: error (99.9%)	0.06	0.07
+
+multiply (SUBNORMAL_MIXED)
+
+Fork 1
+	Quad. instance	Quad. static
+Iteration 1	72.9	71.0
+Iteration 2	72.8	71.2
+Iteration 3	72.5	71.0
+Iteration 4	72.6	70.9
+Iteration 5	73.9	71.3
+Mean	72.9	71.1
+Min	72.5	70.9
+Max	73.9	71.3
+
+Fork 2
+	Quad. instance	Quad. static
+Iteration 1	73.2	237
+Iteration 2	73.5	236
+Iteration 3	73.1	237
+Iteration 4	73.5	235
+Iteration 5	73.0	239
+Mean	73.2	237
+Min	73.0	235
+Max	73.5	239
+
+Fork 3
+	Quad. instance	Quad. static
+Iteration 1	72.5	70.7
+Iteration 2	72.8	70.7
+Iteration 3	73.5	71.0
+Iteration 4	72.9	72.6
+Iteration 5	72.6	72.4
+Mean	72.9	71.5
+Min	72.5	70.7
+Max	73.5	72.6
+
+All forks
+	Quad. instance	Quad. static
+Median of forks	72.9	71.5
+± (half-range)	0.2	0.2
+Outlier forks		2 (237)
+JMH: mean	73.0	126
+JMH: error (99.9%)	0.5	86
+
+divide (SUBNORMAL_MIXED)
+
+Fork 1
+	Quad. instance	Quad. static
+Iteration 1	105	106
+Iteration 2	106	108
+Iteration 3	105	107
+Iteration 4	106	106
+Iteration 5	105	107
+Mean	105	107
+Min	105	106
+Max	106	108
+
+Fork 2
+	Quad. instance	Quad. static
+Iteration 1	105	107
+Iteration 2	105	106
+Iteration 3	105	106
+Iteration 4	106	106
+Iteration 5	105	106
+Mean	105	106
+Min	105	106
+Max	106	107
+
+Fork 3
+	Quad. instance	Quad. static
+Iteration 1	105	107
+Iteration 2	106	107
+Iteration 3	105	107
+Iteration 4	105	106
+Iteration 5	106	107
+Mean	105	107
+Min	105	106
+Max	106	107
+
+All forks
+	Quad. instance	Quad. static
+Median of forks	105	107
+± (half-range)	0	0
+Outlier forks		
+JMH: mean	105	107
+JMH: error (99.9%)	0	1
+
+sqrt (SUBNORMAL_MIXED)
+
+Fork 1
+	Quad. instance	Quad. static
+Iteration 1	487	507
+Iteration 2	488	510
+Iteration 3	489	513
+Iteration 4	488	510
+Iteration 5	486	512
+Mean	487	510
+Min	486	507
+Max	489	513
+
+Fork 2
+	Quad. instance	Quad. static
+Iteration 1	492	513
+Iteration 2	497	513
+Iteration 3	488	513
+Iteration 4	488	509
+Iteration 5	489	506
+Mean	491	511
+Min	488	506
+Max	497	513
+
+Fork 3
+	Quad. instance	Quad. static
+Iteration 1	492	508
+Iteration 2	487	508
+Iteration 3	486	511
+Iteration 4	493	510
+Iteration 5	487	509
+Mean	489	509
+Min	486	508
+Max	493	511
+
+All forks
+	Quad. instance	Quad. static
+Median of forks	489	510
+± (half-range)	2	1
+Outlier forks		
+JMH: mean	489	510
+JMH: error (99.9%)	3	3
+
+Conversions
+
+BigDecimal counterparts: assign(long) -- BigDecimal.valueOf(long); assign(double) -- new BigDecimal(double, MathContext(38)); doubleValue(), toString() -- the same methods of BigDecimal, on values rounded to 38 digits.
+
+assign(long)
+
+Fork 1
+	Quadruple
+Iteration 1	1.12
+Iteration 2	1.12
+Iteration 3	1.12
+Iteration 4	1.12
+Iteration 5	1.12
+Mean	1.12
+Min	1.12
+Max	1.12
+
+Fork 2
+	Quadruple
+Iteration 1	1.12
+Iteration 2	1.13
+Iteration 3	1.13
+Iteration 4	1.11
+Iteration 5	1.13
+Mean	1.12
+Min	1.11
+Max	1.13
+
+Fork 3
+	Quadruple
+Iteration 1	1.11
+Iteration 2	1.14
+Iteration 3	1.11
+Iteration 4	1.11
+Iteration 5	1.11
+Mean	1.12
+Min	1.11
+Max	1.14
+
+All forks
+	Quadruple
+Median of forks	1.12
+± (half-range)	0.00
+Outlier forks	
+JMH: mean	1.12
+JMH: error (99.9%)	0.01
+
+assign(double)
+
+Fork 1
+	Quadruple
+Iteration 1	1.59
+Iteration 2	1.58
+Iteration 3	1.61
+Iteration 4	1.60
+Iteration 5	1.58
+Mean	1.59
+Min	1.58
+Max	1.61
+
+Fork 2
+	Quadruple
+Iteration 1	1.59
+Iteration 2	1.61
+Iteration 3	1.61
+Iteration 4	1.60
+Iteration 5	1.59
+Mean	1.60
+Min	1.59
+Max	1.61
+
+Fork 3
+	Quadruple
+Iteration 1	1.59
+Iteration 2	1.60
+Iteration 3	1.58
+Iteration 4	1.58
+Iteration 5	1.59
+Mean	1.59
+Min	1.58
+Max	1.60
+
+All forks
+	Quadruple
+Median of forks	1.59
+± (half-range)	0.00
+Outlier forks	
+JMH: mean	1.59
+JMH: error (99.9%)	0.01
+
+assign(double), subnormal
+
+Fork 1
+	Quadruple
+Iteration 1	1.53
+Iteration 2	1.53
+Iteration 3	1.53
+Iteration 4	1.53
+Iteration 5	1.53
+Mean	1.53
+Min	1.53
+Max	1.53
+
+Fork 2
+	Quadruple
+Iteration 1	1.51
+Iteration 2	1.51
+Iteration 3	1.49
+Iteration 4	1.50
+Iteration 5	1.50
+Mean	1.50
+Min	1.49
+Max	1.51
+
+Fork 3
+	Quadruple
+Iteration 1	1.49
+Iteration 2	1.50
+Iteration 3	1.49
+Iteration 4	1.49
+Iteration 5	1.50
+Mean	1.49
+Min	1.49
+Max	1.50
+
+All forks
+	Quadruple
+Median of forks	1.50
+± (half-range)	0.02
+Outlier forks	
+JMH: mean	1.51
+JMH: error (99.9%)	0.02
+
+assign(BigDecimal), ~100 digits
+
+Fork 1
+	Quadruple
+Iteration 1	2503
+Iteration 2	2510
+Iteration 3	2505
+Iteration 4	2503
+Iteration 5	2505
+Mean	2505
+Min	2503
+Max	2510
+
+Fork 2
+	Quadruple
+Iteration 1	2477
+Iteration 2	2467
+Iteration 3	2490
+Iteration 4	2482
+Iteration 5	2481
+Mean	2479
+Min	2467
+Max	2490
+
+Fork 3
+	Quadruple
+Iteration 1	2513
+Iteration 2	2515
+Iteration 3	2510
+Iteration 4	2526
+Iteration 5	2516
+Mean	2516
+Min	2510
+Max	2526
+
+All forks
+	Quadruple
+Median of forks	2505
+± (half-range)	18
+Outlier forks	
+JMH: mean	2500
+JMH: error (99.9%)	18
+
+assign(BigDecimal), up to 19 digits
+
+Fork 1
+	Quadruple
+Iteration 1	4166
+Iteration 2	4177
+Iteration 3	4165
+Iteration 4	4166
+Iteration 5	4178
+Mean	4170
+Min	4165
+Max	4178
+
+Fork 2
+	Quadruple
+Iteration 1	4320
+Iteration 2	4340
+Iteration 3	4305
+Iteration 4	4337
+Iteration 5	4307
+Mean	4322
+Min	4305
+Max	4340
+
+Fork 3
+	Quadruple
+Iteration 1	4313
+Iteration 2	4276
+Iteration 3	4299
+Iteration 4	4292
+Iteration 5	4294
+Mean	4295
+Min	4276
+Max	4313
+
+All forks
+	Quadruple
+Median of forks	4295
+± (half-range)	76
+Outlier forks	
+JMH: mean	4262
+JMH: error (99.9%)	74
+
+doubleValue()
+
+Fork 1
+	Quadruple
+Iteration 1	3.14
+Iteration 2	3.15
+Iteration 3	3.12
+Iteration 4	3.14
+Iteration 5	3.10
+Mean	3.13
+Min	3.10
+Max	3.15
+
+Fork 2
+	Quadruple
+Iteration 1	3.19
+Iteration 2	3.17
+Iteration 3	3.17
+Iteration 4	3.16
+Iteration 5	3.14
+Mean	3.17
+Min	3.14
+Max	3.19
+
+Fork 3
+	Quadruple
+Iteration 1	3.12
+Iteration 2	3.12
+Iteration 3	3.13
+Iteration 4	3.16
+Iteration 5	3.14
+Mean	3.13
+Min	3.12
+Max	3.16
+
+All forks
+	Quadruple
+Median of forks	3.13
+± (half-range)	0.02
+Outlier forks	
+JMH: mean	3.14
+JMH: error (99.9%)	0.02
+
+bigDecimalValue()
+
+Fork 1
+	Quadruple
+Iteration 1	4688
+Iteration 2	4688
+Iteration 3	4665
+Iteration 4	4644
+Iteration 5	4672
+Mean	4671
+Min	4644
+Max	4688
+
+Fork 2
+	Quadruple
+Iteration 1	4946
+Iteration 2	4967
+Iteration 3	4994
+Iteration 4	4961
+Iteration 5	4956
+Mean	4965
+Min	4946
+Max	4994
+
+Fork 3
+	Quadruple
+Iteration 1	4975
+Iteration 2	4970
+Iteration 3	4945
+Iteration 4	4949
+Iteration 5	4963
+Mean	4960
+Min	4945
+Max	4975
+
+All forks
+	Quadruple
+Median of forks	4960
+± (half-range)	2
+Outlier forks	1 (4671)
+JMH: mean	4865
+JMH: error (99.9%)	153
+
+toString()
+
+Fork 1
+	Quadruple
+Iteration 1	788
+Iteration 2	789
+Iteration 3	785
+Iteration 4	785
+Iteration 5	788
+Mean	787
+Min	785
+Max	789
+
+Fork 2
+	Quadruple
+Iteration 1	769
+Iteration 2	767
+Iteration 3	768
+Iteration 4	769
+Iteration 5	774
+Mean	770
+Min	767
+Max	774
+
+Fork 3
+	Quadruple
+Iteration 1	778
+Iteration 2	777
+Iteration 3	776
+Iteration 4	783
+Iteration 5	777
+Mean	778
+Min	776
+Max	783
+
+All forks
+	Quadruple
+Median of forks	778
+± (half-range)	9
+Outlier forks	
+JMH: mean	778
+JMH: error (99.9%)	8
+
+Parsing: assign(String) / new BigDecimal(String, MathContext(38))
+
+Parsing, short, 1..9 digits
+
+Fork 1
+	Quadruple
+Iteration 1	1141
+Iteration 2	1142
+Iteration 3	1142
+Iteration 4	1147
+Iteration 5	1143
+Mean	1143
+Min	1141
+Max	1147
+
+Fork 2
+	Quadruple
+Iteration 1	1130
+Iteration 2	1130
+Iteration 3	1137
+Iteration 4	1125
+Iteration 5	1123
+Mean	1129
+Min	1123
+Max	1137
+
+Fork 3
+	Quadruple
+Iteration 1	1121
+Iteration 2	1123
+Iteration 3	1122
+Iteration 4	1123
+Iteration 5	1127
+Mean	1123
+Min	1121
+Max	1127
+
+All forks
+	Quadruple
+Median of forks	1129
+± (half-range)	10
+Outlier forks	
+JMH: mean	1132
+JMH: error (99.9%)	10
+
+Parsing, 40 digits
+
+Fork 1
+	Quadruple
+Iteration 1	2674
+Iteration 2	2679
+Iteration 3	2676
+Iteration 4	2635
+Iteration 5	2648
+Mean	2662
+Min	2635
+Max	2679
+
+Fork 2
+	Quadruple
+Iteration 1	2629
+Iteration 2	2579
+Iteration 3	2603
+Iteration 4	2609
+Iteration 5	2595
+Mean	2603
+Min	2579
+Max	2629
+
+Fork 3
+	Quadruple
+Iteration 1	2540
+Iteration 2	2534
+Iteration 3	2541
+Iteration 4	2556
+Iteration 5	2646
+Mean	2563
+Min	2534
+Max	2646
+
+All forks
+	Quadruple
+Median of forks	2603
+± (half-range)	49
+Outlier forks	
+JMH: mean	2609
+JMH: error (99.9%)	54
+
+Parsing, 60..100 digits
+
+Fork 1
+	Quadruple
+Iteration 1	3661
+Iteration 2	3675
+Iteration 3	3643
+Iteration 4	3669
+Iteration 5	3694
+Mean	3668
+Min	3643
+Max	3694
+
+Fork 2
+	Quadruple
+Iteration 1	3593
+Iteration 2	3587
+Iteration 3	3582
+Iteration 4	3588
+Iteration 5	3581
+Mean	3586
+Min	3581
+Max	3593
+
+Fork 3
+	Quadruple
+Iteration 1	3679
+Iteration 2	3663
+Iteration 3	3656
+Iteration 4	3651
+Iteration 5	3671
+Mean	3664
+Min	3651
+Max	3679
+
+All forks
+	Quadruple
+Median of forks	3664
+± (half-range)	41
+Outlier forks	
+JMH: mean	3639
+JMH: error (99.9%)	44
+
+Parsing, 40 digits, big exponents
+
+Fork 1
+	Quadruple
+Iteration 1	2807
+Iteration 2	2828
+Iteration 3	2808
+Iteration 4	2806
+Iteration 5	2806
+Mean	2811
+Min	2806
+Max	2828
+
+Fork 2
+	Quadruple
+Iteration 1	2850
+Iteration 2	2864
+Iteration 3	2841
+Iteration 4	2823
+Iteration 5	2822
+Mean	2840
+Min	2822
+Max	2864
+
+Fork 3
+	Quadruple
+Iteration 1	2823
+Iteration 2	2828
+Iteration 3	2830
+Iteration 4	2836
+Iteration 5	2825
+Mean	2828
+Min	2823
+Max	2836
+
+All forks
+	Quadruple
+Median of forks	2828
+± (half-range)	14
+Outlier forks	
+JMH: mean	2826
+JMH: error (99.9%)	18
+
+Parsing, 40 digits, subnormal
+
+Fork 1
+	Quadruple
+Iteration 1	2599
+Iteration 2	2603
+Iteration 3	2596
+Iteration 4	2601
+Iteration 5	2571
+Mean	2594
+Min	2571
+Max	2603
+
+Fork 2
+	Quadruple
+Iteration 1	2594
+Iteration 2	2589
+Iteration 3	2595
+Iteration 4	2589
+Iteration 5	2587
+Mean	2591
+Min	2587
+Max	2595
+
+Fork 3
+	Quadruple
+Iteration 1	2601
+Iteration 2	2604
+Iteration 3	2617
+Iteration 4	2589
+Iteration 5	2576
+Mean	2597
+Min	2576
+Max	2617
+
+All forks
+	Quadruple
+Median of forks	2594
+± (half-range)	3
+Outlier forks	
+JMH: mean	2594
+JMH: error (99.9%)	12
+
+Parsing, integers, 1..38 digits
+
+Fork 1
+	Quadruple
+Iteration 1	1506
+Iteration 2	1502
+Iteration 3	1495
+Iteration 4	1494
+Iteration 5	1485
+Mean	1496
+Min	1485
+Max	1506
+
+Fork 2
+	Quadruple
+Iteration 1	1500
+Iteration 2	1506
+Iteration 3	1500
+Iteration 4	1514
+Iteration 5	1510
+Mean	1506
+Min	1500
+Max	1514
+
+Fork 3
+	Quadruple
+Iteration 1	1503
+Iteration 2	1499
+Iteration 3	1510
+Iteration 4	1515
+Iteration 5	1510
+Mean	1508
+Min	1499
+Max	1515
+
+All forks
+	Quadruple
+Median of forks	1506
+± (half-range)	6
+Outlier forks	
+JMH: mean	1503
+JMH: error (99.9%)	9
+
+Parsing, special values (NaN etc.)
+
+Fork 1
+	Quadruple
+Iteration 1	220
+Iteration 2	220
+Iteration 3	222
+Iteration 4	222
+Iteration 5	220
+Mean	221
+Min	220
+Max	222
+
+Fork 2
+	Quadruple
+Iteration 1	222
+Iteration 2	224
+Iteration 3	223
+Iteration 4	224
+Iteration 5	222
+Mean	223
+Min	222
+Max	224
+
+Fork 3
+	Quadruple
+Iteration 1	223
+Iteration 2	225
+Iteration 3	226
+Iteration 4	225
+Iteration 5	225
+Mean	225
+Min	223
+Max	226
+
+All forks
+	Quadruple
+Median of forks	223
+± (half-range)	2
+Outlier forks	
+JMH: mean	223
+JMH: error (99.9%)	2
+
