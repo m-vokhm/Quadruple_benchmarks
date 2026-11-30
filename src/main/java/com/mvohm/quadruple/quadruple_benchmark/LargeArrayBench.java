@@ -34,7 +34,7 @@ import com.mvohm.quadruple.quadruple_benchmark.BenchData.Operands;
  * <p>The same benchmarks run on arrays of different sizes, each in its own nested class (JMH requires the number
  * of operations per invocation to be a compile-time constant): {@link Size4K} (the data fit in the CPU cache)
  * as a reference, {@link Size4M}, {@link Size8M}, {@link Size16M}. Each one has its own heap size
- * (2, 4, 8 and 16 GB). {@link Size8M_Heap6G} and {@link Size8M_Heap5G} run the 8M arrays with smaller heaps,
+ * (2, 4, 8 and 16 GB). {@link Size8M_Heap6G}, {@link Size8M_Heap5G}, {@link Size8M_Heap4G} run the 8M arrays with smaller heaps,
  * to show the effect of a nearly full heap. To skip some of them, use the JMH exclude option,
  * e.g. {@code -e Size16M}.
  *
@@ -200,9 +200,11 @@ public class LargeArrayBench {
   @Measurement(iterations = 5, time = 1)
   public static class Size8M extends Base {}
 
-  // ---- The same 8M arrays with smaller heaps, to show how the cost of GC grows as the heap fills up:  ----
-  // ---- the live data of BigDecimal (~2.8 GB) take ~35 % of the 8 GB heap, ~45 % of 6 GB, ~55 % of 5 GB. ----
-  // ---- To exclude only them, use {@code -e Size8M_}; {@code -e Size8M} excludes all three.             ----
+  // ---- The same 8M arrays with smaller heaps, to show how the cost of GC grows as the heap fills up.
+  // ---- The live data of BigDecimal take ~3.3 GB (measured by full GCs): ~40 % of the 8 GB heap, ~55 % of 6 GB,
+  // ---- ~65 % of 5 GB, ~80 % of 4 GB. With 4 GB, G1 runs short of space: evacuation failures and a full GC
+  // ---- of ~0.4 s at every pass over the arrays.
+  // ---- To exclude only them, use {@code -e Size8M_}; {@code -e Size8M} excludes all four.
 
   @OperationsPerInvocation(8 * M)
   @Fork(value = 3, jvmArgsAppend = {"-Xms6g", "-Xmx6g"})
@@ -215,6 +217,12 @@ public class LargeArrayBench {
   @Warmup(iterations = 3, time = 1)
   @Measurement(iterations = 5, time = 1)
   public static class Size8M_Heap5G extends Base {}
+
+  @OperationsPerInvocation(8 * M)
+  @Fork(value = 3, jvmArgsAppend = {"-Xms4g", "-Xmx4g"})
+  @Warmup(iterations = 3, time = 1)
+  @Measurement(iterations = 5, time = 1)
+  public static class Size8M_Heap4G extends Base {}
 
   /** Requires a machine with 32 GB of RAM or more; on smaller ones exclude it with {@code -e Size16M}. */
   @OperationsPerInvocation(16 * M)
