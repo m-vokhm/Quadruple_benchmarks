@@ -80,19 +80,21 @@ The simplest way is the script `run.sh`, which runs JMH and saves everything abo
     ./run.sh [-Q <Quadruple version>] [JMH options] [benchmarks]
 
 `-Q` selects the version of `Quadruple` (by default the one in `pom.xml`); the jar for it is built if it does not exist.
-Everything else is passed to JMH. The same can be done from an IDE by running the class `RunBenchmarks`
-as a Java application with the JMH options as the program arguments, or from the command line:
+Everything else is passed to JMH. On Linux, the script also lets the CPU cool down between the benchmarks and reruns
+a benchmark during which the CPU slowed down (see [CPU heating and cooling](#cpu-heating-and-cooling)).
+The same can be done from an IDE by running the class `RunBenchmarks` as a Java application with the JMH options
+as the program arguments, or from the command line:
 
     java -cp target/benchmarks-1.2.1.jar com.mvohm.quadruple.quadruple_benchmark.RunBenchmarks [JMH options] [benchmarks]
 
 The JMH runner can also be used directly, `java -jar target/benchmarks-1.2.1.jar [JMH options] [benchmarks]`;
-then nothing is saved unless `-rf json -rff <file>` is given.
+then nothing is saved unless `-rf json -rff <file>` is given, and there is no cooling.
 
 ### Choosing the benchmarks
 
 | Option | Meaning | Example |
 |---|---|---|
-| *(none)* | all the benchmarks: about 2 hours; on a machine with less than 32 GB of RAM add `-e Size16M` | `./run.sh -e Size16M` |
+| *(none)* | all the benchmarks: several hours (with the cooling); on a machine with less than 32 GB of RAM add `-e Size16M` | `./run.sh -e Size16M` |
 | `<regexp>` | only the benchmarks whose full names (`package.Class.method`) contain a match of the regular expression; several can be given | `./run.sh ParseBench BigDecimalParseBench` |
 | `-e <regexp>` | exclude the matching benchmarks | `./run.sh LargeArrayBench -e Size16M -e Size8M_` |
 | `-p <param>=<values>` | run only with the given values of a parameter (comma-separated) | `./run.sh QuadArithmeticBench -p dataSet=NORMAL,WIDE_EXP` |
@@ -129,6 +131,7 @@ A quick check that everything works (the numbers are rough):
 |---|---|
 | `-prof gc` | `gc.alloc.rate.norm`: bytes allocated on the heap per operation; also the number and time of GCs |
 | `-prof com.mvohm.quadruple.quadruple_benchmark.CpuTimeProfiler` | `cpu.time.norm`: CPU time of all the threads of the JVM (including the GC) per operation, ns; `cpu.cores`: average number of busy cores; `gc.pause.norm`: time of GC pauses per operation, ns. Meant for `LargeArrayBench` |
+| `-prof com.mvohm.quadruple.quadruple_benchmark.ThermalProfiler` | `cpu.freq`: frequency of the fastest core (for a single-threaded benchmark, the frequency it ran at), averaged over the iteration, MHz; `cpu.temp`: highest CPU temperature during the iteration, °C. Linux only. Added automatically by `run.sh` when the cooling is on |
 
 The instance forms of `Quadruple` arithmetic must not allocate heap memory: with `-prof gc`, their
 `gc.alloc.rate.norm` must be 0 (40 for the static forms: one `Quadruple` instance).
@@ -150,10 +153,52 @@ For reliable numbers the machine should be idle (no browser, IDE, builds), on AC
 profile for the runs to be compared; the description of the machine, the power profile and the power supply
 are recorded in the log of each run.
 
+### CPU heating and cooling
+
+A CPU under load heats up and, at its temperature limit, lowers its frequency, so the same code runs slower.
+On a laptop this happens within seconds: on the AMD Ryzen 7 170 used for the baseline, one busy core takes the CPU
+from 59 to its limit of 92 °C in under 10 seconds; after that, the frequency depends on how hot the heatsink is,
+and it drifts from 4.6 to 4.2 GHz in a minute and a half of load. In a long run, the heatsink warms up and the later
+benchmarks run slower: a full run without cooling was on average about 3.5% slower than the baseline
+(though with profilers, i.e. not quite under the same conditions), which is comparable to the drop of the frequency
+and more than the 2% threshold of `CompareResults`. A benchmark started after the CPU had cooled down to 48 °C
+ran about 1% faster than one started at 60 °C (the idle temperature being 46 °C).
+
+The temperature under load says little (it is always at the limit); what matters is how cool the CPU, and its
+heatsink, are when a benchmark starts, and the frequency it ran at. So `RunBenchmarks` (and `run.sh`) does
+the following, on Linux, if the temperature of the CPU can be read:
+
+1. At the start, it measures the idle temperature of the CPU: waits until the temperature stops dropping.
+   It depends on the room and on the background load, so the targets below are relative to it.
+2. Each benchmark, with each combination of its parameters, runs in a JMH process of its own,
+   with `ThermalProfiler`. Before it, the CPU cools down to *idle + 5 °C* (usually from 10 to 60 seconds).
+3. If during some fork the average frequency was more than 3% lower than in the fastest fork of this benchmark,
+   the benchmark is run again after the CPU cools down to *idle + 3 °C*, and if needed once more after
+   *idle + 2 °C*. Of the attempts, the one whose slowest fork was the fastest goes into the results. After the third
+   attempt, the CPU cools down to *idle + 2 °C* again.
+4. A wait is limited to 5 minutes; if the CPU does not cool down by then (e.g. the room got warmer), the run goes on,
+   with a message.
+
+The waits (`Waiting for the CPU to cool down to ...`) and the retries (`CPU slowdown: fork 2 at 4447 MHz, ...`)
+are shown on the console and recorded in the log, with the total waiting time and the list of rerun benchmarks
+at the end. The cooling adds about a minute per benchmark, i.e. roughly doubles the time of the run.
+
+The settings are Java system properties; with `run.sh` they are given in `JAVA_OPTS`
+(in an IDE, as VM arguments of `RunBenchmarks`):
+
+| Property | Meaning |
+|---|---|
+| `-Dcooling=off` | no cooling and no retries: all the benchmarks in one JMH process, as JMH runs them |
+| `-Dcooling.idle=<°C>` | the idle temperature, instead of measuring it |
+| `-Dcooling.margins=5,3,2` | how much above the idle temperature the CPU must cool down before a benchmark, before the 2nd attempt and before the 3rd one, °C |
+| `-Dcooling.slowdown=3` | the slowdown of a fork, in % of the frequency of the fastest fork, that causes a retry |
+
+    JAVA_OPTS="-Dcooling=off" ./run.sh -f 1 -wi 2 -i 2 QuadArithmeticBench
+
 ## Comparing versions
 
 1. Run the benchmarks with both versions on the same machine, under the same conditions
-   (idle machine, same power profile), e.g. `./run.sh` and `./run.sh -Q 1.2.2-SNAPSHOT`.
+   (idle machine, same power profile, the same cooling settings), e.g. `./run.sh` and `./run.sh -Q 1.2.2-SNAPSHOT`.
 2. Compare:
 
        java -cp target/benchmarks-1.2.1.jar com.mvohm.quadruple.quadruple_benchmark.CompareResults \
@@ -175,7 +220,7 @@ Each run made by `run.sh` (or `RunBenchmarks`) is saved into `results/<YYYY_MM_D
 
 | File | Contents |
 |---|---|
-| `.log` | the description of the machine (CPU, power profile, memory, OS, JDK, commit of the benchmarks, command line), then the console output of JMH (its environment header lines are kept only where they change) |
+| `.log` | the description of the machine (CPU, power profile, memory, OS, JDK, commit of the benchmarks, command line, cooling settings), then the console output of JMH (its environment header lines are kept only where they change), with the waits for cooling and the retries |
 | `.json` | the results of JMH, for `CompareResults` and `ResultTables` |
 | `.summary.md` | compact tables: Quadruple versus `BigDecimal` (`NORMAL` data set), allocation, large arrays |
 | `.details.md` | every iteration of every fork, statistics over the forks |
