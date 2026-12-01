@@ -35,6 +35,9 @@ public class ThermalProfiler implements InternalProfiler {
 
   static final int SAMPLE_MILLIS = 100;
 
+  /** The names of the metrics. */
+  static final String FREQUENCY = "cpu.freq", TEMPERATURE = "cpu.temp";
+
   /** The hwmon drivers of CPU temperature sensors: AMD, AMD (third-party), Intel. Their temp1 is the CPU's one. */
   private static final Set<String> CPU_SENSORS = Set.of("k10temp", "zenpower", "coretemp");
 
@@ -74,9 +77,9 @@ public class ThermalProfiler implements InternalProfiler {
     }
     final List<Result> results = new ArrayList<>();
     if (freqSamples > 0)
-      results.add(new ScalarResult("cpu.freq", freqSum / freqSamples, "MHz", AggregationPolicy.AVG));
+      results.add(new ScalarResult(FREQUENCY, freqSum / freqSamples, "MHz", AggregationPolicy.AVG));
     if (!Double.isNaN(maxTemp))
-      results.add(new ScalarResult("cpu.temp", maxTemp, "°C", AggregationPolicy.MAX));
+      results.add(new ScalarResult(TEMPERATURE, maxTemp, "°C", AggregationPolicy.MAX));
     return results;
   }
 

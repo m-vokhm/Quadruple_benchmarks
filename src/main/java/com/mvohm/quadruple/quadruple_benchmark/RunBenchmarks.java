@@ -13,13 +13,22 @@ import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 /**
  * Runs the benchmarks and saves everything about the run into {@code results/<YYYY_MM_DD>/}:
@@ -38,6 +47,14 @@ import java.util.concurrent.TimeUnit;
  * The arguments are passed to JMH as they are, e.g. {@code LargeArrayBench -e Size16M -prof gc}.
  * JMH runs in a separate process with the same JVM and class path.
  * The directory for the results can be changed with {@code -Dresults.dir=<dir>}.
+ *
+ * <p><b>Cooling.</b> On a machine whose CPU slows down when hot (see {@link Cooling}), each benchmark with each
+ * combination of its parameters runs in a JMH process of its own, after the CPU has cooled down, with
+ * {@link ThermalProfiler}. If the frequency of the CPU dropped during some fork, the benchmark is run again
+ * after cooling down further (at most 3 attempts), and the attempt whose slowest fork ran at the highest
+ * frequency goes into the results. The waits and the retries are reported on the console and in the log.
+ * {@code -Dcooling=off} runs all the benchmarks in one JMH process, without cooling.
+ * The JMH options for listing ({@code -l}, {@code -lp}, {@code -h}, ...) just run JMH, without saving anything.
  */
 public final class RunBenchmarks {
 
@@ -48,58 +65,70 @@ public final class RunBenchmarks {
   /** JMH options without a value; all the others take one. */
   private static final Set<String> OPTIONS_WITHOUT_VALUE = Set.of("-h", "-l", "-lp", "-lrf", "-lprof");
 
+  /** JMH options that only list something. */
+  private static final Set<String> LISTING_OPTIONS = OPTIONS_WITHOUT_VALUE;
+
   /** Separates the description of the machine from the JMH output in the log (read by {@link ResultTables}). */
   static final String ENV_SEPARATOR = "=".repeat(100);
+
+  private static final int MAX_ATTEMPTS = 3;
+
+  /** The log, while it is open. */
+  private static PrintWriter log;
+  /** For {@link #isRepeatedHeader}. */
+  private static final Map<String, String> lastHeader = new HashMap<>();
+  /** The JMH reminder "REMEMBER: The numbers below are just data..." has been logged; skipping its repetition. */
+  private static boolean reminderLogged, skippingReminder;
+  /** The JMH process running now, to stop it if this one is stopped. */
+  private static volatile Process jmh;
 
   private RunBenchmarks() {}
 
   public static void main(String... args) throws IOException, InterruptedException {
     Locale.setDefault(Locale.ROOT);
+    if (Arrays.stream(args).anyMatch(LISTING_OPTIONS::contains))
+      System.exit(new ProcessBuilder(jmhCommand(List.of(args))).inheritIO().start().waitFor());
+    Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+      final Process p = jmh;
+      if (p != null) p.destroy();
+    }));
+
     final ZonedDateTime start = ZonedDateTime.now().truncatedTo(ChronoUnit.SECONDS);
     final String version = quadrupleVersion();
     final Path dir = Path.of(System.getProperty("results.dir", "results"),
                              start.format(DateTimeFormatter.ofPattern("yyyy_MM_dd")));
     Files.createDirectories(dir);
     final String name = version + "_" + label(args) + "_" + start.format(DateTimeFormatter.ofPattern("HHmm"));
-    final Path log = dir.resolve(name + ".log"), json = dir.resolve(name + ".json");
-    if (Files.exists(log) || Files.exists(json)) {
+    final Path logFile = dir.resolve(name + ".log"), json = dir.resolve(name + ".json");
+    if (Files.exists(logFile) || Files.exists(json)) {
       System.err.println("Results of a run with the same name already exist: " + dir.resolve(name) + ".*");
       System.exit(1);
     }
 
-    final List<String> env = environment(version, start, args);
-    final List<String> command = new ArrayList<>(List.of(
-        Path.of(System.getProperty("java.home"), "bin", "java").toString(),
-        "-cp", System.getProperty("java.class.path"), "org.openjdk.jmh.Main"));
-    command.addAll(List.of(args));
-    command.addAll(List.of("-rf", "json", "-rff", json.toString()));
+    final Cooling cooling = Cooling.create(RunBenchmarks::say);   // To the console; to the log once it is open
+    final List<String> env = environment(version, start, args, cooling);
 
     final int exitCode;
-    try (PrintWriter out = new PrintWriter(Files.newBufferedWriter(log), true)) {
+    try (PrintWriter out = new PrintWriter(Files.newBufferedWriter(logFile), true)) {
       env.forEach(out::println);
       out.println(ENV_SEPARATOR);
       env.forEach(System.out::println);
       System.out.println(ENV_SEPARATOR);
-      System.out.println("Log: " + log);
+      System.out.println("Log: " + logFile);
       System.out.println();
+      log = out;
 
-      final Process process = new ProcessBuilder(command).redirectErrorStream(true).start();
-      final Map<String, String> lastHeader = new HashMap<>();
-      try (BufferedReader reader = new BufferedReader(
-                new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
-        String line;
-        while ((line = reader.readLine()) != null) {
-          System.out.println(line);
-          if (!isRepeatedHeader(line, lastHeader)) out.println(line);
-        }
+      if (cooling == null) {
+        final List<String> jmhArgs = new ArrayList<>(List.of(args));
+        jmhArgs.addAll(List.of("-rf", "json", "-rff", json.toString()));
+        exitCode = runJmh(jmhArgs);
+      } else {
+        exitCode = runWithCooling(args, json, cooling);
       }
-      exitCode = process.waitFor();
       final Duration duration = Duration.between(start, ZonedDateTime.now());
-      final String finish = String.format("%nFinished: %s, duration %d:%02d:%02d, exit code %d",
-          ZonedDateTime.now().truncatedTo(ChronoUnit.SECONDS).toOffsetDateTime(),
-          duration.toHours(), duration.toMinutesPart(), duration.toSecondsPart(), exitCode);
-      out.println(finish);
-      System.out.println(finish);
+      say(String.format("%nFinished: %s, duration %s, exit code %d",
+          ZonedDateTime.now().truncatedTo(ChronoUnit.SECONDS).toOffsetDateTime(), hms(duration), exitCode));
+      log = null;
     }
 
     if (Files.exists(json)) {
@@ -109,14 +138,287 @@ public final class RunBenchmarks {
     System.exit(exitCode);
   }
 
+  /** Prints the line to the console and to the log. */
+  private static void say(String line) {
+    System.out.println(line);
+    if (log != null) log.println(line);
+  }
+
+  private static String hms(Duration d) {
+    return String.format("%d:%02d:%02d", d.toHours(), d.toMinutesPart(), d.toSecondsPart());
+  }
+
+  /** The command running JMH with the given arguments, with the same JVM and class path. */
+  private static List<String> jmhCommand(List<String> jmhArgs) {
+    final List<String> command = new ArrayList<>(List.of(
+        Path.of(System.getProperty("java.home"), "bin", "java").toString(),
+        "-cp", System.getProperty("java.class.path"), "org.openjdk.jmh.Main"));
+    command.addAll(jmhArgs);
+    return command;
+  }
+
+  /** Runs JMH, copying its output to the console and to the log. Returns its exit code. */
+  private static int runJmh(List<String> jmhArgs) throws IOException, InterruptedException {
+    final Process process = new ProcessBuilder(jmhCommand(jmhArgs)).redirectErrorStream(true).start();
+    jmh = process;
+    try (BufferedReader reader = new BufferedReader(
+              new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
+      String line;
+      while ((line = reader.readLine()) != null) {
+        System.out.println(line);
+        if (!isRepeatedHeader(line) && !isRepeatedReminder(line)) log.println(line);
+      }
+    }
+    final int exitCode = process.waitFor();
+    jmh = null;
+    return exitCode;
+  }
+
   /** Whether the line is a line of the JMH header describing the environment, the same as for the previous benchmark. */
-  private static boolean isRepeatedHeader(String line, Map<String, String> lastHeader) {
+  private static boolean isRepeatedHeader(String line) {
     if (!line.startsWith("# ")) return false;
     final int colon = line.indexOf(':');
     if (colon < 0) return false;
     final String key = line.substring(2, colon);
     if (!ENVIRONMENT_KEYS.contains(key)) return false;
     return line.equals(lastHeader.put(key, line));
+  }
+
+  /** Whether the line belongs to a repetition of the JMH reminder printed at the end of each JMH run. */
+  private static boolean isRepeatedReminder(String line) {
+    if (line.startsWith("REMEMBER:")) {
+      skippingReminder = reminderLogged;
+      reminderLogged = true;
+    }
+    if (!skippingReminder) return false;
+    if (line.isBlank()) skippingReminder = false;
+    return true;
+  }
+
+  // ---- Running with cooling -----------------------------------------------------------------------------------
+
+  /** A benchmark with the values of its parameters. */
+  private record Combination(String benchmark, Map<String, String> params) {
+    @Override
+    public String toString() {
+      final String shortName = benchmark.replaceFirst("^([a-z_0-9]+\\.)+", "");   // Without the package
+      return params.isEmpty() ? shortName : shortName + " " + params;
+    }
+  }
+
+  /** The arguments of the run, split up. */
+  private record Arguments(List<String> selection, List<String> options, Map<String, List<String>> params) {}
+
+  /**
+   * Runs each benchmark with each combination of its parameters in a JMH process of its own, cooling the CPU
+   * down before it and retrying it if the CPU slowed down. Writes the chosen results into {@code json}.
+   */
+  private static int runWithCooling(String[] args, Path json, Cooling cooling)
+      throws IOException, InterruptedException {
+    final Arguments arguments = splitArguments(args);
+    final List<Combination> combinations = combinations(arguments);
+    if (combinations.isEmpty()) {
+      say("No benchmarks match " + String.join(" ", arguments.selection()));
+      return 1;
+    }
+    final List<String> options = new ArrayList<>(arguments.options());
+    if (options.stream().noneMatch(o -> o.contains(ThermalProfiler.class.getSimpleName())))
+      options.addAll(List.of("-prof", ThermalProfiler.class.getName()));
+
+    final Path tmp = Files.createTempDirectory("jmh-cooling");
+    final JsonArray results = new JsonArray();
+    final List<String> retried = new ArrayList<>(), failed = new ArrayList<>();
+    int coolingLevel = 0;
+    try {
+      for (int i = 0; i < combinations.size(); i++) {
+        final Combination combination = combinations.get(i);
+        say(String.format("%n>>> [%d/%d] %s", i + 1, combinations.size(), combination));
+        cooling.coolDown(coolingLevel, coolingLevel == 0 ? "before the benchmark" : "after 3 attempts");
+        coolingLevel = 0;
+
+        final List<JsonObject> attempts = new ArrayList<>();
+        final List<double[]> frequencies = new ArrayList<>();
+        double best = Double.NaN;
+        for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+          if (attempt > 1) cooling.coolDown(attempt - 1, "before attempt " + attempt + " of " + MAX_ATTEMPTS);
+          final Path file = tmp.resolve(i + "_" + attempt + ".json");
+          final List<String> jmhArgs = new ArrayList<>(options);
+          jmhArgs.add("^" + combination.benchmark().replace(".", "\\.") + "$");
+          combination.params().forEach((k, v) -> jmhArgs.addAll(List.of("-p", k + "=" + v)));
+          jmhArgs.addAll(List.of("-rf", "json", "-rff", file.toString()));
+          final int exitCode = runJmh(jmhArgs);
+          final JsonObject result = readResult(file);
+          if (result == null) {
+            say(String.format("*** %s failed (JMH exit code %d)", combination, exitCode));
+            failed.add(combination.toString());
+            break;
+          }
+          attempts.add(result);
+          final double[] forks = forkFrequencies(result);
+          frequencies.add(forks);
+          if (forks.length == 0) break;   // No frequency: cannot tell
+          best = Double.isNaN(best) ? Arrays.stream(forks).max().getAsDouble()
+                                    : Math.max(best, Arrays.stream(forks).max().getAsDouble());
+          final List<Integer> slow = cooling.slowForks(forks, best);
+          if (slow.isEmpty()) break;
+          say(slowdownMessage(forks, slow, best)
+              + (attempt < MAX_ATTEMPTS ? "; running it again"
+                                        : "; taking the attempt whose slowest fork was the fastest"));
+          if (attempt == MAX_ATTEMPTS) coolingLevel = 2;
+        }
+        if (attempts.isEmpty()) continue;
+        int chosen = 0;
+        for (int a = 1; a < attempts.size(); a++)
+          if (min(frequencies.get(a)) > min(frequencies.get(chosen))) chosen = a;
+        results.add(attempts.get(chosen));
+        if (attempts.size() > 1) {
+          final String note = String.format("%s: %d attempts, taken attempt %d", combination, attempts.size(), chosen + 1);
+          retried.add(note);
+          say(">>> " + note);
+        }
+      }
+    } finally {
+      try (var files = Files.list(tmp)) {
+        for (final Path f : files.toList()) Files.deleteIfExists(f);
+      }
+      Files.deleteIfExists(tmp);
+    }
+
+    if (!results.isEmpty())
+      Files.writeString(json, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(results));
+    say(String.format("%nWaited for the CPU to cool down: %s in all", hms(Duration.ofSeconds(
+        Math.round(cooling.totalWaitSeconds())))));
+    say(retried.isEmpty() ? "No retries" : "Retried (the CPU slowed down):");
+    retried.forEach(r -> say("  " + r));
+    if (!failed.isEmpty()) {
+      say("Failed:");
+      failed.forEach(f -> say("  " + f));
+    }
+    return failed.isEmpty() ? 0 : 1;
+  }
+
+  /** E.g. "CPU slowdown: fork 2 at 4363 MHz, 3.4 % below the fastest fork (4520 MHz)" */
+  private static String slowdownMessage(double[] forks, List<Integer> slow, double best) {
+    final StringBuilder sb = new StringBuilder("CPU slowdown: ");
+    for (int k = 0; k < slow.size(); k++) {
+      final double f = forks[slow.get(k)];
+      sb.append(k == 0 ? "fork " : ", fork ").append(slow.get(k) + 1)
+        .append(String.format(" at %.0f MHz, %.1f %% below", f, (1 - f / best) * 100));
+    }
+    return sb.append(String.format(" the fastest fork (%.0f MHz)", best)).toString();
+  }
+
+  private static double min(double[] values) {
+    return values.length == 0 ? Double.NaN : Arrays.stream(values).min().getAsDouble();
+  }
+
+  /** The only result in the JMH JSON file, or null if there is none (the benchmark failed). */
+  private static JsonObject readResult(Path file) {
+    try {
+      final JsonArray array = JsonParser.parseString(Files.readString(file)).getAsJsonArray();
+      return array.isEmpty() ? null : array.get(0).getAsJsonObject();
+    } catch (final IOException | RuntimeException e) {
+      return null;
+    }
+  }
+
+  /** The mean CPU frequency of each fork, from {@link ThermalProfiler}; empty if not measured. */
+  private static double[] forkFrequencies(JsonObject result) {
+    final JsonObject secondary = result.getAsJsonObject("secondaryMetrics");
+    if (secondary == null || !secondary.has(ThermalProfiler.FREQUENCY)) return new double[0];
+    final JsonArray forks = secondary.getAsJsonObject(ThermalProfiler.FREQUENCY).getAsJsonArray("rawData");
+    final double[] means = new double[forks.size()];
+    for (int i = 0; i < means.length; i++) {
+      final JsonArray iterations = forks.get(i).getAsJsonArray();
+      double sum = 0;
+      for (final var v : iterations) sum += v.getAsDouble();
+      means[i] = sum / iterations.size();
+    }
+    return means;
+  }
+
+  /**
+   * Splits the arguments into the selection of benchmarks (names and {@code -e}), the values of the parameters
+   * ({@code -p}) and the other options. The JMH options for the result file are dropped.
+   */
+  private static Arguments splitArguments(String[] args) {
+    final List<String> selection = new ArrayList<>(), options = new ArrayList<>();
+    final Map<String, List<String>> params = new LinkedHashMap<>();
+    for (int i = 0; i < args.length; i++) {
+      final String arg = args[i];
+      if (!arg.startsWith("-")) {
+        selection.add(arg);
+        continue;
+      }
+      final int eq = arg.indexOf('=');
+      final String option = eq > 0 ? arg.substring(0, eq) : arg;
+      final boolean separateValue = eq < 0 && !OPTIONS_WITHOUT_VALUE.contains(arg) && i + 1 < args.length;
+      final String value = eq > 0 ? arg.substring(eq + 1) : separateValue ? args[++i] : null;
+      switch (option) {
+        case "-e" -> selection.addAll(List.of("-e", value));
+        case "-p" -> {
+          final int e = value.indexOf('=');
+          params.put(value.substring(0, e), List.of(value.substring(e + 1).split(",")));
+        }
+        case "-rf", "-rff" -> {}
+        default -> {
+          options.add(arg);
+          if (separateValue) options.add(value);
+        }
+      }
+    }
+    return new Arguments(selection, options, params);
+  }
+
+  /**
+   * The selected benchmarks with all the combinations of their parameters (the values given with {@code -p},
+   * or else all the values declared), as listed by {@code jmh -lp}.
+   */
+  private static List<Combination> combinations(Arguments arguments) throws IOException, InterruptedException {
+    final List<String> listArgs = new ArrayList<>(arguments.selection());
+    listArgs.add("-lp");
+    final Process process = new ProcessBuilder(jmhCommand(listArgs)).redirectErrorStream(true).start();
+    final List<String> lines;
+    try (BufferedReader reader = new BufferedReader(
+              new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
+      lines = reader.lines().toList();
+    }
+    if (process.waitFor() != 0) throw new IOException("Cannot list the benchmarks:\n" + String.join("\n", lines));
+
+    final Pattern paramLine = Pattern.compile("\\s+param \"(\\w+)\" = \\{(.*)}");
+    final List<Combination> combinations = new ArrayList<>();
+    String benchmark = null;
+    Map<String, List<String>> params = new LinkedHashMap<>();
+    for (final String line : lines.subList(1, lines.size())) {   // The first line is "Benchmarks:"
+      final Matcher m = paramLine.matcher(line);
+      if (m.matches()) {
+        final String param = m.group(1);
+        params.put(param, arguments.params().getOrDefault(param, List.of(m.group(2).split(",\\s*"))));
+      } else if (!line.isBlank()) {
+        if (benchmark != null) addCombinations(combinations, benchmark, params);
+        benchmark = line.trim();
+        params = new LinkedHashMap<>();
+      }
+    }
+    if (benchmark != null) addCombinations(combinations, benchmark, params);
+    return combinations;
+  }
+
+  /** Adds the combinations of the values of the parameters (the first parameter changing the slowest). */
+  private static void addCombinations(List<Combination> combinations, String benchmark,
+                                      Map<String, List<String>> params) {
+    List<Map<String, String>> partial = List.of(Map.of());
+    for (final var param : params.entrySet()) {
+      final List<Map<String, String>> next = new ArrayList<>();
+      for (final Map<String, String> p : partial)
+        for (final String value : param.getValue()) {
+          final Map<String, String> extended = new LinkedHashMap<>(p);
+          extended.put(param.getKey(), value);
+          next.add(extended);
+        }
+      partial = next;
+    }
+    for (final Map<String, String> p : partial) combinations.add(new Combination(benchmark, p));
   }
 
   /** "full" if no benchmarks are named, otherwise the names (the arguments that are not options or their values). */
@@ -152,7 +454,7 @@ public final class RunBenchmarks {
 
   // ---- The description of the environment ---------------------------------------------------------------------
 
-  private static List<String> environment(String version, ZonedDateTime start, String[] args) {
+  private static List<String> environment(String version, ZonedDateTime start, String[] args, Cooling cooling) {
     final List<String> env = new ArrayList<>();
     env.add("Quadruple version: " + version);
     env.add("Date: " + start.toOffsetDateTime());
@@ -161,6 +463,7 @@ public final class RunBenchmarks {
       env.add("Benchmarks commit: " + commit.get(0)
           + (run("git", "status", "--porcelain", "--untracked-files=no").isEmpty() ? "" : " + uncommitted changes"));
     env.add("Run: " + (args.length == 0 ? "all benchmarks" : String.join(" ", args)));
+    env.add("Cooling: " + (cooling == null ? "off (all the benchmarks in one JMH process)" : cooling.description()));
     env.add("");
 
     final List<String> lscpu = run("lscpu");
