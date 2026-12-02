@@ -754,7 +754,7 @@ public final class ResultTables {
       final String[] arithCols = {"Quad. instance", "Quad. static", "BigDecimal"};
       final String[] convCols = {"Quadruple", "BigDecimal"};
       final String[][] extras = {{"Allocated, bytes/op", ALLOC}, {"CPU frequency, MHz", FREQ},
-                                 {"CPU temperature (max), °C", TEMP}};
+                                 {"CPU temperature, °C", TEMP}};
 
       for (final String dataSet : DATA_SETS) {
         final List<RowSpec> rows = arithmeticRows(dataSet, true);
@@ -778,7 +778,7 @@ public final class ResultTables {
       }
 
       final String[][] arrayExtras = {{"Busy cores", CORES}, {"GC pauses, ns/op", PAUSE}, {"Allocated, bytes/op", ALLOC},
-                                      {"CPU frequency, MHz", FREQ}, {"CPU temperature (max), °C", TEMP}};
+                                      {"CPU frequency, MHz", FREQ}, {"CPU temperature, °C", TEMP}};
       for (final Block b : blocks()) {
         doc.heading(2, String.format("Large arrays: %s elements, heap %s", b.sizeLabel(), b.heap()));
         for (final String op : ARRAY_OPS) {

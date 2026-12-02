@@ -131,7 +131,7 @@ A quick check that everything works (the numbers are rough):
 |---|---|
 | `-prof gc` | `gc.alloc.rate.norm`: bytes allocated on the heap per operation; also the number and time of GCs |
 | `-prof com.mvohm.quadruple.quadruple_benchmark.CpuTimeProfiler` | `cpu.time.norm`: CPU time of all the threads of the JVM (including the GC) per operation, ns; `cpu.cores`: average number of busy cores; `gc.pause.norm`: time of GC pauses per operation, ns. Meant for `LargeArrayBench` |
-| `-prof com.mvohm.quadruple.quadruple_benchmark.ThermalProfiler` | `cpu.freq`: frequency of the fastest core (for a single-threaded benchmark, the frequency it ran at), averaged over the iteration, MHz; `cpu.temp`: highest CPU temperature during the iteration, °C. Linux only. Added automatically by `run.sh` when the cooling is on |
+| `-prof com.mvohm.quadruple.quadruple_benchmark.ThermalProfiler` | `cpu.freq`: frequency of the fastest core (for a single-threaded benchmark, the frequency it ran at), averaged over the iteration, MHz; `cpu.temp`: highest CPU temperature during the iteration, °C. Linux only. **Affects the results**: with it, `multiply` on subnormal numbers runs ~19% slower (probably its thread changes the JIT compilation of the benchmark). For diagnostics only; `run.sh` reads the same sensors itself, outside the JVM of the benchmark |
 
 The instance forms of `Quadruple` arithmetic must not allocate heap memory: with `-prof gc`, their
 `gc.alloc.rate.norm` must be 0 (40 for the static forms: one `Quadruple` instance).
@@ -170,9 +170,14 @@ the following, on Linux, if the temperature of the CPU can be read:
 
 1. At the start, it measures the idle temperature of the CPU: waits until the temperature stops dropping.
    It depends on the room and on the background load, so the targets below are relative to it.
-2. Each benchmark, with each combination of its parameters, runs in a JMH process of its own,
-   with `ThermalProfiler`. Before it, the CPU cools down to *idle + 5 °C* (usually from 10 to 60 seconds).
-3. If during some fork the average frequency was more than 3% lower than in the fastest fork of this benchmark,
+2. Each benchmark, with each combination of its parameters, runs in a JMH process of its own.
+   Before it, the CPU cools down to *idle + 5 °C* (usually from 10 to 60 seconds).
+   At the end of each measurement iteration (when JMH prints `Iteration n: ...`), `RunBenchmarks` reads the frequency
+   of the fastest core and the temperature, and adds them to the results as `cpu.freq` and `cpu.temp`.
+   It reads them from its own process, so nothing is added to the JVM of the benchmark: a profiler doing this inside
+   that JVM (`ThermalProfiler`) turned out to affect the results.
+3. If during some fork the frequency (the median over its iterations) was more than 3% lower than in the fastest
+   fork of this benchmark,
    the benchmark is run again after the CPU cools down to *idle + 3 °C*, and if needed once more after
    *idle + 2 °C*. Of the attempts, the one whose slowest fork was the fastest goes into the results. After the third
    attempt, the CPU cools down to *idle + 2 °C* again.

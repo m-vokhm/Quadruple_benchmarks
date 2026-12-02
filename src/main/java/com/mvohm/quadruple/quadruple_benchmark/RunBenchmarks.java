@@ -14,7 +14,9 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.DoubleSummaryStatistics;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -22,6 +24,7 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -49,8 +52,10 @@ import com.google.gson.JsonParser;
  * The directory for the results can be changed with {@code -Dresults.dir=<dir>}.
  *
  * <p><b>Cooling.</b> On a machine whose CPU slows down when hot (see {@link Cooling}), each benchmark with each
- * combination of its parameters runs in a JMH process of its own, after the CPU has cooled down, with
- * {@link ThermalProfiler}. If the frequency of the CPU dropped during some fork, the benchmark is run again
+ * combination of its parameters runs in a JMH process of its own, after the CPU has cooled down. The frequency and
+ * the temperature of the CPU are read by this process (not by the JVM of the benchmark, see {@link SensorReadings})
+ * at the end of each measurement iteration, and added to the results as the secondary metrics {@code cpu.freq} and
+ * {@code cpu.temp}. If the frequency of the CPU dropped during some fork, the benchmark is run again
  * after cooling down further (at most 3 attempts), and the attempt whose slowest fork ran at the highest
  * frequency goes into the results. The waits and the retries are reported on the console and in the log.
  * {@code -Dcooling=off} runs all the benchmarks in one JMH process, without cooling.
@@ -77,8 +82,13 @@ public final class RunBenchmarks {
   private static PrintWriter log;
   /** For {@link #isRepeatedHeader}. */
   private static final Map<String, String> lastHeader = new HashMap<>();
-  /** The JMH reminder "REMEMBER: The numbers below are just data..." has been logged; skipping its repetition. */
-  private static boolean reminderLogged, skippingReminder;
+  /**
+   * The paragraphs JMH prints at the end of each run ("REMEMBER: The numbers below are just data...",
+   * "NOTE: Current JVM experimentally supports Compiler Blackholes..."), by their beginnings; each is logged once.
+   */
+  private static final List<String> REMINDERS = List.of("REMEMBER:", "NOTE:");
+  private static final Set<String> remindersLogged = new HashSet<>();
+  private static boolean skippingReminder;
   /** The JMH process running now, to stop it if this one is stopped. */
   private static volatile Process jmh;
 
@@ -159,12 +169,21 @@ public final class RunBenchmarks {
 
   /** Runs JMH, copying its output to the console and to the log. Returns its exit code. */
   private static int runJmh(List<String> jmhArgs) throws IOException, InterruptedException {
+    return runJmh(jmhArgs, line -> {});
+  }
+
+  /**
+   * Runs JMH, copying its output to the console and to the log; each line of the output first goes to
+   * {@code listener}. Returns the exit code of JMH.
+   */
+  private static int runJmh(List<String> jmhArgs, Consumer<String> listener) throws IOException, InterruptedException {
     final Process process = new ProcessBuilder(jmhCommand(jmhArgs)).redirectErrorStream(true).start();
     jmh = process;
     try (BufferedReader reader = new BufferedReader(
               new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
       String line;
       while ((line = reader.readLine()) != null) {
+        listener.accept(line);
         System.out.println(line);
         if (!isRepeatedHeader(line) && !isRepeatedReminder(line)) log.println(line);
       }
@@ -184,12 +203,10 @@ public final class RunBenchmarks {
     return line.equals(lastHeader.put(key, line));
   }
 
-  /** Whether the line belongs to a repetition of the JMH reminder printed at the end of each JMH run. */
+  /** Whether the line belongs to a repetition of a reminder printed by JMH at the end of each run. */
   private static boolean isRepeatedReminder(String line) {
-    if (line.startsWith("REMEMBER:")) {
-      skippingReminder = reminderLogged;
-      reminderLogged = true;
-    }
+    for (final String reminder : REMINDERS)
+      if (line.startsWith(reminder)) skippingReminder = !remindersLogged.add(reminder);
     if (!skippingReminder) return false;
     if (line.isBlank()) skippingReminder = false;
     return true;
@@ -222,8 +239,6 @@ public final class RunBenchmarks {
       return 1;
     }
     final List<String> options = new ArrayList<>(arguments.options());
-    if (options.stream().noneMatch(o -> o.contains(ThermalProfiler.class.getSimpleName())))
-      options.addAll(List.of("-prof", ThermalProfiler.class.getName()));
 
     final Path tmp = Files.createTempDirectory("jmh-cooling");
     final JsonArray results = new JsonArray();
@@ -246,13 +261,15 @@ public final class RunBenchmarks {
           jmhArgs.add("^" + combination.benchmark().replace(".", "\\.") + "$");
           combination.params().forEach((k, v) -> jmhArgs.addAll(List.of("-p", k + "=" + v)));
           jmhArgs.addAll(List.of("-rf", "json", "-rff", file.toString()));
-          final int exitCode = runJmh(jmhArgs);
+          final SensorReadings sensors = new SensorReadings();
+          final int exitCode = runJmh(jmhArgs, sensors::onLine);
           final JsonObject result = readResult(file);
           if (result == null) {
             say(String.format("*** %s failed (JMH exit code %d)", combination, exitCode));
             failed.add(combination.toString());
             break;
           }
+          sensors.addTo(result);
           attempts.add(result);
           final double[] forks = forkFrequencies(result);
           frequencies.add(forks);
@@ -322,19 +339,82 @@ public final class RunBenchmarks {
     }
   }
 
-  /** The mean CPU frequency of each fork, from {@link ThermalProfiler}; empty if not measured. */
+  /**
+   * The CPU frequency and temperature, read by this process at the end of each measurement iteration of a JMH run
+   * (when JMH prints {@code Iteration n: ...}), per fork.
+   *
+   * <p>They are read here rather than by a profiler in the JVM of the benchmark ({@link ThermalProfiler}), because
+   * that one affects the results: with it, {@code multiply} on subnormal numbers ran ~19 % slower (probably a different
+   * JIT compilation: its thread runs JDK code shared with the benchmark). Reading the sensors from another process
+   * does not interrupt the CPU core of the benchmark (checked by the count of IPIs in {@code /proc/interrupts}).
+   * The frequency read is the one of the fastest core over the last few milliseconds, i.e. at the end of the iteration.
+   */
+  static final class SensorReadings {
+    private final List<List<Double>> frequencies = new ArrayList<>(), temperatures = new ArrayList<>();
+
+    void onLine(String line) {
+      if (line.startsWith("# Fork:")) {
+        frequencies.add(new ArrayList<>());
+        temperatures.add(new ArrayList<>());
+      } else if (line.startsWith("Iteration ") && !frequencies.isEmpty()) {   // A measurement iteration has ended
+        final double freq = ThermalProfiler.maxFrequencyMHz(), temp = ThermalProfiler.temperature();
+        if (!Double.isNaN(freq)) frequencies.get(frequencies.size() - 1).add(freq);
+        if (!Double.isNaN(temp)) temperatures.get(temperatures.size() - 1).add(temp);
+      }
+    }
+
+    /** Adds the readings to the JMH result as secondary metrics, unless it already has them (from ThermalProfiler). */
+    void addTo(JsonObject result) {
+      JsonObject secondary = result.getAsJsonObject("secondaryMetrics");
+      if (secondary == null) {
+        secondary = new JsonObject();
+        result.add("secondaryMetrics", secondary);
+      }
+      if (!secondary.has(ThermalProfiler.FREQUENCY)) addMetric(secondary, ThermalProfiler.FREQUENCY, "MHz", frequencies, false);
+      if (!secondary.has(ThermalProfiler.TEMPERATURE)) addMetric(secondary, ThermalProfiler.TEMPERATURE, "°C", temperatures, true);
+    }
+
+    /** A metric in the format of JMH: the score (the mean, or the maximum) and the raw data per fork. */
+    private static void addMetric(JsonObject secondary, String name, String unit, List<List<Double>> forks,
+                                  boolean max) {
+      if (forks.isEmpty() || forks.stream().anyMatch(List::isEmpty)) return;
+      final JsonArray rawData = new JsonArray();
+      final DoubleSummaryStatistics all = new DoubleSummaryStatistics();
+      for (final List<Double> fork : forks) {
+        final JsonArray iterations = new JsonArray();
+        fork.forEach(v -> {
+          iterations.add(v);
+          all.accept(v);
+        });
+        rawData.add(iterations);
+      }
+      final JsonObject metric = new JsonObject();
+      metric.addProperty("score", max ? all.getMax() : all.getAverage());
+      metric.addProperty("scoreError", "NaN");
+      metric.addProperty("scoreUnit", unit);
+      metric.add("rawData", rawData);
+      secondary.add(name, metric);
+    }
+  }
+
+  /**
+   * The CPU frequency of each fork, from {@link SensorReadings} (or {@link ThermalProfiler}); empty if none.
+   * The median over the iterations: a single reading is sometimes several % off (3.9 GHz amid 4.55 GHz),
+   * which would shift the mean of 5 readings by ~3 % and cause a needless retry.
+   */
   private static double[] forkFrequencies(JsonObject result) {
     final JsonObject secondary = result.getAsJsonObject("secondaryMetrics");
     if (secondary == null || !secondary.has(ThermalProfiler.FREQUENCY)) return new double[0];
     final JsonArray forks = secondary.getAsJsonObject(ThermalProfiler.FREQUENCY).getAsJsonArray("rawData");
-    final double[] means = new double[forks.size()];
-    for (int i = 0; i < means.length; i++) {
-      final JsonArray iterations = forks.get(i).getAsJsonArray();
-      double sum = 0;
-      for (final var v : iterations) sum += v.getAsDouble();
-      means[i] = sum / iterations.size();
+    final double[] medians = new double[forks.size()];
+    for (int i = 0; i < medians.length; i++) {
+      final double[] values = new double[forks.get(i).getAsJsonArray().size()];
+      for (int k = 0; k < values.length; k++) values[k] = forks.get(i).getAsJsonArray().get(k).getAsDouble();
+      Arrays.sort(values);
+      final int n = values.length;
+      medians[i] = n == 0 ? Double.NaN : n % 2 == 1 ? values[n / 2] : (values[n / 2 - 1] + values[n / 2]) / 2;
     }
-    return means;
+    return medians;
   }
 
   /**
