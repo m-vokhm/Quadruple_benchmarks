@@ -91,6 +91,8 @@ public final class RunBenchmarks {
   private static boolean skippingReminder;
   /** The JMH process running now, to stop it if this one is stopped. */
   private static volatile Process jmh;
+  /** The directory for the results of the single JMH runs, to delete it if this process is stopped. */
+  private static volatile Path tmpDir;
 
   private RunBenchmarks() {}
 
@@ -101,6 +103,8 @@ public final class RunBenchmarks {
     Runtime.getRuntime().addShutdownHook(new Thread(() -> {
       final Process p = jmh;
       if (p != null) p.destroy();
+      final Path tmp = tmpDir;
+      if (tmp != null) deleteDirectory(tmp);
     }));
 
     final ZonedDateTime start = ZonedDateTime.now().truncatedTo(ChronoUnit.SECONDS);
@@ -241,6 +245,7 @@ public final class RunBenchmarks {
     final List<String> options = new ArrayList<>(arguments.options());
 
     final Path tmp = Files.createTempDirectory("jmh-cooling");
+    tmpDir = tmp;
     final JsonArray results = new JsonArray();
     final List<String> retried = new ArrayList<>(), failed = new ArrayList<>();
     int coolingLevel = 0;
@@ -273,6 +278,8 @@ public final class RunBenchmarks {
           attempts.add(result);
           final double[] forks = forkFrequencies(result);
           frequencies.add(forks);
+          final String cpu = cpuSummary(forks, result);
+          if (!cpu.isEmpty()) say(cpu);
           if (forks.length == 0) break;   // No frequency: cannot tell
           best = Double.isNaN(best) ? Arrays.stream(forks).max().getAsDouble()
                                     : Math.max(best, Arrays.stream(forks).max().getAsDouble());
@@ -295,10 +302,8 @@ public final class RunBenchmarks {
         }
       }
     } finally {
-      try (var files = Files.list(tmp)) {
-        for (final Path f : files.toList()) Files.deleteIfExists(f);
-      }
-      Files.deleteIfExists(tmp);
+      deleteDirectory(tmp);
+      tmpDir = null;
     }
 
     if (!results.isEmpty())
@@ -312,6 +317,35 @@ public final class RunBenchmarks {
       failed.forEach(f -> say("  " + f));
     }
     return failed.isEmpty() ? 0 : 1;
+  }
+
+  /** Deletes the directory with the files in it (no subdirectories); ignores errors. */
+  private static void deleteDirectory(Path dir) {
+    try (var files = Files.list(dir)) {
+      for (final Path f : files.toList()) Files.deleteIfExists(f);
+      Files.deleteIfExists(dir);
+    } catch (final IOException | RuntimeException e) {
+      // Nothing to do
+    }
+  }
+
+  /**
+   * E.g. ">>> CPU: 4560 / 4550 / 4540 MHz by fork, 79-88 °C": the frequency of each fork (the median over its
+   * iterations) and the range of the temperature at the ends of the iterations; empty if not measured.
+   */
+  private static String cpuSummary(double[] forks, JsonObject result) {
+    if (forks.length == 0) return "";
+    final StringBuilder sb = new StringBuilder(">>> CPU: ");
+    for (int i = 0; i < forks.length; i++) sb.append(i == 0 ? "" : " / ").append(Math.round(forks[i]));
+    sb.append(" MHz by fork");
+    final JsonObject secondary = result.getAsJsonObject("secondaryMetrics");
+    if (secondary != null && secondary.has(ThermalProfiler.TEMPERATURE)) {
+      final DoubleSummaryStatistics temps = new DoubleSummaryStatistics();
+      for (final var fork : secondary.getAsJsonObject(ThermalProfiler.TEMPERATURE).getAsJsonArray("rawData"))
+        for (final var v : fork.getAsJsonArray()) temps.accept(v.getAsDouble());
+      if (temps.getCount() > 0) sb.append(String.format(", %.0f-%.0f °C", temps.getMin(), temps.getMax()));
+    }
+    return sb.toString();
   }
 
   /** E.g. "CPU slowdown: fork 2 at 4363 MHz, 3.4 % below the fastest fork (4520 MHz)" */

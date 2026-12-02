@@ -159,7 +159,7 @@ A CPU under load heats up and, at its temperature limit, lowers its frequency, s
 On a laptop this happens within seconds: on the AMD Ryzen 7 170 used for the baseline, one busy core takes the CPU
 from 59 to its limit of 92 °C in under 10 seconds; after that, the frequency depends on how hot the heatsink is,
 and it drifts from 4.6 to 4.2 GHz in a minute and a half of load. In a long run, the heatsink warms up and the later
-benchmarks run slower: a full run without cooling was on average about 3.5% slower than the baseline
+benchmarks run slower: a full run without cooling was on average about 3.5% slower than an earlier one
 (though with profilers, i.e. not quite under the same conditions), which is comparable to the drop of the frequency
 and more than the 2% threshold of `CompareResults`. A benchmark started after the CPU had cooled down to 48 °C
 ran about 1% faster than one started at 60 °C (the idle temperature being 46 °C).
@@ -203,11 +203,27 @@ The settings are Java system properties; with `run.sh` they are given in `JAVA_O
 ## Comparing versions
 
 1. Run the benchmarks with both versions on the same machine, under the same conditions
-   (idle machine, same power profile, the same cooling settings), e.g. `./run.sh` and `./run.sh -Q 1.2.2-SNAPSHOT`.
+   (idle machine, same power profile, the same cooling settings) and with the same options. The baseline of 1.2.1,
+   `results/2026_12_02/1.2.1_full_1249.json`, was made with
+
+       ./run.sh -e Size16M -prof gc -prof com.mvohm.quadruple.quadruple_benchmark.CpuTimeProfiler
+
+   so the version to compare runs with the same options, after `-Q 1.2.2-SNAPSHOT` (which must come first).
+
+   **Keeping the options the same is up to you**: `CompareResults` does not check it. Different profilers, numbers of
+   forks or iterations, or cooling settings can shift the results by more than the 2% threshold. The options
+   and the cooling settings of a run are in the header of its log (`Run:`, `Cooling:`).
+
+   To check a change in one operation, a short run of its benchmarks is usually enough, with the same options:
+
+       ./run.sh -Q 1.2.2-SNAPSHOT -e Size16M -prof gc \
+            -prof com.mvohm.quadruple.quadruple_benchmark.CpuTimeProfiler QuadArithmeticBench.multiply
+
+   `CompareResults` compares the benchmarks present in both files and lists the rest as present in only one of them.
 2. Compare:
 
        java -cp target/benchmarks-1.2.1.jar com.mvohm.quadruple.quadruple_benchmark.CompareResults \
-            results/2026_11_28/1.2.1_full_1454.json results/<date>/1.2.2-SNAPSHOT_full_<time>.json
+            results/2026_12_02/1.2.1_full_1249.json results/<date>/1.2.2-SNAPSHOT_full_<time>.json
 
 `CompareResults` compares the **medians over forks**. Occasionally the JIT compiles the same code differently in one
 of the forks, which makes that fork several percent (rarely, several times) slower; the median is not affected
