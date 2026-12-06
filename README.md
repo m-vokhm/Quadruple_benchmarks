@@ -203,10 +203,13 @@ The settings are Java system properties; with `run.sh` they are given in `JAVA_O
 ## Comparing versions
 
 1. Run the benchmarks with both versions on the same machine, under the same conditions
-   (idle machine, same power profile, the same cooling settings) and with the same options. The baseline of 1.2.1,
-   `results/2026_12_02/1.2.1_full_1249.json`, was made with
+   (idle machine, same power profile, the same cooling settings) and with the same options, preferably one right
+   after the other. Both versions should be built by the same compiler: the Eclipse compiler and `javac` produce
+   different bytecode, which can run at a different speed. The baseline of 1.2.1,
+   `results/baseline/1.2.1-javac_full_1529.json`, was made with tag `v1.2.1` built by `javac` and installed into
+   the local Maven repository as version `1.2.1-javac`:
 
-       ./run.sh -e Size16M -prof gc -prof com.mvohm.quadruple.quadruple_benchmark.CpuTimeProfiler
+       ./run.sh -Q 1.2.1-javac -e Size16M -prof gc -prof com.mvohm.quadruple.quadruple_benchmark.CpuTimeProfiler
 
    so the version to compare runs with the same options, after `-Q 1.2.2-SNAPSHOT` (which must come first).
 
@@ -223,7 +226,7 @@ The settings are Java system properties; with `run.sh` they are given in `JAVA_O
 2. Compare:
 
        java -cp target/benchmarks-1.2.1.jar com.mvohm.quadruple.quadruple_benchmark.CompareResults \
-            results/2026_12_02/1.2.1_full_1249.json results/<date>/1.2.2-SNAPSHOT_full_<time>.json
+            results/baseline/1.2.1-javac_full_1529.json results/<date>/1.2.2-SNAPSHOT_full_<time>.json
 
 `CompareResults` compares the **medians over forks**. Occasionally the JIT compiles the same code differently in one
 of the forks, which makes that fork several percent (rarely, several times) slower; the median is not affected
@@ -237,7 +240,8 @@ by a single such fork, unlike the mean reported by JMH. Marks in the output:
 ## Results
 
 Each run made by `run.sh` (or `RunBenchmarks`) is saved into `results/<YYYY_MM_DD>/`, under the name
-`<Quadruple version>_<full or the benchmarks>_<HHMM>`:
+`<Quadruple version>_<full or the benchmarks>_<HHMM>`. The runs worth keeping, such as the baseline,
+are moved to `results/baseline/`:
 
 | File | Contents |
 |---|---|
@@ -259,16 +263,16 @@ The tables can be (re)made from any JSON file of JMH:
 
 The older runs (before `run.sh`) have a `.env.txt` with the description of the machine instead of the log.
 
-Baseline, Quadruple 1.2.1, AMD Ryzen 7 170, OpenJDK 21.0.13, `NORMAL` data set,
-ns per operation (medians over forks):
+Baseline (`results/baseline/1.2.1-javac_full_1529`), Quadruple 1.2.1, AMD Ryzen 7 170, OpenJDK 21.0.13,
+`NORMAL` data set, ns per operation (medians over forks):
 
 | Operation | Quadruple, instance | Quadruple, static | BigDecimal (38 digits) |
 |---|---:|---:|---:|
-| add | 6.95 | 7.65 | 394 |
-| subtract | 6.91 | 7.87 | 410 |
-| multiply | 63.8 | 64.4 | 502 |
-| divide | 98.6 | 100 | 424 |
-| sqrt | 501 | 500 | 3809 |
+| add | 6.53 | 7.15 | 397 |
+| subtract | 6.49 | 7.49 | 404 |
+| multiply | 62.4 | 63.1 | 488 |
+| divide | 96.0 | 97.5 | 418 |
+| sqrt | 489 | 523 | 3734 |
 
 Note that these numbers are not comparable with the older ones in the Quadruple README,
 which were obtained with a previous version of these benchmarks that had considerable measurement overhead.

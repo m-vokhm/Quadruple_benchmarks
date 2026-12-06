@@ -1,0 +1,3116 @@
+Quadruple 1.2.1-javac benchmarks: details
+
+Source: 1.2.1-javac_full_1529.json
+
+Quadruple version: 1.2.1-javac
+Date: 2026-12-03T15:29:18+02:00
+Benchmarks commit: 11160e6
+Run: -e Size16M -prof gc -prof com.mvohm.quadruple.quadruple_benchmark.CpuTimeProfiler
+Cooling: idle 45.9 °C; cool down to 50.9 °C before each benchmark; if the CPU slows down (a fork's frequency > 3 % below the best), up to 2 retries after cooling down to 48.9 and 47.9 °C
+
+CPU: AMD Ryzen 7 170 with Radeon Graphics
+CPU(s):                                  16
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+CPU max MHz:                             4830.6001
+L1d cache:                               256 KiB (8 instances)
+L2 cache:                                4 MiB (8 instances)
+L3 cache:                                16 MiB (1 instance)
+
+CPU freq: driver amd-pstate-epp, governor powersave, EPP balance_performance, power profile "balanced", on AC power
+Memory: 14.9 GiB
+OS: Ubuntu 24.04.5 LTS, kernel 7.0.0-42-generic
+
+openjdk version "21.0.13.0.3" 2026-10-24 LTS
+OpenJDK Runtime Environment (build 21.0.13.0.3+5-LTS)
+OpenJDK 64-Bit Server VM (build 21.0.13.0.3+5-LTS, mixed mode, sharing)
+
+JMH 1.37, JDK 21.0.13.0.3 (OpenJDK 64-Bit Server VM 21.0.13.0.3+5-LTS)
+
+JMH settings:
+
+- BigDecimalArithmeticBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+- BigDecimalConversionBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+- BigDecimalParseBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+- ConversionBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+- LargeArrayBench.Size4K: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+- LargeArrayBench.Size4M: 3 forks, warmup 3 × 1 s, measurement 5 × 1 s, -Xms4g -Xmx4g
+- LargeArrayBench.Size8M: 3 forks, warmup 3 × 1 s, measurement 5 × 1 s, -Xms8g -Xmx8g
+- LargeArrayBench.Size8M_Heap4G: 3 forks, warmup 3 × 1 s, measurement 5 × 1 s, -Xms4g -Xmx4g
+- LargeArrayBench.Size8M_Heap5G: 3 forks, warmup 3 × 1 s, measurement 5 × 1 s, -Xms5g -Xmx5g
+- LargeArrayBench.Size8M_Heap6G: 3 forks, warmup 3 × 1 s, measurement 5 × 1 s, -Xms6g -Xmx6g
+- ParseBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+- QuadArithmeticBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+
+How to read:
+
+- Times are in nanoseconds per operation. A value is the median of the mean times of the forks (separate runs of the JVM).
+- ± is the half-range of the fork means, (max - min) / 2: how much the value may differ from run to run.
+- A fork whose mean differs from the median by more than 5% is an outlier (e.g. the JIT compiled the code differently in that run): it is not included in ±, the value is marked with *, and the fork is listed below the table.
+- Large arrays: clock is the wall-clock time; total CPU is the CPU time of all the threads of the JVM, including the garbage collector, i.e. clock × the number of busy cores.
+
+Arithmetic, NORMAL
+
+assign (copy) (NORMAL)
+
+Fork 1
+	Quad. instance
+Iteration 1	1.20
+Iteration 2	1.21
+Iteration 3	1.19
+Iteration 4	1.20
+Iteration 5	1.20
+Mean	1.20
+Min	1.19
+Max	1.21
+
+Fork 2
+	Quad. instance
+Iteration 1	1.22
+Iteration 2	1.22
+Iteration 3	1.23
+Iteration 4	1.22
+Iteration 5	1.24
+Mean	1.22
+Min	1.22
+Max	1.24
+
+Fork 3
+	Quad. instance
+Iteration 1	1.20
+Iteration 2	1.21
+Iteration 3	1.21
+Iteration 4	1.22
+Iteration 5	1.21
+Mean	1.21
+Min	1.20
+Max	1.22
+
+All forks
+	Quad. instance
+Median of forks	1.21
+± (half-range)	0.01
+Outlier forks	
+JMH: mean	1.21
+JMH: error (99.9%)	0.01
+Allocated, bytes/op	0
+CPU frequency, MHz	4590
+CPU temperature, °C	88.2
+
+add (NORMAL)
+
+Fork 1
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	6.39	7.19	398
+Iteration 2	6.48	7.19	397
+Iteration 3	6.51	7.25	395
+Iteration 4	6.72	7.27	395
+Iteration 5	6.71	7.17	396
+Mean	6.56	7.21	396
+Min	6.39	7.17	395
+Max	6.72	7.27	398
+
+Fork 2
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	6.39	7.12	397
+Iteration 2	6.42	7.09	393
+Iteration 3	6.42	7.19	391
+Iteration 4	6.42	7.14	407
+Iteration 5	6.43	7.23	395
+Mean	6.42	7.15	397
+Min	6.39	7.09	391
+Max	6.43	7.23	407
+
+Fork 3
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	6.56	7.12	428
+Iteration 2	6.54	7.13	419
+Iteration 3	6.53	7.11	421
+Iteration 4	6.55	7.23	410
+Iteration 5	6.47	7.15	419
+Mean	6.53	7.15	419
+Min	6.47	7.11	410
+Max	6.56	7.23	428
+
+All forks
+	Quad. instance	Quad. static	BigDecimal
+Median of forks	6.53	7.15	397
+± (half-range)	0.07	0.03	0
+Outlier forks			3 (419)
+JMH: mean	6.50	7.17	404
+JMH: error (99.9%)	0.11	0.06	13
+Allocated, bytes/op	0	40	713
+CPU frequency, MHz	4570	4280	4578
+CPU temperature, °C	90.0	89.8	76.7
+
+subtract (NORMAL)
+
+Fork 1
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	6.57	7.66	405
+Iteration 2	6.60	7.45	407
+Iteration 3	6.53	7.56	408
+Iteration 4	6.52	7.41	409
+Iteration 5	6.57	7.68	409
+Mean	6.56	7.55	408
+Min	6.52	7.41	405
+Max	6.60	7.68	409
+
+Fork 2
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	6.48	7.29	402
+Iteration 2	6.51	7.30	403
+Iteration 3	6.49	7.42	402
+Iteration 4	6.47	7.43	404
+Iteration 5	6.48	7.35	406
+Mean	6.49	7.36	404
+Min	6.47	7.29	402
+Max	6.51	7.43	406
+
+Fork 3
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	6.43	7.37	399
+Iteration 2	6.45	7.45	402
+Iteration 3	6.45	7.55	401
+Iteration 4	6.44	7.57	404
+Iteration 5	6.45	7.48	403
+Mean	6.44	7.49	402
+Min	6.43	7.37	399
+Max	6.45	7.57	404
+
+All forks
+	Quad. instance	Quad. static	BigDecimal
+Median of forks	6.49	7.49	404
+± (half-range)	0.06	0.10	3
+Outlier forks			
+JMH: mean	6.50	7.46	404
+JMH: error (99.9%)	0.05	0.13	3
+Allocated, bytes/op	0	40	793
+CPU frequency, MHz	4569	4538	4597
+CPU temperature, °C	90.0	89.9	80.8
+
+multiply (NORMAL)
+
+Fork 1
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	62.2	63.3	475
+Iteration 2	62.1	63.3	477
+Iteration 3	62.4	62.9	477
+Iteration 4	62.6	62.7	477
+Iteration 5	62.6	63.2	475
+Mean	62.4	63.1	476
+Min	62.1	62.7	475
+Max	62.6	63.3	477
+
+Fork 2
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	62.1	62.9	489
+Iteration 2	62.1	63.1	487
+Iteration 3	62.6	62.9	485
+Iteration 4	62.1	63.0	491
+Iteration 5	62.9	63.4	486
+Mean	62.4	63.1	488
+Min	62.1	62.9	485
+Max	62.9	63.4	491
+
+Fork 3
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	62.5	65.9	494
+Iteration 2	62.6	65.9	494
+Iteration 3	62.5	63.0	494
+Iteration 4	62.4	62.9	494
+Iteration 5	62.5	63.9	494
+Mean	62.5	64.3	494
+Min	62.4	62.9	494
+Max	62.6	65.9	494
+
+All forks
+	Quad. instance	Quad. static	BigDecimal
+Median of forks	62.4	63.1	488
+± (half-range)	0.1	0.6	9
+Outlier forks			
+JMH: mean	62.4	63.5	486
+JMH: error (99.9%)	0.3	1.1	8
+Allocated, bytes/op	0	40	695
+CPU frequency, MHz	4624	4602	4625
+CPU temperature, °C	83.6	86.3	81.1
+
+divide (NORMAL)
+
+Fork 1
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	96.4	95.9	416
+Iteration 2	95.9	96.2	418
+Iteration 3	95.9	96.7	417
+Iteration 4	95.6	96.8	419
+Iteration 5	96.0	96.6	418
+Mean	96.0	96.4	418
+Min	95.6	95.9	416
+Max	96.4	96.8	419
+
+Fork 2
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	96.4	98.8	417
+Iteration 2	96.3	98.2	419
+Iteration 3	96.5	99.2	418
+Iteration 4	96.5	98.1	419
+Iteration 5	96.4	97.9	420
+Mean	96.4	98.4	419
+Min	96.3	97.9	417
+Max	96.5	99.2	420
+
+Fork 3
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	95.2	97.7	415
+Iteration 2	95.3	96.7	415
+Iteration 3	95.3	98.1	416
+Iteration 4	95.0	97.4	416
+Iteration 5	95.2	97.5	415
+Mean	95.2	97.5	415
+Min	95.0	96.7	415
+Max	95.3	98.1	416
+
+All forks
+	Quad. instance	Quad. static	BigDecimal
+Median of forks	96.0	97.5	418
+± (half-range)	0.6	1.0	2
+Outlier forks			
+JMH: mean	95.9	97.4	417
+JMH: error (99.9%)	0.6	1.0	2
+Allocated, bytes/op	0	40	610
+CPU frequency, MHz	4614	4589	4655
+CPU temperature, °C	79.0	79.5	80.6
+
+sqrt (NORMAL)
+
+Fork 1
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	489	522	3721
+Iteration 2	487	521	3693
+Iteration 3	488	523	3701
+Iteration 4	489	525	3716
+Iteration 5	488	524	3700
+Mean	488	523	3706
+Min	487	521	3693
+Max	489	525	3721
+
+Fork 2
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	487	564	3746
+Iteration 2	494	569	3727
+Iteration 3	489	568	3743
+Iteration 4	487	568	3727
+Iteration 5	490	566	3724
+Mean	489	567	3734
+Min	487	564	3724
+Max	494	569	3746
+
+Fork 3
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	491	518	3782
+Iteration 2	491	519	3749
+Iteration 3	489	517	3755
+Iteration 4	486	517	3762
+Iteration 5	490	519	3750
+Mean	490	518	3759
+Min	486	517	3749
+Max	491	519	3782
+
+All forks
+	Quad. instance	Quad. static	BigDecimal
+Median of forks	489	523	3734
+± (half-range)	1	2	27
+Outlier forks		2 (567)	
+JMH: mean	489	536	3733
+JMH: error (99.9%)	2	24	27
+Allocated, bytes/op	0	40	6790
+CPU frequency, MHz	4621	4620	4624
+CPU temperature, °C	85.2	84.9	80.7
+
+Arithmetic, WIDE_EXP
+
+assign (copy) (WIDE_EXP)
+
+Fork 1
+	Quad. instance
+Iteration 1	1.20
+Iteration 2	1.18
+Iteration 3	1.19
+Iteration 4	1.17
+Iteration 5	1.20
+Mean	1.19
+Min	1.17
+Max	1.20
+
+Fork 2
+	Quad. instance
+Iteration 1	1.19
+Iteration 2	1.19
+Iteration 3	1.20
+Iteration 4	1.19
+Iteration 5	1.20
+Mean	1.19
+Min	1.19
+Max	1.20
+
+Fork 3
+	Quad. instance
+Iteration 1	1.20
+Iteration 2	1.19
+Iteration 3	1.19
+Iteration 4	1.19
+Iteration 5	1.30
+Mean	1.21
+Min	1.19
+Max	1.30
+
+All forks
+	Quad. instance
+Median of forks	1.19
+± (half-range)	0.01
+Outlier forks	
+JMH: mean	1.20
+JMH: error (99.9%)	0.03
+Allocated, bytes/op	0
+CPU frequency, MHz	4563
+CPU temperature, °C	89.7
+
+add (WIDE_EXP)
+
+Fork 1
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	3.88	5.20	302
+Iteration 2	3.90	5.22	314
+Iteration 3	3.88	5.25	303
+Iteration 4	3.89	5.23	310
+Iteration 5	3.88	5.23	312
+Mean	3.89	5.23	308
+Min	3.88	5.20	302
+Max	3.90	5.25	314
+
+Fork 2
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	3.90	5.48	304
+Iteration 2	3.94	5.52	300
+Iteration 3	3.93	5.47	305
+Iteration 4	3.95	5.51	309
+Iteration 5	3.94	5.51	304
+Mean	3.93	5.50	304
+Min	3.90	5.47	300
+Max	3.95	5.52	309
+
+Fork 3
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	3.85	5.37	310
+Iteration 2	4.01	5.33	313
+Iteration 3	4.01	5.34	316
+Iteration 4	4.02	5.32	313
+Iteration 5	4.01	5.34	313
+Mean	3.98	5.34	313
+Min	3.85	5.32	310
+Max	4.02	5.37	316
+
+All forks
+	Quad. instance	Quad. static	BigDecimal
+Median of forks	3.93	5.34	308
+± (half-range)	0.05	0.14	4
+Outlier forks			
+JMH: mean	3.93	5.35	308
+JMH: error (99.9%)	0.06	0.12	5
+Allocated, bytes/op	0	40	767
+CPU frequency, MHz	4339	4556	4580
+CPU temperature, °C	89.7	89.4	83.0
+
+subtract (WIDE_EXP)
+
+Fork 1
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	4.00	5.20	306
+Iteration 2	3.95	5.24	307
+Iteration 3	3.95	5.24	306
+Iteration 4	3.95	5.33	307
+Iteration 5	3.96	5.23	307
+Mean	3.96	5.25	307
+Min	3.95	5.20	306
+Max	4.00	5.33	307
+
+Fork 2
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	3.98	5.23	315
+Iteration 2	3.99	5.20	316
+Iteration 3	3.94	5.20	316
+Iteration 4	3.99	5.21	317
+Iteration 5	3.96	5.22	318
+Mean	3.97	5.21	316
+Min	3.94	5.20	315
+Max	3.99	5.23	318
+
+Fork 3
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	4.04	5.23	314
+Iteration 2	4.04	5.22	315
+Iteration 3	4.01	5.22	317
+Iteration 4	4.13	5.23	318
+Iteration 5	4.12	5.23	318
+Mean	4.07	5.23	316
+Min	4.01	5.22	314
+Max	4.13	5.23	318
+
+All forks
+	Quad. instance	Quad. static	BigDecimal
+Median of forks	3.97	5.23	316
+± (half-range)	0.05	0.02	5
+Outlier forks			
+JMH: mean	4.00	5.23	313
+JMH: error (99.9%)	0.06	0.03	5
+Allocated, bytes/op	0	40	783
+CPU frequency, MHz	4587	4596	4592
+CPU temperature, °C	90.0	89.4	83.6
+
+multiply (WIDE_EXP)
+
+Fork 1
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	63.6	63.2	334
+Iteration 2	63.1	63.3	334
+Iteration 3	63.8	63.5	333
+Iteration 4	63.8	63.4	334
+Iteration 5	63.9	63.1	334
+Mean	63.6	63.3	334
+Min	63.1	63.1	333
+Max	63.9	63.5	334
+
+Fork 2
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	64.0	63.2	348
+Iteration 2	63.8	63.5	350
+Iteration 3	63.3	63.6	349
+Iteration 4	64.4	63.5	349
+Iteration 5	64.5	63.7	352
+Mean	64.0	63.5	349
+Min	63.3	63.2	348
+Max	64.5	63.7	352
+
+Fork 3
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	64.1	64.1	349
+Iteration 2	63.6	64.2	350
+Iteration 3	64.2	63.4	350
+Iteration 4	64.5	63.6	350
+Iteration 5	64.0	64.7	349
+Mean	64.1	64.0	350
+Min	63.6	63.4	349
+Max	64.5	64.7	350
+
+All forks
+	Quad. instance	Quad. static	BigDecimal
+Median of forks	64.0	63.5	349
+± (half-range)	0.2	0.3	8
+Outlier forks			
+JMH: mean	63.9	63.6	344
+JMH: error (99.9%)	0.4	0.4	8
+Allocated, bytes/op	0	40	702
+CPU frequency, MHz	4628	4605	4197
+CPU temperature, °C	83.1	84.4	82.7
+
+divide (WIDE_EXP)
+
+Fork 1
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	95.3	96.5	286
+Iteration 2	95.3	96.7	286
+Iteration 3	95.7	96.3	287
+Iteration 4	95.3	96.4	288
+Iteration 5	95.4	96.4	288
+Mean	95.4	96.5	287
+Min	95.3	96.3	286
+Max	95.7	96.7	288
+
+Fork 2
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	96.7	97.5	284
+Iteration 2	96.9	97.3	282
+Iteration 3	96.8	97.4	283
+Iteration 4	96.0	97.2	283
+Iteration 5	96.1	97.4	283
+Mean	96.5	97.4	283
+Min	96.0	97.2	282
+Max	96.9	97.5	284
+
+Fork 3
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	96.4	96.6	281
+Iteration 2	96.3	96.4	280
+Iteration 3	96.4	96.5	280
+Iteration 4	96.1	96.5	281
+Iteration 5	96.3	96.1	281
+Mean	96.3	96.4	281
+Min	96.1	96.1	280
+Max	96.4	96.6	281
+
+All forks
+	Quad. instance	Quad. static	BigDecimal
+Median of forks	96.3	96.5	283
+± (half-range)	0.5	0.5	3
+Outlier forks			
+JMH: mean	96.1	96.8	283
+JMH: error (99.9%)	0.6	0.5	3
+Allocated, bytes/op	0	40	593
+CPU frequency, MHz	4659	4666	4609
+CPU temperature, °C	79.0	78.6	83.5
+
+sqrt (WIDE_EXP)
+
+Fork 1
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	486	518	2623
+Iteration 2	484	519	2626
+Iteration 3	483	517	2623
+Iteration 4	487	518	2621
+Iteration 5	485	517	2635
+Mean	485	518	2626
+Min	483	517	2621
+Max	487	519	2635
+
+Fork 2
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	489	496	2671
+Iteration 2	488	497	2683
+Iteration 3	489	496	2672
+Iteration 4	489	495	2661
+Iteration 5	488	497	2661
+Mean	488	496	2670
+Min	488	495	2661
+Max	489	497	2683
+
+Fork 3
+	Quad. instance	Quad. static	BigDecimal
+Iteration 1	487	513	2626
+Iteration 2	487	515	2633
+Iteration 3	487	514	2625
+Iteration 4	487	512	2638
+Iteration 5	487	516	2646
+Mean	487	514	2634
+Min	487	512	2625
+Max	487	516	2646
+
+All forks
+	Quad. instance	Quad. static	BigDecimal
+Median of forks	487	514	2634
+± (half-range)	2	11	22
+Outlier forks			
+JMH: mean	487	509	2643
+JMH: error (99.9%)	2	10	23
+Allocated, bytes/op	0	40	6833
+CPU frequency, MHz	4635	4621	4601
+CPU temperature, °C	84.9	84.9	83.2
+
+Arithmetic, SUBNORMAL
+
+assign (copy) (SUBNORMAL)
+
+Fork 1
+	Quad. instance
+Iteration 1	1.21
+Iteration 2	1.21
+Iteration 3	1.21
+Iteration 4	1.22
+Iteration 5	1.21
+Mean	1.21
+Min	1.21
+Max	1.22
+
+Fork 2
+	Quad. instance
+Iteration 1	1.19
+Iteration 2	1.18
+Iteration 3	1.19
+Iteration 4	1.19
+Iteration 5	1.19
+Mean	1.19
+Min	1.18
+Max	1.19
+
+Fork 3
+	Quad. instance
+Iteration 1	1.18
+Iteration 2	1.17
+Iteration 3	1.17
+Iteration 4	1.19
+Iteration 5	1.18
+Mean	1.18
+Min	1.17
+Max	1.19
+
+All forks
+	Quad. instance
+Median of forks	1.19
+± (half-range)	0.02
+Outlier forks	
+JMH: mean	1.19
+JMH: error (99.9%)	0.02
+Allocated, bytes/op	0
+CPU frequency, MHz	4574
+CPU temperature, °C	87.7
+
+add (SUBNORMAL)
+
+Fork 1
+	Quad. instance	Quad. static
+Iteration 1	3.61	4.89
+Iteration 2	3.64	4.87
+Iteration 3	3.61	4.88
+Iteration 4	3.61	4.89
+Iteration 5	3.61	4.84
+Mean	3.61	4.87
+Min	3.61	4.84
+Max	3.64	4.89
+
+Fork 2
+	Quad. instance	Quad. static
+Iteration 1	3.59	4.87
+Iteration 2	3.60	4.87
+Iteration 3	3.60	4.96
+Iteration 4	3.58	4.91
+Iteration 5	3.60	4.91
+Mean	3.59	4.90
+Min	3.58	4.87
+Max	3.60	4.96
+
+Fork 3
+	Quad. instance	Quad. static
+Iteration 1	3.62	4.85
+Iteration 2	3.63	4.89
+Iteration 3	3.61	4.84
+Iteration 4	3.62	4.88
+Iteration 5	3.62	4.94
+Mean	3.62	4.88
+Min	3.61	4.84
+Max	3.63	4.94
+
+All forks
+	Quad. instance	Quad. static
+Median of forks	3.61	4.88
+± (half-range)	0.01	0.01
+Outlier forks		
+JMH: mean	3.61	4.89
+JMH: error (99.9%)	0.02	0.04
+Allocated, bytes/op	0	40
+CPU frequency, MHz	4602	4597
+CPU temperature, °C	86.9	87.7
+
+subtract (SUBNORMAL)
+
+Fork 1
+	Quad. instance	Quad. static
+Iteration 1	3.56	4.95
+Iteration 2	3.58	4.94
+Iteration 3	3.57	4.99
+Iteration 4	3.57	4.98
+Iteration 5	3.57	5.00
+Mean	3.57	4.97
+Min	3.56	4.94
+Max	3.58	5.00
+
+Fork 2
+	Quad. instance	Quad. static
+Iteration 1	3.61	4.85
+Iteration 2	3.60	4.83
+Iteration 3	3.59	4.85
+Iteration 4	3.61	4.85
+Iteration 5	3.74	4.85
+Mean	3.63	4.85
+Min	3.59	4.83
+Max	3.74	4.85
+
+Fork 3
+	Quad. instance	Quad. static
+Iteration 1	3.61	4.94
+Iteration 2	3.60	4.86
+Iteration 3	3.63	4.86
+Iteration 4	3.62	4.87
+Iteration 5	3.63	4.85
+Mean	3.62	4.88
+Min	3.60	4.85
+Max	3.63	4.94
+
+All forks
+	Quad. instance	Quad. static
+Median of forks	3.62	4.88
+± (half-range)	0.03	0.06
+Outlier forks		
+JMH: mean	3.61	4.90
+JMH: error (99.9%)	0.05	0.07
+Allocated, bytes/op	0	40
+CPU frequency, MHz	4619	4586
+CPU temperature, °C	86.3	87.2
+
+multiply (SUBNORMAL)
+
+Fork 1
+	Quad. instance	Quad. static
+Iteration 1	4.59	5.52
+Iteration 2	4.58	5.54
+Iteration 3	4.58	5.54
+Iteration 4	4.59	5.52
+Iteration 5	4.57	5.53
+Mean	4.58	5.53
+Min	4.57	5.52
+Max	4.59	5.54
+
+Fork 2
+	Quad. instance	Quad. static
+Iteration 1	4.52	5.53
+Iteration 2	4.54	5.50
+Iteration 3	4.53	5.54
+Iteration 4	4.53	5.57
+Iteration 5	4.53	5.63
+Mean	4.53	5.55
+Min	4.52	5.50
+Max	4.54	5.63
+
+Fork 3
+	Quad. instance	Quad. static
+Iteration 1	4.61	5.67
+Iteration 2	4.62	5.61
+Iteration 3	4.60	5.66
+Iteration 4	4.60	5.72
+Iteration 5	4.60	5.64
+Mean	4.61	5.66
+Min	4.60	5.61
+Max	4.62	5.72
+
+All forks
+	Quad. instance	Quad. static
+Median of forks	4.58	5.55
+± (half-range)	0.04	0.07
+Outlier forks		
+JMH: mean	4.57	5.58
+JMH: error (99.9%)	0.04	0.07
+Allocated, bytes/op	0	40
+CPU frequency, MHz	4602	4555
+CPU temperature, °C	86.1	88.2
+
+divide (SUBNORMAL)
+
+Fork 1
+	Quad. instance	Quad. static
+Iteration 1	95.2	95.7
+Iteration 2	95.4	95.9
+Iteration 3	95.3	95.8
+Iteration 4	95.4	95.7
+Iteration 5	95.2	95.4
+Mean	95.3	95.7
+Min	95.2	95.4
+Max	95.4	95.9
+
+Fork 2
+	Quad. instance	Quad. static
+Iteration 1	96.6	96.0
+Iteration 2	96.4	96.5
+Iteration 3	96.3	96.4
+Iteration 4	96.5	95.8
+Iteration 5	96.5	96.6
+Mean	96.5	96.3
+Min	96.3	95.8
+Max	96.6	96.6
+
+Fork 3
+	Quad. instance	Quad. static
+Iteration 1	95.2	94.1
+Iteration 2	95.0	94.2
+Iteration 3	95.4	94.5
+Iteration 4	95.0	94.2
+Iteration 5	95.0	94.2
+Mean	95.1	94.3
+Min	95.0	94.1
+Max	95.4	94.5
+
+All forks
+	Quad. instance	Quad. static
+Median of forks	95.3	95.7
+± (half-range)	0.7	1.0
+Outlier forks		
+JMH: mean	95.6	95.4
+JMH: error (99.9%)	0.7	1.0
+Allocated, bytes/op	0	40
+CPU frequency, MHz	4674	4654
+CPU temperature, °C	78.6	80.4
+
+sqrt (SUBNORMAL)
+
+Fork 1
+	Quad. instance	Quad. static
+Iteration 1	491	497
+Iteration 2	491	498
+Iteration 3	490	498
+Iteration 4	489	497
+Iteration 5	493	500
+Mean	491	498
+Min	489	497
+Max	493	500
+
+Fork 2
+	Quad. instance	Quad. static
+Iteration 1	489	501
+Iteration 2	487	502
+Iteration 3	490	502
+Iteration 4	491	502
+Iteration 5	488	502
+Mean	489	502
+Min	487	501
+Max	491	502
+
+Fork 3
+	Quad. instance	Quad. static
+Iteration 1	493	501
+Iteration 2	490	499
+Iteration 3	489	501
+Iteration 4	490	506
+Iteration 5	492	499
+Mean	491	501
+Min	489	499
+Max	493	506
+
+All forks
+	Quad. instance	Quad. static
+Median of forks	491	501
+± (half-range)	1	2
+Outlier forks		
+JMH: mean	490	500
+JMH: error (99.9%)	2	3
+Allocated, bytes/op	0	40
+CPU frequency, MHz	4614	4610
+CPU temperature, °C	85.1	86.4
+
+Arithmetic, SUBNORMAL_MIXED
+
+assign (copy) (SUBNORMAL_MIXED)
+
+Fork 1
+	Quad. instance
+Iteration 1	1.19
+Iteration 2	1.18
+Iteration 3	1.19
+Iteration 4	1.19
+Iteration 5	1.19
+Mean	1.19
+Min	1.18
+Max	1.19
+
+Fork 2
+	Quad. instance
+Iteration 1	1.26
+Iteration 2	1.31
+Iteration 3	1.28
+Iteration 4	1.23
+Iteration 5	1.28
+Mean	1.27
+Min	1.23
+Max	1.31
+
+Fork 3
+	Quad. instance
+Iteration 1	1.22
+Iteration 2	1.21
+Iteration 3	1.21
+Iteration 4	1.22
+Iteration 5	1.21
+Mean	1.22
+Min	1.21
+Max	1.22
+
+All forks
+	Quad. instance
+Median of forks	1.22
+± (half-range)	0.04
+Outlier forks	
+JMH: mean	1.22
+JMH: error (99.9%)	0.04
+Allocated, bytes/op	0
+CPU frequency, MHz	4564
+CPU temperature, °C	89.6
+
+add (SUBNORMAL_MIXED)
+
+Fork 1
+	Quad. instance	Quad. static
+Iteration 1	3.13	4.88
+Iteration 2	3.11	4.85
+Iteration 3	3.11	4.88
+Iteration 4	3.11	4.88
+Iteration 5	3.11	4.90
+Mean	3.11	4.88
+Min	3.11	4.85
+Max	3.13	4.90
+
+Fork 2
+	Quad. instance	Quad. static
+Iteration 1	3.12	4.90
+Iteration 2	3.10	4.87
+Iteration 3	3.08	4.89
+Iteration 4	3.09	4.89
+Iteration 5	3.09	4.87
+Mean	3.10	4.88
+Min	3.08	4.87
+Max	3.12	4.90
+
+Fork 3
+	Quad. instance	Quad. static
+Iteration 1	3.14	4.94
+Iteration 2	3.13	4.94
+Iteration 3	3.27	4.93
+Iteration 4	3.26	4.91
+Iteration 5	3.26	5.02
+Mean	3.21	4.95
+Min	3.13	4.91
+Max	3.27	5.02
+
+All forks
+	Quad. instance	Quad. static
+Median of forks	3.11	4.88
+± (half-range)	0.06	0.03
+Outlier forks		
+JMH: mean	3.14	4.90
+JMH: error (99.9%)	0.07	0.04
+Allocated, bytes/op	0	40
+CPU frequency, MHz	4585	4602
+CPU temperature, °C	89.3	85.7
+
+subtract (SUBNORMAL_MIXED)
+
+Fork 1
+	Quad. instance	Quad. static
+Iteration 1	3.12	4.94
+Iteration 2	3.12	5.00
+Iteration 3	3.11	4.96
+Iteration 4	3.12	4.89
+Iteration 5	3.15	4.82
+Mean	3.13	4.92
+Min	3.11	4.82
+Max	3.15	5.00
+
+Fork 2
+	Quad. instance	Quad. static
+Iteration 1	3.30	4.99
+Iteration 2	3.15	4.89
+Iteration 3	3.13	4.98
+Iteration 4	3.15	4.91
+Iteration 5	3.14	4.94
+Mean	3.17	4.94
+Min	3.13	4.89
+Max	3.30	4.99
+
+Fork 3
+	Quad. instance	Quad. static
+Iteration 1	3.16	4.88
+Iteration 2	3.19	4.90
+Iteration 3	3.19	4.97
+Iteration 4	3.16	4.90
+Iteration 5	3.16	4.87
+Mean	3.17	4.91
+Min	3.16	4.87
+Max	3.19	4.97
+
+All forks
+	Quad. instance	Quad. static
+Median of forks	3.17	4.92
+± (half-range)	0.02	0.02
+Outlier forks		
+JMH: mean	3.16	4.92
+JMH: error (99.9%)	0.05	0.05
+Allocated, bytes/op	0	40
+CPU frequency, MHz	4585	4583
+CPU temperature, °C	89.4	86.0
+
+multiply (SUBNORMAL_MIXED)
+
+Fork 1
+	Quad. instance	Quad. static
+Iteration 1	73.5	72.8
+Iteration 2	73.4	70.8
+Iteration 3	73.0	70.8
+Iteration 4	72.7	73.3
+Iteration 5	72.9	73.5
+Mean	73.1	72.2
+Min	72.7	70.8
+Max	73.5	73.5
+
+Fork 2
+	Quad. instance	Quad. static
+Iteration 1	72.9	71.0
+Iteration 2	73.6	71.5
+Iteration 3	73.1	71.5
+Iteration 4	73.2	71.5
+Iteration 5	73.1	71.5
+Mean	73.2	71.4
+Min	72.9	71.0
+Max	73.6	71.5
+
+Fork 3
+	Quad. instance	Quad. static
+Iteration 1	73.0	71.8
+Iteration 2	73.1	70.4
+Iteration 3	73.1	70.6
+Iteration 4	73.3	70.6
+Iteration 5	73.7	70.5
+Mean	73.2	70.8
+Min	73.0	70.4
+Max	73.7	71.8
+
+All forks
+	Quad. instance	Quad. static
+Median of forks	73.2	71.4
+± (half-range)	0.1	0.7
+Outlier forks		
+JMH: mean	73.2	71.5
+JMH: error (99.9%)	0.3	1.1
+Allocated, bytes/op	0	40
+CPU frequency, MHz	4640	4599
+CPU temperature, °C	84.3	84.7
+
+divide (SUBNORMAL_MIXED)
+
+Fork 1
+	Quad. instance	Quad. static
+Iteration 1	101	102
+Iteration 2	102	102
+Iteration 3	102	103
+Iteration 4	102	103
+Iteration 5	102	103
+Mean	102	103
+Min	101	102
+Max	102	103
+
+Fork 2
+	Quad. instance	Quad. static
+Iteration 1	102	104
+Iteration 2	102	104
+Iteration 3	101	104
+Iteration 4	101	103
+Iteration 5	102	103
+Mean	102	104
+Min	101	103
+Max	102	104
+
+Fork 3
+	Quad. instance	Quad. static
+Iteration 1	102	103
+Iteration 2	102	102
+Iteration 3	102	102
+Iteration 4	102	102
+Iteration 5	102	102
+Mean	102	102
+Min	102	102
+Max	102	103
+
+All forks
+	Quad. instance	Quad. static
+Median of forks	102	103
+± (half-range)	0	1
+Outlier forks		
+JMH: mean	102	103
+JMH: error (99.9%)	0	1
+Allocated, bytes/op	0	40
+CPU frequency, MHz	4639	4652
+CPU temperature, °C	78.8	79.9
+
+sqrt (SUBNORMAL_MIXED)
+
+Fork 1
+	Quad. instance	Quad. static
+Iteration 1	487	496
+Iteration 2	488	493
+Iteration 3	485	495
+Iteration 4	486	494
+Iteration 5	488	493
+Mean	487	494
+Min	485	493
+Max	488	496
+
+Fork 2
+	Quad. instance	Quad. static
+Iteration 1	486	498
+Iteration 2	484	498
+Iteration 3	483	498
+Iteration 4	484	500
+Iteration 5	483	497
+Mean	484	498
+Min	483	497
+Max	486	500
+
+Fork 3
+	Quad. instance	Quad. static
+Iteration 1	490	500
+Iteration 2	487	499
+Iteration 3	489	501
+Iteration 4	489	501
+Iteration 5	489	505
+Mean	488	501
+Min	487	499
+Max	490	505
+
+All forks
+	Quad. instance	Quad. static
+Median of forks	487	498
+± (half-range)	2	4
+Outlier forks		
+JMH: mean	486	498
+JMH: error (99.9%)	2	4
+Allocated, bytes/op	0	40
+CPU frequency, MHz	4616	4630
+CPU temperature, °C	84.9	85.5
+
+Conversions
+
+BigDecimal counterparts: assign(long) -- BigDecimal.valueOf(long); assign(double) -- new BigDecimal(double, MathContext(38)); doubleValue(), toString() -- the same methods of BigDecimal, on values rounded to 38 digits.
+
+assign(long)
+
+Fork 1
+	Quadruple	BigDecimal
+Iteration 1	1.08	3.34
+Iteration 2	1.10	3.32
+Iteration 3	1.09	3.30
+Iteration 4	1.10	3.31
+Iteration 5	1.09	3.30
+Mean	1.09	3.31
+Min	1.08	3.30
+Max	1.10	3.34
+
+Fork 2
+	Quadruple	BigDecimal
+Iteration 1	1.09	3.33
+Iteration 2	1.09	3.35
+Iteration 3	1.09	3.37
+Iteration 4	1.09	3.35
+Iteration 5	1.09	3.33
+Mean	1.09	3.35
+Min	1.09	3.33
+Max	1.09	3.37
+
+Fork 3
+	Quadruple	BigDecimal
+Iteration 1	1.09	3.31
+Iteration 2	1.09	3.32
+Iteration 3	1.10	3.32
+Iteration 4	1.09	3.31
+Iteration 5	1.09	3.31
+Mean	1.09	3.31
+Min	1.09	3.31
+Max	1.10	3.32
+
+All forks
+	Quadruple	BigDecimal
+Median of forks	1.09	3.31
+± (half-range)	0.00	0.02
+Outlier forks		
+JMH: mean	1.09	3.32
+JMH: error (99.9%)	0.00	0.02
+Allocated, bytes/op	0	39
+CPU frequency, MHz	4563	4641
+CPU temperature, °C	90.0	73.7
+
+assign(double)
+
+Fork 1
+	Quadruple	BigDecimal
+Iteration 1	1.55	1198
+Iteration 2	1.55	1203
+Iteration 3	1.55	1202
+Iteration 4	1.55	1217
+Iteration 5	1.56	1200
+Mean	1.55	1204
+Min	1.55	1198
+Max	1.56	1217
+
+Fork 2
+	Quadruple	BigDecimal
+Iteration 1	1.57	1203
+Iteration 2	1.57	1217
+Iteration 3	1.56	1219
+Iteration 4	1.56	1207
+Iteration 5	1.56	1213
+Mean	1.56	1212
+Min	1.56	1203
+Max	1.57	1219
+
+Fork 3
+	Quadruple	BigDecimal
+Iteration 1	1.55	1209
+Iteration 2	1.55	1209
+Iteration 3	1.55	1212
+Iteration 4	1.55	1219
+Iteration 5	1.55	1219
+Mean	1.55	1213
+Min	1.55	1209
+Max	1.55	1219
+
+All forks
+	Quadruple	BigDecimal
+Median of forks	1.55	1212
+± (half-range)	0.01	5
+Outlier forks		
+JMH: mean	1.56	1210
+JMH: error (99.9%)	0.01	8
+Allocated, bytes/op	0	3106
+CPU frequency, MHz	4628	4621
+CPU temperature, °C	86.1	83.1
+
+assign(double), subnormal
+
+Fork 1
+	Quadruple
+Iteration 1	1.48
+Iteration 2	1.47
+Iteration 3	1.48
+Iteration 4	1.47
+Iteration 5	1.47
+Mean	1.47
+Min	1.47
+Max	1.48
+
+Fork 2
+	Quadruple
+Iteration 1	1.47
+Iteration 2	1.48
+Iteration 3	1.48
+Iteration 4	1.48
+Iteration 5	1.48
+Mean	1.48
+Min	1.47
+Max	1.48
+
+Fork 3
+	Quadruple
+Iteration 1	1.48
+Iteration 2	1.50
+Iteration 3	1.49
+Iteration 4	1.48
+Iteration 5	1.52
+Mean	1.49
+Min	1.48
+Max	1.52
+
+All forks
+	Quadruple
+Median of forks	1.48
+± (half-range)	0.01
+Outlier forks	
+JMH: mean	1.48
+JMH: error (99.9%)	0.01
+Allocated, bytes/op	0
+CPU frequency, MHz	4590
+CPU temperature, °C	89.4
+
+assign(BigDecimal), ~100 digits
+
+Fork 1
+	Quadruple
+Iteration 1	2445
+Iteration 2	2445
+Iteration 3	2433
+Iteration 4	2450
+Iteration 5	2446
+Mean	2444
+Min	2433
+Max	2450
+
+Fork 2
+	Quadruple
+Iteration 1	2457
+Iteration 2	2457
+Iteration 3	2457
+Iteration 4	2467
+Iteration 5	2471
+Mean	2462
+Min	2457
+Max	2471
+
+Fork 3
+	Quadruple
+Iteration 1	2476
+Iteration 2	2494
+Iteration 3	2480
+Iteration 4	2474
+Iteration 5	2478
+Mean	2481
+Min	2474
+Max	2494
+
+All forks
+	Quadruple
+Median of forks	2462
+± (half-range)	18
+Outlier forks	
+JMH: mean	2462
+JMH: error (99.9%)	18
+Allocated, bytes/op	6670
+CPU frequency, MHz	4641
+CPU temperature, °C	81.8
+
+assign(BigDecimal), up to 19 digits
+
+Fork 1
+	Quadruple
+Iteration 1	4381
+Iteration 2	4389
+Iteration 3	4387
+Iteration 4	4401
+Iteration 5	4386
+Mean	4389
+Min	4381
+Max	4401
+
+Fork 2
+	Quadruple
+Iteration 1	4082
+Iteration 2	4070
+Iteration 3	4084
+Iteration 4	4080
+Iteration 5	4076
+Mean	4079
+Min	4070
+Max	4084
+
+Fork 3
+	Quadruple
+Iteration 1	4082
+Iteration 2	4070
+Iteration 3	4076
+Iteration 4	4070
+Iteration 5	4077
+Mean	4075
+Min	4070
+Max	4082
+
+All forks
+	Quadruple
+Median of forks	4079
+± (half-range)	2
+Outlier forks	1 (4389)
+JMH: mean	4181
+JMH: error (99.9%)	163
+Allocated, bytes/op	18377
+CPU frequency, MHz	4528
+CPU temperature, °C	80.5
+
+doubleValue()
+
+Fork 1
+	Quadruple	BigDecimal
+Iteration 1	2.98	158
+Iteration 2	3.00	158
+Iteration 3	2.99	158
+Iteration 4	2.99	158
+Iteration 5	2.99	159
+Mean	2.99	158
+Min	2.98	158
+Max	3.00	159
+
+Fork 2
+	Quadruple	BigDecimal
+Iteration 1	3.02	159
+Iteration 2	3.02	159
+Iteration 3	3.03	159
+Iteration 4	3.03	159
+Iteration 5	3.03	159
+Mean	3.03	159
+Min	3.02	159
+Max	3.03	159
+
+Fork 3
+	Quadruple	BigDecimal
+Iteration 1	3.04	163
+Iteration 2	3.04	162
+Iteration 3	3.04	162
+Iteration 4	3.04	161
+Iteration 5	3.04	161
+Mean	3.04	162
+Min	3.04	161
+Max	3.04	163
+
+All forks
+	Quadruple	BigDecimal
+Median of forks	3.03	159
+± (half-range)	0.02	2
+Outlier forks		
+JMH: mean	3.02	160
+JMH: error (99.9%)	0.02	2
+Allocated, bytes/op	0	501
+CPU frequency, MHz	4563	4585
+CPU temperature, °C	90.1	84.4
+
+bigDecimalValue()
+
+Fork 1
+	Quadruple
+Iteration 1	4881
+Iteration 2	4869
+Iteration 3	4885
+Iteration 4	4889
+Iteration 5	4873
+Mean	4879
+Min	4869
+Max	4889
+
+Fork 2
+	Quadruple
+Iteration 1	4570
+Iteration 2	4570
+Iteration 3	4572
+Iteration 4	4574
+Iteration 5	4565
+Mean	4570
+Min	4565
+Max	4574
+
+Fork 3
+	Quadruple
+Iteration 1	4893
+Iteration 2	4886
+Iteration 3	4856
+Iteration 4	4865
+Iteration 5	4862
+Mean	4872
+Min	4856
+Max	4893
+
+All forks
+	Quadruple
+Median of forks	4872
+± (half-range)	3
+Outlier forks	2 (4570)
+JMH: mean	4774
+JMH: error (99.9%)	160
+Allocated, bytes/op	16993
+CPU frequency, MHz	4637
+CPU temperature, °C	78.7
+
+toString()
+
+Fork 1
+	Quadruple	BigDecimal
+Iteration 1	733	431
+Iteration 2	732	430
+Iteration 3	731	430
+Iteration 4	734	431
+Iteration 5	731	428
+Mean	732	430
+Min	731	428
+Max	734	431
+
+Fork 2
+	Quadruple	BigDecimal
+Iteration 1	730	417
+Iteration 2	731	416
+Iteration 3	732	417
+Iteration 4	729	417
+Iteration 5	731	419
+Mean	731	417
+Min	729	416
+Max	732	419
+
+Fork 3
+	Quadruple	BigDecimal
+Iteration 1	735	429
+Iteration 2	735	424
+Iteration 3	733	424
+Iteration 4	735	424
+Iteration 5	734	430
+Mean	734	426
+Min	733	424
+Max	735	430
+
+All forks
+	Quadruple	BigDecimal
+Median of forks	732	426
+± (half-range)	2	6
+Outlier forks		
+JMH: mean	732	425
+JMH: error (99.9%)	2	6
+Allocated, bytes/op	848	1612
+CPU frequency, MHz	4614	4566
+CPU temperature, °C	86.0	86.1
+
+Parsing: assign(String) / new BigDecimal(String, MathContext(38))
+
+Parsing, short, 1..9 digits
+
+Fork 1
+	Quadruple	BigDecimal
+Iteration 1	1113	41.7
+Iteration 2	1124	41.5
+Iteration 3	1129	41.6
+Iteration 4	1121	41.5
+Iteration 5	1122	41.8
+Mean	1122	41.6
+Min	1113	41.5
+Max	1129	41.8
+
+Fork 2
+	Quadruple	BigDecimal
+Iteration 1	1127	41.7
+Iteration 2	1121	41.7
+Iteration 3	1123	41.7
+Iteration 4	1121	41.8
+Iteration 5	1118	41.9
+Mean	1122	41.8
+Min	1118	41.7
+Max	1127	41.9
+
+Fork 3
+	Quadruple	BigDecimal
+Iteration 1	1148	41.8
+Iteration 2	1151	41.8
+Iteration 3	1150	41.9
+Iteration 4	1156	42.1
+Iteration 5	1153	42.1
+Mean	1152	41.9
+Min	1148	41.8
+Max	1156	42.1
+
+All forks
+	Quadruple	BigDecimal
+Median of forks	1122	41.8
+± (half-range)	15	0.2
+Outlier forks		
+JMH: mean	1132	41.8
+JMH: error (99.9%)	16	0.2
+Allocated, bytes/op	3191	77
+CPU frequency, MHz	4602	4646
+CPU temperature, °C	84.9	81.9
+
+Parsing, 20 digits
+
+Fork 1
+	Quadruple	BigDecimal
+Iteration 1	1796	108
+Iteration 2	1806	107
+Iteration 3	1800	107
+Iteration 4	1811	107
+Iteration 5	1810	107
+Mean	1805	107
+Min	1796	107
+Max	1811	108
+
+Fork 2
+	Quadruple	BigDecimal
+Iteration 1	1822	108
+Iteration 2	1818	108
+Iteration 3	1818	109
+Iteration 4	1812	108
+Iteration 5	1818	108
+Mean	1818	108
+Min	1812	108
+Max	1822	109
+
+Fork 3
+	Quadruple	BigDecimal
+Iteration 1	1783	108
+Iteration 2	1792	109
+Iteration 3	1794	108
+Iteration 4	1779	109
+Iteration 5	1782	109
+Mean	1786	109
+Min	1779	108
+Max	1794	109
+
+All forks
+	Quadruple	BigDecimal
+Median of forks	1805	108
+± (half-range)	16	1
+Outlier forks		
+JMH: mean	1803	108
+JMH: error (99.9%)	16	1
+Allocated, bytes/op	3528	258
+CPU frequency, MHz	4602	4593
+CPU temperature, °C	85.0	86.6
+
+Parsing, 40 digits
+
+Fork 1
+	Quadruple	BigDecimal
+Iteration 1	2437	257
+Iteration 2	2443	255
+Iteration 3	2427	259
+Iteration 4	2442	256
+Iteration 5	2440	257
+Mean	2438	257
+Min	2427	255
+Max	2443	259
+
+Fork 2
+	Quadruple	BigDecimal
+Iteration 1	2505	252
+Iteration 2	2472	253
+Iteration 3	2530	250
+Iteration 4	2510	254
+Iteration 5	2516	252
+Mean	2507	252
+Min	2472	250
+Max	2530	254
+
+Fork 3
+	Quadruple	BigDecimal
+Iteration 1	2534	254
+Iteration 2	2524	254
+Iteration 3	2525	254
+Iteration 4	2547	254
+Iteration 5	2537	255
+Mean	2534	254
+Min	2524	254
+Max	2547	255
+
+All forks
+	Quadruple	BigDecimal
+Median of forks	2507	254
+± (half-range)	48	2
+Outlier forks		
+JMH: mean	2493	254
+JMH: error (99.9%)	47	2
+Allocated, bytes/op	3591	528
+CPU frequency, MHz	4627	4606
+CPU temperature, °C	87.6	83.8
+
+Parsing, 80 digits
+
+Fork 1
+	Quadruple	BigDecimal
+Iteration 1	3415	522
+Iteration 2	3429	522
+Iteration 3	3430	523
+Iteration 4	3429	522
+Iteration 5	3397	522
+Mean	3420	522
+Min	3397	522
+Max	3430	523
+
+Fork 2
+	Quadruple	BigDecimal
+Iteration 1	3518	512
+Iteration 2	3511	514
+Iteration 3	3495	513
+Iteration 4	3486	517
+Iteration 5	3490	519
+Mean	3500	515
+Min	3486	512
+Max	3518	519
+
+Fork 3
+	Quadruple	BigDecimal
+Iteration 1	3515	508
+Iteration 2	3506	507
+Iteration 3	3482	507
+Iteration 4	3478	506
+Iteration 5	3511	511
+Mean	3498	508
+Min	3478	506
+Max	3515	511
+
+All forks
+	Quadruple	BigDecimal
+Median of forks	3498	515
+± (half-range)	40	7
+Outlier forks		
+JMH: mean	3473	515
+JMH: error (99.9%)	44	7
+Allocated, bytes/op	3792	848
+CPU frequency, MHz	4606	4614
+CPU temperature, °C	87.1	84.1
+
+Parsing, 60..100 digits
+
+Fork 1
+	Quadruple	BigDecimal
+Iteration 1	3540	596
+Iteration 2	3529	597
+Iteration 3	3521	593
+Iteration 4	3525	593
+Iteration 5	3521	600
+Mean	3527	596
+Min	3521	593
+Max	3540	600
+
+Fork 2
+	Quadruple	BigDecimal
+Iteration 1	3614	599
+Iteration 2	3623	600
+Iteration 3	3625	599
+Iteration 4	3615	599
+Iteration 5	3617	601
+Mean	3619	600
+Min	3614	599
+Max	3625	601
+
+Fork 3
+	Quadruple	BigDecimal
+Iteration 1	3470	590
+Iteration 2	3471	590
+Iteration 3	3467	591
+Iteration 4	3480	591
+Iteration 5	3467	590
+Mean	3471	591
+Min	3467	590
+Max	3480	591
+
+All forks
+	Quadruple	BigDecimal
+Median of forks	3527	596
+± (half-range)	74	5
+Outlier forks		
+JMH: mean	3539	595
+JMH: error (99.9%)	68	5
+Allocated, bytes/op	3808	840
+CPU frequency, MHz	4602	4619
+CPU temperature, °C	86.9	82.6
+
+Parsing, 40 digits, big exponents
+
+Fork 1
+	Quadruple	BigDecimal
+Iteration 1	2728	258
+Iteration 2	2743	259
+Iteration 3	2740	259
+Iteration 4	2744	261
+Iteration 5	2727	261
+Mean	2736	259
+Min	2727	258
+Max	2744	261
+
+Fork 2
+	Quadruple	BigDecimal
+Iteration 1	2819	259
+Iteration 2	2830	261
+Iteration 3	2819	258
+Iteration 4	2819	260
+Iteration 5	2831	261
+Mean	2823	260
+Min	2819	258
+Max	2831	261
+
+Fork 3
+	Quadruple	BigDecimal
+Iteration 1	2733	260
+Iteration 2	2748	262
+Iteration 3	2766	261
+Iteration 4	2748	263
+Iteration 5	2741	261
+Mean	2747	261
+Min	2733	260
+Max	2766	263
+
+All forks
+	Quadruple	BigDecimal
+Median of forks	2747	260
+± (half-range)	44	1
+Outlier forks		
+JMH: mean	2769	260
+JMH: error (99.9%)	44	2
+Allocated, bytes/op	3596	536
+CPU frequency, MHz	4610	4589
+CPU temperature, °C	85.4	85.0
+
+Parsing, 40 digits, subnormal
+
+Fork 1
+	Quadruple	BigDecimal
+Iteration 1	2538	240
+Iteration 2	2562	240
+Iteration 3	2565	240
+Iteration 4	2570	240
+Iteration 5	2572	241
+Mean	2561	240
+Min	2538	240
+Max	2572	241
+
+Fork 2
+	Quadruple	BigDecimal
+Iteration 1	2524	239
+Iteration 2	2520	239
+Iteration 3	2544	239
+Iteration 4	2534	238
+Iteration 5	2532	239
+Mean	2531	239
+Min	2520	238
+Max	2544	239
+
+Fork 3
+	Quadruple	BigDecimal
+Iteration 1	2690	247
+Iteration 2	2672	246
+Iteration 3	2658	247
+Iteration 4	2681	247
+Iteration 5	2686	248
+Mean	2677	247
+Min	2658	246
+Max	2690	248
+
+All forks
+	Quadruple	BigDecimal
+Median of forks	2561	240
+± (half-range)	73	4
+Outlier forks		
+JMH: mean	2590	242
+JMH: error (99.9%)	71	4
+Allocated, bytes/op	3608	548
+CPU frequency, MHz	4593	4586
+CPU temperature, °C	86.5	84.4
+
+Parsing, integers, 1..38 digits
+
+Fork 1
+	Quadruple	BigDecimal
+Iteration 1	1641	91.1
+Iteration 2	1645	91.7
+Iteration 3	1644	91.5
+Iteration 4	1642	92.0
+Iteration 5	1642	91.7
+Mean	1643	91.6
+Min	1641	91.1
+Max	1645	92.0
+
+Fork 2
+	Quadruple	BigDecimal
+Iteration 1	1666	93.0
+Iteration 2	1674	94.1
+Iteration 3	1675	93.3
+Iteration 4	1673	94.5
+Iteration 5	1678	92.0
+Mean	1673	93.4
+Min	1666	92.0
+Max	1678	94.5
+
+Fork 3
+	Quadruple	BigDecimal
+Iteration 1	1658	91.6
+Iteration 2	1676	91.7
+Iteration 3	1662	91.7
+Iteration 4	1659	91.6
+Iteration 5	1652	92.3
+Mean	1661	91.8
+Min	1652	91.6
+Max	1676	92.3
+
+All forks
+	Quadruple	BigDecimal
+Median of forks	1661	91.8
+± (half-range)	15	0.9
+Outlier forks		
+JMH: mean	1659	92.3
+JMH: error (99.9%)	15	1.1
+Allocated, bytes/op	2917	177
+CPU frequency, MHz	4594	4483
+CPU temperature, °C	87.3	83.9
+
+Parsing, special values (NaN etc.)
+
+Fork 1
+	Quadruple
+Iteration 1	220
+Iteration 2	219
+Iteration 3	220
+Iteration 4	220
+Iteration 5	220
+Mean	220
+Min	219
+Max	220
+
+Fork 2
+	Quadruple
+Iteration 1	217
+Iteration 2	219
+Iteration 3	222
+Iteration 4	220
+Iteration 5	220
+Mean	220
+Min	217
+Max	222
+
+Fork 3
+	Quadruple
+Iteration 1	225
+Iteration 2	224
+Iteration 3	224
+Iteration 4	226
+Iteration 5	226
+Mean	225
+Min	224
+Max	226
+
+All forks
+	Quadruple
+Median of forks	220
+± (half-range)	3
+Outlier forks	
+JMH: mean	221
+JMH: error (99.9%)	3
+Allocated, bytes/op	977
+CPU frequency, MHz	4573
+CPU temperature, °C	85.5
+
+Large arrays: 4K elements, heap 2 GB
+
+add (4K, heap 2 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	5.86	5.86	12.0	12.2	388	403
+Iteration 2	5.83	5.83	12.2	12.3	385	392
+Iteration 3	5.88	5.94	12.3	12.6	388	391
+Iteration 4	5.87	5.87	12.1	12.2	390	401
+Iteration 5	5.84	5.84	12.5	12.8	386	393
+Mean	5.86	5.87	12.2	12.4	387	396
+Min	5.83	5.83	12.0	12.2	385	391
+Max	5.88	5.94	12.5	12.8	390	403
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	5.80	5.86	12.9	13.3	375	386
+Iteration 2	5.90	5.90	12.6	12.8	374	378
+Iteration 3	5.76	5.82	12.7	13.0	374	377
+Iteration 4	5.91	5.90	12.9	13.1	377	388
+Iteration 5	5.84	5.84	12.8	13.0	374	377
+Mean	5.84	5.86	12.8	13.1	375	381
+Min	5.76	5.82	12.6	12.8	374	377
+Max	5.91	5.90	12.9	13.3	377	388
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	5.77	5.77	12.6	12.9	387	398
+Iteration 2	5.77	5.77	12.8	12.9	388	391
+Iteration 3	5.77	5.77	12.9	13.1	390	401
+Iteration 4	5.73	5.73	12.6	13.0	388	392
+Iteration 5	5.78	5.84	12.4	12.7	386	393
+Mean	5.76	5.77	12.6	12.9	388	395
+Min	5.73	5.73	12.4	12.7	386	391
+Max	5.78	5.84	12.9	13.1	390	401
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	5.84	5.86	12.6	12.9	387	395
+± (half-range)	0.05	0.05	0.3	0.3	6	7
+Outlier forks						
+JMH: mean	5.82	5.84	12.5	12.8	383	391
+JMH: error (99.9%)	0.06	0.06	0.3	0.4	7	9
+Busy cores	1.00		1.02		1.02	
+GC pauses, ns/op	0		0.045		1.16	
+Allocated, bytes/op	0		40		711	
+CPU frequency, MHz	4549		4555		4623	
+CPU temperature, °C	90.0		89.8		81.3	
+
+subtract (4K, heap 2 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	5.64	5.64	12.4	13.0	410	421
+Iteration 2	5.66	5.66	13.2	13.5	407	411
+Iteration 3	5.95	5.95	12.9	13.3	409	421
+Iteration 4	5.92	5.98	13.4	13.5	409	412
+Iteration 5	5.91	5.91	13.6	13.9	410	422
+Mean	5.82	5.83	13.1	13.4	409	417
+Min	5.64	5.64	12.4	13.0	407	411
+Max	5.95	5.98	13.6	13.9	410	422
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	5.69	5.69	12.4	12.9	404	416
+Iteration 2	5.67	5.72	12.7	13.1	404	412
+Iteration 3	5.68	5.67	12.7	13.0	406	417
+Iteration 4	5.76	5.76	12.8	13.2	404	408
+Iteration 5	5.71	5.76	12.6	12.7	407	423
+Mean	5.70	5.72	12.6	13.0	405	415
+Min	5.67	5.67	12.4	12.7	404	408
+Max	5.76	5.76	12.8	13.2	407	423
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	5.81	5.87	13.3	14.1	405	416
+Iteration 2	5.89	5.89	13.1	13.2	402	410
+Iteration 3	5.78	5.83	13.0	13.1	404	416
+Iteration 4	5.80	5.80	12.7	12.9	407	414
+Iteration 5	5.88	5.88	12.8	13.1	405	417
+Mean	5.83	5.85	13.0	13.3	405	415
+Min	5.78	5.80	12.7	12.9	402	410
+Max	5.89	5.89	13.3	14.1	407	417
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	5.82	5.83	13.0	13.3	405	415
+± (half-range)	0.07	0.07	0.2	0.2	2	1
+Outlier forks						
+JMH: mean	5.78	5.80	12.9	13.2	406	416
+JMH: error (99.9%)	0.11	0.12	0.4	0.4	2	5
+Busy cores	1.00		1.03		1.02	
+GC pauses, ns/op	0		0.049		1.30	
+Allocated, bytes/op	0		40		768	
+CPU frequency, MHz	4501		4590		4598	
+CPU temperature, °C	90.0		89.3		80.5	
+
+multiply (4K, heap 2 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	64.1	64.7	64.0	65.3	499	513
+Iteration 2	63.9	63.9	64.0	64.0	498	503
+Iteration 3	64.2	64.2	64.8	65.4	499	508
+Iteration 4	64.0	64.0	65.1	65.1	498	502
+Iteration 5	64.5	64.5	64.7	66.0	499	508
+Mean	64.1	64.3	64.5	65.2	499	507
+Min	63.9	63.9	64.0	64.0	498	502
+Max	64.5	64.7	65.1	66.0	499	513
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	64.5	65.1	64.7	64.7	500	509
+Iteration 2	64.2	64.2	64.7	64.6	502	506
+Iteration 3	64.0	64.7	64.8	65.5	498	507
+Iteration 4	63.7	63.7	64.6	65.3	496	500
+Iteration 5	64.5	64.4	65.5	66.1	499	513
+Mean	64.2	64.4	64.9	65.2	499	507
+Min	63.7	63.7	64.6	64.6	496	500
+Max	64.5	65.1	65.5	66.1	502	513
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	64.4	64.4	65.5	66.1	493	502
+Iteration 2	64.7	64.7	65.7	65.7	490	494
+Iteration 3	65.1	65.1	64.6	65.3	490	494
+Iteration 4	64.7	65.4	64.4	64.4	490	499
+Iteration 5	64.9	65.5	65.1	65.7	490	494
+Mean	64.8	65.0	65.1	65.4	491	497
+Min	64.4	64.4	64.4	64.4	490	494
+Max	65.1	65.5	65.7	66.1	493	502
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	64.2	64.4	64.9	65.2	499	507
+± (half-range)	0.3	0.4	0.3	0.1	4	5
+Outlier forks						
+JMH: mean	64.4	64.6	64.8	65.3	496	504
+JMH: error (99.9%)	0.4	0.6	0.5	0.7	5	7
+Busy cores	1.00		1.01		1.02	
+GC pauses, ns/op	0		0.078		0.996	
+Allocated, bytes/op	0		40		695	
+CPU frequency, MHz	4599		4379		4625	
+CPU temperature, °C	84.3		86.2		81.3	
+
+divide (4K, heap 2 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	96.3	96.2	98.1	98.1	430	434
+Iteration 2	96.3	96.3	97.4	98.4	431	435
+Iteration 3	96.5	96.5	98.0	98.9	431	435
+Iteration 4	96.3	96.2	98.1	98.0	431	434
+Iteration 5	96.5	97.4	97.8	97.7	429	437
+Mean	96.4	96.5	97.9	98.2	430	435
+Min	96.3	96.2	97.4	97.7	429	434
+Max	96.5	97.4	98.1	98.9	431	437
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	96.6	96.5	98.1	98.0	430	438
+Iteration 2	96.6	96.6	97.9	97.9	434	442
+Iteration 3	97.0	97.0	98.4	98.3	430	434
+Iteration 4	97.2	97.1	98.2	99.1	432	436
+Iteration 5	96.7	96.7	98.2	98.1	431	439
+Mean	96.8	96.8	98.1	98.3	431	438
+Min	96.6	96.5	97.9	97.9	430	434
+Max	97.2	97.1	98.4	99.1	434	442
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	96.0	96.0	99.1	100	429	438
+Iteration 2	95.7	95.6	99.0	99.0	429	437
+Iteration 3	95.7	95.7	99.0	100.0	431	436
+Iteration 4	95.7	95.7	98.7	98.7	432	436
+Iteration 5	95.8	95.7	98.5	99.5	432	440
+Mean	95.8	95.7	98.9	99.4	431	437
+Min	95.7	95.6	98.5	98.7	429	436
+Max	96.0	96.0	99.1	100	432	440
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	96.4	96.5	98.1	98.3	431	437
+± (half-range)	0.5	0.5	0.5	0.6	0	1
+Outlier forks						
+JMH: mean	96.3	96.3	98.3	98.7	431	437
+JMH: error (99.9%)	0.5	0.6	0.5	0.8	1	2
+Busy cores	0.999		1.00		1.01	
+GC pauses, ns/op	0		0.039		0.861	
+Allocated, bytes/op	0		40		609	
+CPU frequency, MHz	4611		4623		4627	
+CPU temperature, °C	80.7		79.8		80.9	
+
+Large arrays: 4M elements, heap 4 GB
+
+add (4M, heap 4 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	18.0	18.1	21.1	25.8	420	954
+Iteration 2	18.1	18.1	21.2	25.8	440	1192
+Iteration 3	18.0	18.2	21.1	26.0	419	839
+Iteration 4	18.2	18.2	21.2	26.0	423	956
+Iteration 5	18.1	18.2	21.1	25.8	424	992
+Mean	18.1	18.2	21.1	25.9	425	987
+Min	18.0	18.1	21.1	25.8	419	839
+Max	18.2	18.2	21.2	26.0	440	1192
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	17.8	18.1	21.1	25.8	432	854
+Iteration 2	17.8	17.9	21.2	25.8	439	1032
+Iteration 3	17.8	17.9	21.2	25.8	431	949
+Iteration 4	17.8	17.9	21.1	25.8	429	896
+Iteration 5	17.8	17.9	21.1	25.6	430	1009
+Mean	17.8	17.9	21.2	25.8	432	948
+Min	17.8	17.9	21.1	25.6	429	854
+Max	17.8	18.1	21.2	25.8	439	1032
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	18.0	18.1	21.7	27.3	432	980
+Iteration 2	18.1	18.1	20.9	25.6	451	1218
+Iteration 3	18.2	18.2	20.9	25.6	410	608
+Iteration 4	18.1	18.2	20.9	25.8	453	1240
+Iteration 5	18.2	18.2	20.9	25.4	434	1011
+Mean	18.1	18.2	21.1	26.0	436	1011
+Min	18.0	18.1	20.9	25.4	410	608
+Max	18.2	18.2	21.7	27.3	453	1240
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	18.1	18.2	21.1	25.9	432	987
+± (half-range)	0.1	0.1	0.1	0.1	6	32
+Outlier forks						
+JMH: mean	18.0	18.1	21.1	25.9	431	982
+JMH: error (99.9%)	0.2	0.2	0.2	0.5	12	171
+Busy cores	1.00		1.23		2.30	
+GC pauses, ns/op	0		0.413		33.4	
+Allocated, bytes/op	0		40		688	
+CPU frequency, MHz	4500		4580		4505	
+CPU temperature, °C	81.7		84.3		90.0	
+
+subtract (4M, heap 4 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	18.0	18.1	21.1	25.6	443	889
+Iteration 2	18.0	18.1	20.9	25.6	447	1001
+Iteration 3	18.0	18.1	20.9	25.8	465	1221
+Iteration 4	17.9	17.9	20.9	25.6	446	894
+Iteration 5	17.9	17.9	20.9	25.6	447	930
+Mean	18.0	18.0	21.0	25.7	450	987
+Min	17.9	17.9	20.9	25.6	443	889
+Max	18.0	18.1	21.1	25.8	465	1221
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	17.9	17.9	21.8	27.5	446	823
+Iteration 2	17.9	17.9	21.0	25.6	453	1018
+Iteration 3	17.9	18.1	21.0	26.0	468	1216
+Iteration 4	18.0	18.1	21.1	25.6	452	1001
+Iteration 5	18.0	18.1	21.0	25.8	446	846
+Mean	18.0	18.0	21.2	26.1	453	981
+Min	17.9	17.9	21.0	25.6	446	823
+Max	18.0	18.1	21.8	27.5	468	1216
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	18.1	18.2	22.1	27.7	453	896
+Iteration 2	18.1	18.1	21.2	25.8	457	1011
+Iteration 3	18.1	18.2	21.3	26.0	472	1223
+Iteration 4	18.2	18.2	21.3	26.0	456	970
+Iteration 5	18.1	18.2	21.2	26.0	455	875
+Mean	18.1	18.2	21.4	26.3	459	995
+Min	18.1	18.1	21.2	25.8	453	875
+Max	18.2	18.2	22.1	27.7	472	1223
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	18.0	18.0	21.2	26.1	453	987
+± (half-range)	0.1	0.1	0.2	0.3	4	7
+Outlier forks						
+JMH: mean	18.0	18.1	21.2	26.0	454	988
+JMH: error (99.9%)	0.1	0.1	0.4	0.7	9	144
+Busy cores	1.00		1.23		2.17	
+GC pauses, ns/op	0		0.425		33.2	
+Allocated, bytes/op	0		40		768	
+CPU frequency, MHz	4633		4617		4531	
+CPU temperature, °C	82.0		83.7		88.0	
+
+multiply (4M, heap 4 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	64.7	65.0	68.4	68.5	550	1285
+Iteration 2	64.5	65.0	79.4	79.9	535	1092
+Iteration 3	64.7	65.0	79.8	80.3	537	1123
+Iteration 4	64.7	65.0	68.8	84.6	534	904
+Iteration 5	64.7	64.4	64.8	65.0	536	1109
+Mean	64.7	64.8	72.2	75.7	538	1102
+Min	64.5	64.4	64.8	65.0	534	904
+Max	64.7	65.0	79.8	84.6	550	1285
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	65.4	65.6	71.5	89.4	546	1285
+Iteration 2	65.3	65.6	80.6	80.3	535	1090
+Iteration 3	65.0	65.6	81.1	81.1	533	1130
+Iteration 4	65.1	65.6	73.6	88.8	526	894
+Iteration 5	65.3	65.6	66.0	66.2	532	1109
+Mean	65.2	65.6	74.6	81.1	534	1101
+Min	65.0	65.6	66.0	66.2	526	894
+Max	65.4	65.6	81.1	89.4	546	1285
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	65.3	65.0	69.4	69.7	544	1280
+Iteration 2	65.2	65.0	80.1	80.3	530	1097
+Iteration 3	65.2	65.6	80.5	80.3	530	1042
+Iteration 4	65.1	65.0	72.9	88.8	529	992
+Iteration 5	65.2	65.6	65.3	65.6	531	1104
+Mean	65.2	65.2	73.7	76.9	533	1103
+Min	65.1	65.0	65.3	65.6	529	992
+Max	65.3	65.6	80.5	88.8	544	1280
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	65.2	65.2	73.7	76.9	534	1102
+± (half-range)	0.3	0.4	1.2	0.6	3	1
+Outlier forks				2 (81.1)		
+JMH: mean	65.0	65.2	73.5	77.9	535	1102
+JMH: error (99.9%)	0.3	0.4	6.7	9.3	7	127
+Busy cores	1.00		1.05		2.06	
+GC pauses, ns/op	0		0.274		33.7	
+Allocated, bytes/op	0		40		694	
+CPU frequency, MHz	4622		4628		4561	
+CPU temperature, °C	84.7		84.7		88.4	
+
+divide (4M, heap 4 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	102	103	114	134	485	1023
+Iteration 2	102	103	107	129	488	1075
+Iteration 3	102	103	119	119	483	863
+Iteration 4	102	103	119	120	487	1061
+Iteration 5	102	103	119	118	487	985
+Mean	102	103	116	124	486	1001
+Min	102	103	107	118	483	863
+Max	102	103	119	134	488	1075
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	102	102	113	134	488	1092
+Iteration 2	102	102	106	127	488	1090
+Iteration 3	102	102	119	118	482	885
+Iteration 4	102	103	119	119	485	1070
+Iteration 5	102	102	119	140	465	665
+Mean	102	102	115	128	481	960
+Min	102	102	106	118	465	665
+Max	102	103	119	140	488	1092
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	103	103	116	158	477	1023
+Iteration 2	104	103	106	106	478	1073
+Iteration 3	103	104	120	120	472	856
+Iteration 4	103	104	121	122	477	1051
+Iteration 5	103	103	121	122	471	899
+Mean	103	104	117	125	475	980
+Min	103	103	106	106	471	856
+Max	104	104	121	158	478	1073
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	102	103	116	125	481	980
+± (half-range)	1	1	1	2	5	21
+Outlier forks						
+JMH: mean	102	103	116	126	481	981
+JMH: error (99.9%)	1	1	6	13	8	131
+Busy cores	1.00		1.08		2.06	
+GC pauses, ns/op	0		0.731		30.9	
+Allocated, bytes/op	0		40		611	
+CPU frequency, MHz	4429		4652		4554	
+CPU temperature, °C	81.9		80.8		88.4	
+
+Large arrays: 8M elements, heap 8 GB
+
+add (8M, heap 8 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	17.8	17.9	35.6	35.5	431	1158
+Iteration 2	17.8	17.7	22.9	32.8	418	978
+Iteration 3	17.8	17.9	33.5	33.7	416	894
+Iteration 4	17.8	17.9	27.9	27.9	417	901
+Iteration 5	17.8	17.9	21.3	30.8	418	986
+Mean	17.8	17.8	28.2	32.1	420	983
+Min	17.8	17.7	21.3	27.9	416	894
+Max	17.8	17.9	35.6	35.5	431	1158
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	18.0	18.1	35.7	35.8	420	960
+Iteration 2	18.1	18.2	23.2	33.2	438	1190
+Iteration 3	18.1	18.2	35.2	35.8	419	864
+Iteration 4	18.1	18.2	30.9	31.0	421	930
+Iteration 5	18.1	18.1	21.7	31.0	422	994
+Mean	18.1	18.2	29.3	33.3	424	988
+Min	18.0	18.1	21.7	31.0	419	864
+Max	18.1	18.2	35.7	35.8	438	1190
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	18.0	18.1	35.7	35.8	427	1178
+Iteration 2	18.0	18.1	22.9	33.0	429	993
+Iteration 3	18.0	18.1	35.1	35.5	425	896
+Iteration 4	18.0	18.1	30.6	30.7	427	923
+Iteration 5	18.0	18.1	21.4	30.8	428	999
+Mean	18.0	18.1	29.1	33.1	427	998
+Min	18.0	18.1	21.4	30.7	425	896
+Max	18.0	18.1	35.7	35.8	429	1178
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	18.0	18.1	29.1	33.1	424	988
+± (half-range)	0.1	0.2	0.5	0.6	4	7
+Outlier forks						
+JMH: mean	17.9	18.0	28.9	32.9	424	990
+JMH: error (99.9%)	0.1	0.2	6.5	2.6	7	112
+Busy cores	1.00		1.18		2.32	
+GC pauses, ns/op	0		0.330		33.3	
+Allocated, bytes/op	0		40		688	
+CPU frequency, MHz	4444		4620		4442	
+CPU temperature, °C	82.5		82.5		89.7	
+
+subtract (8M, heap 8 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	18.0	18.1	35.4	35.8	446	867
+Iteration 2	18.0	18.1	23.2	33.0	446	999
+Iteration 3	17.9	17.9	34.1	34.3	463	1212
+Iteration 4	17.9	17.9	30.4	30.7	446	933
+Iteration 5	17.9	17.9	21.6	31.0	445	892
+Mean	17.9	17.9	29.0	32.9	449	981
+Min	17.9	17.9	21.6	30.7	445	867
+Max	18.0	18.1	35.4	35.8	463	1212
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	17.9	18.1	35.4	35.8	450	848
+Iteration 2	18.0	18.1	23.2	33.4	455	1013
+Iteration 3	18.0	18.1	34.6	34.6	471	1227
+Iteration 4	17.9	17.9	30.6	30.7	454	970
+Iteration 5	17.9	17.9	21.6	30.8	450	871
+Mean	17.9	18.0	29.1	33.0	456	986
+Min	17.9	17.9	21.6	30.7	450	848
+Max	18.0	18.1	35.4	35.8	471	1227
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	18.0	18.1	35.6	35.5	442	774
+Iteration 2	18.1	18.1	23.0	33.0	471	1222
+Iteration 3	18.0	18.2	35.9	36.4	452	1017
+Iteration 4	18.0	18.1	30.4	30.4	454	1036
+Iteration 5	18.1	18.2	21.6	31.0	448	805
+Mean	18.0	18.1	29.3	33.2	453	971
+Min	18.0	18.1	21.6	30.4	442	774
+Max	18.1	18.2	35.9	36.4	471	1222
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	17.9	18.0	29.1	33.0	453	981
+± (half-range)	0.0	0.1	0.2	0.1	3	8
+Outlier forks						
+JMH: mean	18.0	18.0	29.1	33.1	453	979
+JMH: error (99.9%)	0.1	0.1	6.4	2.3	10	158
+Busy cores	1.00		1.18		2.16	
+GC pauses, ns/op	0		0.330		32.7	
+Allocated, bytes/op	0		40		768	
+CPU frequency, MHz	4631		4627		4501	
+CPU temperature, °C	82.9		82.8		90.1	
+
+multiply (8M, heap 8 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	65.7	66.2	67.8	97.2	560	1281
+Iteration 2	65.7	65.6	70.5	131	546	1099
+Iteration 3	65.8	65.6	69.6	127	547	1096
+Iteration 4	65.7	66.2	71.4	171	544	955
+Iteration 5	65.8	66.2	72.3	72.1	548	1117
+Mean	65.7	65.9	70.3	120	549	1110
+Min	65.7	65.6	67.8	72.1	544	955
+Max	65.8	66.2	72.3	171	560	1281
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	65.3	65.6	69.5	98.9	553	1285
+Iteration 2	65.6	65.6	71.8	130	534	1097
+Iteration 3	65.4	66.2	71.8	130	537	1123
+Iteration 4	65.4	65.6	73.5	173	527	911
+Iteration 5	65.4	65.6	74.5	74.5	531	1100
+Mean	65.4	65.7	72.2	121	536	1103
+Min	65.3	65.6	69.5	74.5	527	911
+Max	65.6	66.2	74.5	173	553	1285
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	65.5	66.2	68.8	98.3	559	1293
+Iteration 2	65.3	65.6	71.6	133	541	1106
+Iteration 3	65.2	65.6	71.3	129	546	1146
+Iteration 4	65.1	65.6	72.7	172	537	907
+Iteration 5	65.1	65.6	73.8	73.9	542	1115
+Mean	65.2	65.7	71.6	121	545	1113
+Min	65.1	65.6	68.8	73.9	537	907
+Max	65.5	66.2	73.8	172	559	1293
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	65.4	65.7	71.6	121	545	1110
+± (half-range)	0.3	0.1	1.0	1	6	5
+Outlier forks						
+JMH: mean	65.5	65.8	71.4	121	543	1109
+JMH: error (99.9%)	0.3	0.3	2.0	37	10	128
+Busy cores	1.00		1.69		2.04	
+GC pauses, ns/op	0		3.48		33.3	
+Allocated, bytes/op	0		40		694	
+CPU frequency, MHz	4594		4564		4513	
+CPU temperature, °C	85.6		85.6		89.8	
+
+divide (8M, heap 8 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	102	103	107	136	467	983
+Iteration 2	102	103	109	167	473	1060
+Iteration 3	103	104	109	167	468	851
+Iteration 4	103	103	111	211	473	1048
+Iteration 5	102	103	112	113	473	1067
+Mean	103	103	110	159	471	1002
+Min	102	103	107	113	467	851
+Max	103	104	112	211	473	1067
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	102	103	107	136	478	1025
+Iteration 2	103	103	110	168	483	1080
+Iteration 3	103	103	110	169	476	859
+Iteration 4	103	103	113	213	480	1057
+Iteration 5	103	103	113	113	482	1081
+Mean	103	103	111	160	480	1021
+Min	102	103	107	113	476	859
+Max	103	103	113	213	483	1081
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	103	103	106	136	481	1082
+Iteration 2	103	104	109	170	480	1085
+Iteration 3	104	104	109	167	472	867
+Iteration 4	103	104	110	209	477	1061
+Iteration 5	103	103	108	164	456	657
+Mean	103	104	108	169	473	950
+Min	103	103	106	136	456	657
+Max	104	104	110	209	481	1085
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	103	103	110	160	473	1002
+± (half-range)	0	0	1	0	4	9
+Outlier forks				3 (169)		3 (950)
+JMH: mean	103	103	110	163	475	991
+JMH: error (99.9%)	0	1	2	34	8	134
+Busy cores	1.00		1.45		2.13	
+GC pauses, ns/op	0		3.46		30.3	
+Allocated, bytes/op	0		40		610	
+CPU frequency, MHz	4617		4604		4563	
+CPU temperature, °C	81.5		82.4		89.3	
+
+Large arrays: 8M elements, heap 6 GB
+
+add (8M, heap 6 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	18.0	18.1	35.5	35.8	433	1158
+Iteration 2	17.9	17.9	25.6	37.4	427	1132
+Iteration 3	18.1	18.2	21.2	30.4	432	1088
+Iteration 4	18.1	18.1	20.4	20.5	424	979
+Iteration 5	18.0	18.2	21.2	30.4	434	1106
+Mean	18.0	18.1	24.8	30.9	430	1093
+Min	17.9	17.9	20.4	20.5	424	979
+Max	18.1	18.2	35.5	37.4	434	1158
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	18.1	18.2	36.0	36.1	440	1090
+Iteration 2	18.2	18.2	27.1	39.1	442	1165
+Iteration 3	18.1	18.2	23.7	23.8	444	1242
+Iteration 4	18.1	18.2	21.7	30.8	431	969
+Iteration 5	18.1	18.1	21.7	31.2	441	1093
+Mean	18.1	18.2	26.0	32.2	439	1112
+Min	18.1	18.1	21.7	23.8	431	969
+Max	18.2	18.2	36.0	39.1	444	1242
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	18.1	18.1	35.8	35.8	442	1090
+Iteration 2	18.1	18.1	26.6	52.9	448	1259
+Iteration 3	18.1	18.2	21.5	30.6	444	1167
+Iteration 4	18.1	18.1	21.7	21.9	431	980
+Iteration 5	18.1	18.2	21.7	31.0	442	1086
+Mean	18.1	18.1	25.5	34.4	441	1116
+Min	18.1	18.1	21.5	21.9	431	980
+Max	18.1	18.2	35.8	52.9	448	1259
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	18.1	18.1	25.5	32.2	439	1112
+± (half-range)	0.0	0.1	0.6	0.7	6	12
+Outlier forks				3 (34.4)		
+JMH: mean	18.1	18.1	25.4	32.5	437	1107
+JMH: error (99.9%)	0.1	0.1	6.1	8.4	8	92
+Busy cores	1.00		1.27		2.53	
+GC pauses, ns/op	0		0.522		33.0	
+Allocated, bytes/op	0		40		688	
+CPU frequency, MHz	4612		4606		4472	
+CPU temperature, °C	82.4		84.1		90.1	
+
+subtract (8M, heap 6 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	17.8	17.9	35.5	35.8	464	1249
+Iteration 2	17.8	18.1	26.4	38.1	454	998
+Iteration 3	17.8	17.9	24.4	24.6	463	1113
+Iteration 4	17.9	18.1	21.7	30.8	467	1237
+Iteration 5	17.8	17.9	20.5	20.5	467	1235
+Mean	17.8	17.9	25.7	29.9	463	1167
+Min	17.8	17.9	20.5	20.5	454	998
+Max	17.9	18.1	35.5	38.1	467	1249
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	18.0	18.1	35.7	35.8	470	1330
+Iteration 2	17.9	17.9	27.0	53.4	463	1123
+Iteration 3	17.9	18.1	21.5	30.8	462	1106
+Iteration 4	17.9	18.1	21.1	21.1	467	1259
+Iteration 5	17.9	17.9	21.7	31.2	464	1187
+Mean	17.9	18.0	25.4	34.4	465	1201
+Min	17.9	17.9	21.1	21.1	462	1106
+Max	18.0	18.1	35.7	53.4	470	1330
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	18.0	18.1	24.2	73.0	465	1233
+Iteration 2	17.9	17.9	27.7	27.7	465	1131
+Iteration 3	18.0	18.2	25.5	37.7	465	1131
+Iteration 4	18.0	18.1	21.5	21.7	467	1184
+Iteration 5	18.0	18.1	21.6	31.0	461	1191
+Mean	18.0	18.1	24.1	38.2	465	1174
+Min	17.9	17.9	21.5	21.7	461	1131
+Max	18.0	18.2	27.7	73.0	467	1233
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	17.9	18.0	25.4	34.4	465	1174
+± (half-range)	0.1	0.1	0.2		1	17
+Outlier forks			3 (24.1)	1 (29.9), 3 (38.2)		
+JMH: mean	17.9	18.0	25.1	34.2	464	1181
+JMH: error (99.9%)	0.1	0.1	5.2	14.6	4	88
+Busy cores	1.00		1.37		2.53	
+GC pauses, ns/op	0		0.528		33.8	
+Allocated, bytes/op	0		40		768	
+CPU frequency, MHz	4628		4589		4494	
+CPU temperature, °C	82.7		84.5		90.1	
+
+multiply (8M, heap 6 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	64.9	65.0	75.4	192	560	1448
+Iteration 2	65.0	65.0	71.2	120	553	1206
+Iteration 3	65.1	65.6	75.8	101	543	1097
+Iteration 4	65.2	65.6	83.1	113	554	1223
+Iteration 5	65.2	65.6	71.4	122	543	1097
+Mean	65.1	65.3	75.4	129	551	1214
+Min	64.9	65.0	71.2	101	543	1097
+Max	65.2	65.6	83.1	192	560	1448
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	65.7	65.6	74.1	193	538	1183
+Iteration 2	65.8	65.6	70.5	118	545	1411
+Iteration 3	65.8	66.2	74.3	98.9	539	1197
+Iteration 4	65.6	65.6	82.0	111	537	1183
+Iteration 5	65.6	65.6	70.5	123	531	1072
+Mean	65.7	65.7	74.3	129	538	1209
+Min	65.6	65.6	70.5	98.9	531	1072
+Max	65.8	66.2	82.0	193	545	1411
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	65.6	66.2	74.5	192	529	1068
+Iteration 2	65.6	65.6	70.4	117	547	1438
+Iteration 3	66.3	66.8	74.0	98.3	536	1177
+Iteration 4	66.0	66.2	82.3	112	538	1187
+Iteration 5	66.1	66.8	70.7	122	543	1233
+Mean	65.9	66.3	74.4	128	539	1220
+Min	65.6	65.6	70.4	98.3	529	1068
+Max	66.3	66.8	82.3	192	547	1438
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	65.7	65.7	74.4	129	539	1214
+± (half-range)	0.4	0.5	0.6	1	6	6
+Outlier forks						
+JMH: mean	65.6	65.8	74.7	129	542	1215
+JMH: error (99.9%)	0.4	0.6	4.8	36	9	133
+Busy cores	1.00		1.73		2.25	
+GC pauses, ns/op	0		3.91		33.2	
+Allocated, bytes/op	0		40		694	
+CPU frequency, MHz	4614		4587		4450	
+CPU temperature, °C	85.8		85.5		90.1	
+
+divide (8M, heap 6 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	103	103	113	231	472	1017
+Iteration 2	103	104	109	160	482	1136
+Iteration 3	103	103	113	137	473	1020
+Iteration 4	103	104	121	151	490	1352
+Iteration 5	103	104	109	160	483	1162
+Mean	103	103	113	168	480	1137
+Min	103	103	109	137	472	1017
+Max	103	104	121	231	490	1352
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	102	102	114	233	493	1165
+Iteration 2	102	102	110	159	487	1062
+Iteration 3	102	102	113	138	486	1061
+Iteration 4	102	102	119	119	498	1255
+Iteration 5	102	102	123	181	486	1184
+Mean	102	102	116	166	490	1145
+Min	102	102	110	119	486	1061
+Max	102	102	123	233	498	1255
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	102	103	114	233	485	1148
+Iteration 2	102	102	110	159	475	1044
+Iteration 3	102	102	114	138	474	1049
+Iteration 4	102	103	120	120	486	1256
+Iteration 5	102	101	124	182	477	1165
+Mean	102	102	116	167	479	1132
+Min	102	101	110	120	474	1044
+Max	102	103	124	233	486	1256
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	102	102	116	167	480	1137
+± (half-range)	1	1	2	1	5	6
+Outlier forks						
+JMH: mean	102	102	115	167	483	1138
+JMH: error (99.9%)	1	1	5	41	8	105
+Busy cores	1.00		1.44		2.36	
+GC pauses, ns/op	0		3.58		32.5	
+Allocated, bytes/op	0		40		610	
+CPU frequency, MHz	4611		4598		4395	
+CPU temperature, °C	83.1		83.0		90.1	
+
+Large arrays: 8M elements, heap 5 GB
+
+add (8M, heap 5 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	18.9	18.9	26.6	38.1	437	1228
+Iteration 2	18.9	18.9	21.3	30.4	442	1326
+Iteration 3	19.0	19.1	24.0	36.0	442	1284
+Iteration 4	18.9	18.9	21.3	30.6	433	1070
+Iteration 5	18.9	19.2	22.4	43.9	444	1336
+Mean	18.9	19.0	23.1	35.8	440	1249
+Min	18.9	18.9	21.3	30.4	433	1070
+Max	19.0	19.2	26.6	43.9	444	1336
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	18.9	18.9	27.0	38.9	445	1214
+Iteration 2	18.9	19.1	22.3	31.8	446	1217
+Iteration 3	18.9	18.9	23.6	42.9	452	1374
+Iteration 4	18.9	18.9	21.5	30.8	449	1318
+Iteration 5	18.9	18.9	22.1	43.5	453	1377
+Mean	18.9	18.9	23.3	37.6	449	1300
+Min	18.9	18.9	21.5	30.8	445	1214
+Max	18.9	19.1	27.0	43.5	453	1377
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	19.1	19.1	34.2	34.0	452	1361
+Iteration 2	19.0	18.9	21.9	31.4	444	1131
+Iteration 3	19.1	19.1	21.7	31.0	444	1265
+Iteration 4	19.1	19.1	21.6	30.8	450	1358
+Iteration 5	19.1	19.1	21.6	30.8	442	1178
+Mean	19.1	19.0	24.2	31.6	446	1259
+Min	19.0	18.9	21.6	30.8	442	1131
+Max	19.1	19.1	34.2	34.0	452	1361
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	18.9	19.0	23.3	35.8	446	1259
+± (half-range)	0.1	0.1	0.5	0.9	5	26
+Outlier forks				3 (31.6)		
+JMH: mean	19.0	19.0	23.5	35.0	445	1269
+JMH: error (99.9%)	0.1	0.1	3.7	5.5	6	101
+Busy cores	1.00		1.55		2.84	
+GC pauses, ns/op	0		1.02		33.4	
+Allocated, bytes/op	0		40		688	
+CPU frequency, MHz	4641		4577		4453	
+CPU temperature, °C	82.9		85.0		90.1	
+
+subtract (8M, heap 5 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	17.9	17.9	26.7	38.6	469	1335
+Iteration 2	17.9	17.9	21.6	30.8	465	1209
+Iteration 3	17.9	18.1	24.2	36.2	472	1291
+Iteration 4	17.9	18.1	21.5	30.8	471	1343
+Iteration 5	17.7	17.7	22.5	45.5	476	1397
+Mean	17.9	17.9	23.3	36.4	470	1315
+Min	17.7	17.7	21.5	30.8	465	1209
+Max	17.9	18.1	26.7	45.5	476	1397
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	18.0	18.1	26.9	38.6	473	1342
+Iteration 2	18.0	18.1	21.4	30.8	467	1203
+Iteration 3	17.9	18.1	24.2	36.0	468	1318
+Iteration 4	18.0	18.1	21.4	30.8	472	1405
+Iteration 5	18.0	17.9	22.6	42.1	469	1360
+Mean	18.0	18.0	23.3	35.7	470	1326
+Min	17.9	17.9	21.4	30.8	467	1203
+Max	18.0	18.1	26.9	42.1	473	1405
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	18.0	18.1	27.1	39.1	480	1329
+Iteration 2	18.1	18.2	22.2	31.6	470	1143
+Iteration 3	18.0	18.1	23.9	43.1	481	1388
+Iteration 4	18.0	18.2	21.6	30.6	481	1395
+Iteration 5	18.1	18.1	22.1	43.5	475	1276
+Mean	18.0	18.1	23.4	37.6	477	1306
+Min	18.0	18.1	21.6	30.6	470	1143
+Max	18.1	18.2	27.1	43.5	481	1395
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	18.0	18.0	23.3	36.4	470	1315
+± (half-range)	0.1	0.1	0.0	1.0	4	10
+Outlier forks						
+JMH: mean	18.0	18.0	23.3	36.5	472	1316
+JMH: error (99.9%)	0.1	0.1	2.2	5.8	5	84
+Busy cores	1.00		1.56		2.80	
+GC pauses, ns/op	0		1.03		34.3	
+Allocated, bytes/op	0		40		768	
+CPU frequency, MHz	4612		4567		4418	
+CPU temperature, °C	83.2		85.2		90.1	
+
+multiply (8M, heap 5 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	64.9	65.6	71.2	135	550	1183
+Iteration 2	64.9	65.0	77.9	78.7	557	1415
+Iteration 3	64.9	65.0	76.3	188	553	1189
+Iteration 4	65.0	65.0	66.5	66.2	559	1426
+Iteration 5	65.0	65.0	74.7	103	552	1194
+Mean	64.9	65.1	73.3	114	554	1281
+Min	64.9	65.0	66.5	66.2	550	1183
+Max	65.0	65.6	77.9	188	559	1426
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	66.2	66.8	73.0	134	557	1389
+Iteration 2	66.2	66.8	80.2	81.1	550	1323
+Iteration 3	66.2	66.2	78.1	178	549	1280
+Iteration 4	66.2	66.8	70.9	114	552	1369
+Iteration 5	66.2	66.2	67.7	67.9	547	1243
+Mean	66.2	66.5	74.0	115	551	1321
+Min	66.2	66.2	67.7	67.9	547	1243
+Max	66.2	66.8	80.2	178	557	1389
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	66.3	66.8	71.9	139	566	1495
+Iteration 2	66.1	66.2	73.1	96.6	557	1189
+Iteration 3	65.9	66.2	78.4	141	562	1421
+Iteration 4	66.0	66.2	68.5	124	554	1183
+Iteration 5	65.9	66.2	65.4	65.0	558	1414
+Mean	66.0	66.3	71.5	113	559	1340
+Min	65.9	66.2	65.4	65.0	554	1183
+Max	66.3	66.8	78.4	141	566	1495
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	66.0	66.3	73.3	114	554	1321
+± (half-range)	0.6	0.7	1.3	1	4	29
+Outlier forks						
+JMH: mean	65.7	66.0	72.9	114	555	1314
+JMH: error (99.9%)	0.6	0.7	5.0	42	6	118
+Busy cores	1.00		1.55		2.39	
+GC pauses, ns/op	0		2.86		32.9	
+Allocated, bytes/op	0		40		694	
+CPU frequency, MHz	4610		4551		4433	
+CPU temperature, °C	85.7		85.7		90.1	
+
+divide (8M, heap 5 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	103	103	108	170	490	1136
+Iteration 2	103	104	116	116	497	1364
+Iteration 3	104	104	113	227	489	1066
+Iteration 4	104	104	103	103	497	1280
+Iteration 5	104	104	111	139	495	1227
+Mean	103	104	110	151	494	1215
+Min	103	103	103	103	489	1066
+Max	104	104	116	227	497	1364
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	101	101	109	172	494	1390
+Iteration 2	101	101	116	116	484	1212
+Iteration 3	101	102	113	223	488	1242
+Iteration 4	102	103	103	103	488	1323
+Iteration 5	102	102	111	141	487	1178
+Mean	102	102	110	151	488	1269
+Min	101	101	103	103	484	1178
+Max	102	103	116	223	494	1390
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	104	104	112	174	494	1239
+Iteration 2	105	104	114	135	497	1268
+Iteration 3	104	105	121	122	491	1152
+Iteration 4	104	105	117	231	489	1274
+Iteration 5	104	105	106	107	487	1129
+Mean	104	105	114	154	492	1212
+Min	104	104	106	107	487	1129
+Max	105	105	121	231	497	1274
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	103	104	110	151	492	1215
+± (half-range)	1	1	2	1	3	28
+Outlier forks						
+JMH: mean	103	103	112	152	491	1232
+JMH: error (99.9%)	1	1	5	49	5	96
+Busy cores	1.00		1.36		2.46	
+GC pauses, ns/op	0		2.79		32.5	
+Allocated, bytes/op	0		40		610	
+CPU frequency, MHz	4621		4642		4437	
+CPU temperature, °C	82.2		82.9		90.1	
+
+Large arrays: 8M elements, heap 4 GB
+
+add (8M, heap 4 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	17.8	17.9	21.2	30.6	502	2196
+Iteration 2	17.8	17.9	21.2	30.0	465	1720
+Iteration 3	17.8	17.9	21.1	30.4	505	2182
+Iteration 4	17.9	17.9	22.3	50.5	464	1699
+Iteration 5	17.9	18.1	21.3	32.8	467	1774
+Mean	17.9	17.9	21.4	34.8	480	1914
+Min	17.8	17.9	21.1	30.0	464	1699
+Max	17.9	18.1	22.3	50.5	505	2196
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	17.8	17.9	21.3	30.6	478	1854
+Iteration 2	17.9	17.9	21.3	30.4	476	1756
+Iteration 3	17.9	17.9	21.2	30.4	478	1889
+Iteration 4	17.9	18.1	22.4	50.1	471	1702
+Iteration 5	17.9	17.9	21.5	34.0	474	1833
+Mean	17.9	17.9	21.5	35.1	475	1807
+Min	17.8	17.9	21.2	30.4	471	1702
+Max	17.9	18.1	22.4	50.1	478	1889
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	18.1	18.1	21.5	30.8	470	1719
+Iteration 2	18.1	18.2	21.3	30.6	472	1811
+Iteration 3	18.0	18.1	21.5	31.0	472	1796
+Iteration 4	18.1	18.2	22.6	52.5	467	1732
+Iteration 5	18.0	18.1	21.5	31.4	472	1814
+Mean	18.1	18.1	21.7	35.2	471	1775
+Min	18.0	18.1	21.3	30.6	467	1719
+Max	18.1	18.2	22.6	52.5	472	1814
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	17.9	17.9	21.5	35.1	475	1807
+± (half-range)	0.1	0.1	0.1	0.2	5	16
+Outlier forks						1 (1914)
+JMH: mean	17.9	18.0	21.6	35.1	475	1832
+JMH: error (99.9%)	0.1	0.1	0.5	8.9	13	166
+Busy cores	1.00		1.62		3.80	
+GC pauses, ns/op	0		0.950		36.1	
+Allocated, bytes/op	0		40		688	
+CPU frequency, MHz	4637		4539		4313	
+CPU temperature, °C	82.2		86.1		90.1	
+
+subtract (8M, heap 4 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	17.7	17.9	21.0	30.4	487	1873
+Iteration 2	17.7	17.9	21.0	30.2	487	1777
+Iteration 3	17.7	17.7	21.0	30.2	488	1880
+Iteration 4	17.8	17.9	22.3	52.8	487	1785
+Iteration 5	17.8	17.7	21.2	30.4	493	1880
+Mean	17.7	17.8	21.3	34.8	488	1839
+Min	17.7	17.7	21.0	30.2	487	1777
+Max	17.8	17.9	22.3	52.8	493	1880
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	17.9	17.9	21.7	31.2	499	1920
+Iteration 2	17.9	17.9	21.6	30.8	498	1833
+Iteration 3	17.9	18.1	21.6	30.8	496	1922
+Iteration 4	17.9	18.1	22.6	47.5	494	1867
+Iteration 5	18.0	18.1	21.8	36.6	493	1805
+Mean	17.9	18.0	21.8	35.4	496	1869
+Min	17.9	17.9	21.6	30.8	493	1805
+Max	18.0	18.1	22.6	47.5	499	1922
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	18.0	18.2	21.5	30.8	496	1901
+Iteration 2	18.0	18.1	21.5	30.8	490	1756
+Iteration 3	18.1	18.1	21.5	31.0	495	1926
+Iteration 4	18.1	18.2	22.6	48.1	493	1793
+Iteration 5	18.1	18.1	21.8	36.6	495	1867
+Mean	18.1	18.1	21.8	35.4	494	1849
+Min	18.0	18.1	21.5	30.8	490	1756
+Max	18.1	18.2	22.6	48.1	496	1926
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	17.9	18.0	21.8	35.4	494	1849
+± (half-range)	0.2	0.2	0.3	0.3	4	15
+Outlier forks						
+JMH: mean	17.9	18.0	21.7	35.2	493	1852
+JMH: error (99.9%)	0.1	0.2	0.6	8.3	4	61
+Busy cores	1.00		1.62		3.77	
+GC pauses, ns/op	0		0.954		37.2	
+Allocated, bytes/op	0		40		768	
+CPU frequency, MHz	4641		4558		4337	
+CPU temperature, °C	81.1		86.1		90.1	
+
+multiply (8M, heap 4 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	64.9	65.0	77.9	108	576	2017
+Iteration 2	64.7	65.0	71.0	154	580	2022
+Iteration 3	64.8	65.0	72.3	101	584	2049
+Iteration 4	64.9	65.6	71.1	136	587	2046
+Iteration 5	65.3	65.6	69.1	122	588	2058
+Mean	64.9	65.2	72.3	124	583	2038
+Min	64.7	65.0	69.1	101	576	2017
+Max	65.3	65.6	77.9	154	588	2058
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	64.8	65.0	77.8	107	597	2098
+Iteration 2	64.9	65.0	70.2	154	594	2075
+Iteration 3	64.9	65.0	71.6	101	597	2090
+Iteration 4	65.0	65.6	69.8	131	592	2072
+Iteration 5	64.9	65.0	68.3	123	592	2077
+Mean	64.9	65.1	71.5	123	595	2082
+Min	64.8	65.0	68.3	101	592	2072
+Max	65.0	65.6	77.8	154	597	2098
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	65.1	65.0	79.5	109	589	2062
+Iteration 2	65.2	65.6	72.5	155	589	2064
+Iteration 3	65.3	65.6	74.0	104	584	2053
+Iteration 4	65.1	65.0	71.5	135	586	2065
+Iteration 5	65.8	66.2	69.8	128	586	2071
+Mean	65.3	65.4	73.5	126	587	2063
+Min	65.1	65.0	69.8	104	584	2053
+Max	65.8	66.2	79.5	155	589	2071
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	64.9	65.2	72.3	124	587	2063
+± (half-range)	0.2	0.2	1.0	1	6	22
+Outlier forks						
+JMH: mean	65.1	65.2	72.4	125	588	2061
+JMH: error (99.9%)	0.3	0.4	3.7	21	6	24
+Busy cores	1.00		1.73		3.50	
+GC pauses, ns/op	0		3.18		37.9	
+Allocated, bytes/op	0		40		694	
+CPU frequency, MHz	4622		4547		4492	
+CPU temperature, °C	84.7		86.5		90.1	
+
+divide (8M, heap 4 GB)
+
+Fork 1
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	102	103	111	131	508	1755
+Iteration 2	103	103	115	205	506	1717
+Iteration 3	103	103	107	132	512	1829
+Iteration 4	103	103	113	167	509	1736
+Iteration 5	102	103	107	135	513	1767
+Mean	103	103	111	154	509	1760
+Min	102	103	107	131	506	1717
+Max	103	103	115	205	513	1829
+
+Fork 2
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	103	104	117	147	517	1861
+Iteration 2	103	103	110	194	509	1683
+Iteration 3	103	104	111	139	512	1833
+Iteration 4	103	104	110	196	512	1800
+Iteration 5	103	103	107	138	510	1704
+Mean	103	103	111	163	512	1776
+Min	103	103	107	138	509	1683
+Max	103	104	117	196	517	1861
+
+Fork 3
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Iteration 1	104	104	117	147	516	1769
+Iteration 2	103	104	110	194	511	1768
+Iteration 3	103	103	111	141	512	1755
+Iteration 4	103	103	110	190	512	1688
+Iteration 5	103	103	108	145	511	1789
+Mean	103	103	111	163	512	1754
+Min	103	103	108	141	511	1688
+Max	104	104	117	194	516	1789
+
+All forks
+	Quad. instance, clock	Quad. instance, total CPU	Quad. static, clock	Quad. static, total CPU	BigDecimal, clock	BigDecimal, total CPU
+Median of forks	103	103	111	163	512	1760
+± (half-range)	0	0	0	0	1	11
+Outlier forks				1 (154)		
+JMH: mean	103	103	111	160	511	1764
+JMH: error (99.9%)	0	0	4	30	3	57
+Busy cores	1.00		1.47		3.46	
+GC pauses, ns/op	0		3.17		34.7	
+Allocated, bytes/op	0		40		610	
+CPU frequency, MHz	4646		4562		4374	
+CPU temperature, °C	80.3		83.4		90.1	
+
