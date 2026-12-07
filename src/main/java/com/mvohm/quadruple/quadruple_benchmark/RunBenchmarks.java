@@ -30,8 +30,12 @@ import java.util.regex.Pattern;
 
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.google.gson.JsonPrimitive;
+
+import org.openjdk.jmh.util.ListStatistics;
 
 /**
  * Runs the benchmarks and saves everything about the run into {@code results/<YYYY_MM_DD>/}:
@@ -55,8 +59,11 @@ import com.google.gson.JsonParser;
  * combination of its parameters runs in a JMH process of its own, after the CPU has cooled down. The frequency and
  * the temperature of the CPU are read by this process (not by the JVM of the benchmark, see {@link SensorReadings})
  * at the end of each measurement iteration, and added to the results as the secondary metrics {@code cpu.freq} and
- * {@code cpu.temp}. If the frequency of the CPU dropped during some fork, the benchmark is run again
- * after cooling down further (at most 3 attempts), and the attempt whose slowest fork ran at the highest
+ * {@code cpu.temp}. Before the first benchmark, the CPU is warmed up by a run whose results are discarded
+ * (see {@link #warmUp}). At most {@link Cooling#maxForks} forks run in a row: more forks ({@code -f}) run in groups,
+ * by separate JMH runs with the CPU cooling down before each, and their results are merged (see {@link #mergeForks}).
+ * If the frequency of the CPU dropped during some fork, the benchmark is run again
+ * after cooling down further (at most 3 attempts, each with all the forks), and the attempt whose slowest fork ran at the highest
  * frequency goes into the results. The waits and the retries are reported on the console and in the log.
  * {@code -Dcooling=off} runs all the benchmarks in one JMH process, without cooling.
  * The JMH options for listing ({@code -l}, {@code -lp}, {@code -h}, ...) just run JMH, without saving anything.
@@ -250,6 +257,8 @@ public final class RunBenchmarks {
     final List<String> retried = new ArrayList<>(), failed = new ArrayList<>();
     int coolingLevel = 0;
     try {
+      final int[] groups = forkGroups(forkCount(options), cooling.maxForks);
+      warmUp(combinations.get(0), options, cooling.maxForks, tmp);
       for (int i = 0; i < combinations.size(); i++) {
         final Combination combination = combinations.get(i);
         say(String.format("%n>>> [%d/%d] %s", i + 1, combinations.size(), combination));
@@ -261,25 +270,15 @@ public final class RunBenchmarks {
         double best = Double.NaN;
         for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
           if (attempt > 1) cooling.coolDown(attempt - 1, "before attempt " + attempt + " of " + MAX_ATTEMPTS);
-          final Path file = tmp.resolve(i + "_" + attempt + ".json");
-          final List<String> jmhArgs = new ArrayList<>(options);
-          jmhArgs.add("^" + combination.benchmark().replace(".", "\\.") + "$");
-          combination.params().forEach((k, v) -> jmhArgs.addAll(List.of("-p", k + "=" + v)));
-          jmhArgs.addAll(List.of("-rf", "json", "-rff", file.toString()));
-          final SensorReadings sensors = new SensorReadings();
-          final int exitCode = runJmh(jmhArgs, sensors::onLine);
-          final JsonObject result = readResult(file);
+          final JsonObject result = runForkGroups(combination, options, groups, cooling, attempt - 1,
+                                                  tmp.resolve(i + "_" + attempt));
           if (result == null) {
-            say(String.format("*** %s failed (JMH exit code %d)", combination, exitCode));
             failed.add(combination.toString());
             break;
           }
-          sensors.addTo(result);
           attempts.add(result);
           final double[] forks = forkFrequencies(result);
           frequencies.add(forks);
-          final String cpu = cpuSummary(forks, result);
-          if (!cpu.isEmpty()) say(cpu);
           if (forks.length == 0) break;   // No frequency: cannot tell
           best = Double.isNaN(best) ? Arrays.stream(forks).max().getAsDouble()
                                     : Math.max(best, Arrays.stream(forks).max().getAsDouble());
@@ -317,6 +316,220 @@ public final class RunBenchmarks {
       failed.forEach(f -> say("  " + f));
     }
     return failed.isEmpty() ? 0 : 1;
+  }
+
+  /**
+   * Runs the forks of the combination in groups of the given sizes, each by a JMH run of its own, cooling the CPU
+   * down to {@code cooling.target(level)} before each group but the first; prints the CPU frequency and temperature
+   * of each group. Returns the results of all the forks as one result, or null if a group failed.
+   * The results of the groups go into the files {@code <stem>_<group>.json}.
+   */
+  private static JsonObject runForkGroups(Combination combination, List<String> options, int[] groups,
+      Cooling cooling, int level, Path stem) throws IOException, InterruptedException {
+    final int total = Arrays.stream(groups).sum();
+    final List<JsonObject> results = new ArrayList<>();
+    int first = 1;
+    for (int g = 0; g < groups.length; g++) {
+      final int last = first + groups[g] - 1;
+      final String forks = (first == last ? "fork " + first : "forks " + first + "-" + last) + " of " + total;
+      if (groups.length > 1) {
+        if (g > 0) cooling.coolDown(level, "before " + forks);
+        say(">>> " + Character.toUpperCase(forks.charAt(0)) + forks.substring(1));
+      }
+      final Path file = Path.of(stem + "_" + g + ".json");
+      final SensorReadings sensors = new SensorReadings();
+      final int exitCode = runJmh(jmhArgs(combination, groups.length == 1 ? options : withForks(options, groups[g]),
+                                          file), sensors::onLine);
+      final JsonObject result = readResult(file);
+      if (result == null) {
+        say(String.format("*** %s failed (JMH exit code %d)", combination, exitCode));
+        return null;
+      }
+      sensors.addTo(result);
+      final String cpu = cpuSummary(forkFrequencies(result), result);
+      if (!cpu.isEmpty()) say(cpu);
+      results.add(result);
+      first = last + 1;
+    }
+    return results.size() == 1 ? results.get(0) : mergeForks(results);
+  }
+
+  /**
+   * The sizes of the groups of forks: {@code forks} split into as few groups of at most {@code maxForks} as possible,
+   * as equal as possible (e.g. 10 by 4: 4, 3, 3). One group of an unknown size if {@code forks} is -1
+   * (not given with {@code -f}: the number set by {@code @Fork} of the benchmark, 3 in all the benchmarks here).
+   */
+  static int[] forkGroups(int forks, int maxForks) {
+    if (forks <= maxForks) return new int[] {forks};
+    final int count = (forks + maxForks - 1) / maxForks;
+    final int[] groups = new int[count];
+    for (int g = 0; g < count; g++) groups[g] = forks / count + (g < forks % count ? 1 : 0);
+    return groups;
+  }
+
+  /** The number of forks given with {@code -f} (as {@code -f n} or {@code -f=n}); -1 if none. */
+  private static int forkCount(List<String> options) {
+    int forks = -1;
+    for (int i = 0; i < options.size(); i++) {
+      final String o = options.get(i);
+      if (o.equals("-f") && i + 1 < options.size()) forks = Integer.parseInt(options.get(i + 1));
+      else if (o.startsWith("-f=")) forks = Integer.parseInt(o.substring(3));
+    }
+    return forks;
+  }
+
+  /** The options with {@code -f forks} instead of the {@code -f} given (or in addition to the others). */
+  private static List<String> withForks(List<String> options, int forks) {
+    final List<String> result = new ArrayList<>();
+    for (int i = 0; i < options.size(); i++) {
+      final String o = options.get(i);
+      if (o.equals("-f") && i + 1 < options.size()) i++;   // Skip with the value
+      else if (!o.startsWith("-f=")) result.add(o);
+    }
+    result.addAll(List.of("-f", String.valueOf(forks)));
+    return result;
+  }
+
+  // ---- Merging the results of the groups of forks -------------------------------------------------------------
+
+  /**
+   * The results of the groups of forks of a benchmark as one result, as if JMH had run all the forks at once:
+   * the raw data of each metric (one array of iteration values per fork) are concatenated, and the score, the error,
+   * the confidence interval and the percentiles are computed from them as JMH computes them (with its
+   * {@link ListStatistics}). The other fields are taken from the first group, except {@code forks}, the total.
+   * A secondary metric that some group lacks is dropped.
+   */
+  static JsonObject mergeForks(List<JsonObject> groups) {
+    final JsonObject merged = groups.get(0).deepCopy();
+    final int[] forks = groups.stream().mapToInt(g -> g.get("forks").getAsInt()).toArray();
+    merged.addProperty("forks", Arrays.stream(forks).sum());
+    merged.add("primaryMetric", mergeMetric(groups.stream().map(g -> g.getAsJsonObject("primaryMetric")).toList(),
+                                            forks));
+    final JsonObject secondary = merged.getAsJsonObject("secondaryMetrics");
+    if (secondary != null)
+      for (final String name : List.copyOf(secondary.keySet())) {
+        final List<JsonObject> metrics = new ArrayList<>();
+        for (final JsonObject g : groups) {
+          final JsonObject s = g.getAsJsonObject("secondaryMetrics");
+          if (s != null && s.has(name)) metrics.add(s.getAsJsonObject(name));
+        }
+        if (metrics.size() == groups.size()) secondary.add(name, mergeMetric(metrics, forks));
+        else secondary.remove(name);
+      }
+    return merged;
+  }
+
+  /** How JMH made the score of a metric from its raw data. */
+  private enum Aggregation { MEAN, SUM, MAX, MIN }
+
+  /** One metric of the groups merged, see {@link #mergeForks}; {@code forks} -- the number of forks of each group. */
+  private static JsonObject mergeMetric(List<JsonObject> metrics, int[] forks) {
+    final JsonObject merged = metrics.get(0).deepCopy();
+    if (metrics.stream().anyMatch(m -> !m.has("rawData"))) {   // Only the scores: their mean weighted by the forks
+      double sum = 0;
+      for (int g = 0; g < forks.length; g++) sum += metrics.get(g).get("score").getAsDouble() * forks[g];
+      merged.addProperty("score", sum / Arrays.stream(forks).sum());
+      merged.addProperty("scoreError", "NaN");
+      merged.remove("scoreConfidence");
+      merged.remove("scorePercentiles");
+      return merged;
+    }
+    final JsonArray rawData = new JsonArray();
+    metrics.forEach(m -> rawData.addAll(m.getAsJsonArray("rawData")));
+    final ListStatistics stats = statistics(rawData);
+    final Aggregation aggregation = aggregation(metrics);
+    final double score = switch (aggregation) {
+      case MEAN -> stats.getMean();
+      case SUM  -> stats.getSum();
+      case MAX  -> stats.getMax();
+      case MIN  -> stats.getMin();
+    };
+    merged.addProperty("score", score);
+    merged.add("rawData", rawData);
+    if (merged.has("scoreError"))   // NaN stays NaN: JMH writes it for gc.count, SensorReadings for its metrics
+      merged.add("scoreError", number(aggregation == Aggregation.MEAN && !isNaN(merged.get("scoreError"))
+                                      ? stats.getMeanErrorAt(0.999) : Double.NaN));
+    if (merged.has("scoreConfidence")) {
+      final double[] interval = aggregation == Aggregation.MEAN ? stats.getConfidenceIntervalAt(0.999)
+                                                                : new double[] {score, score};
+      final JsonArray confidence = new JsonArray();
+      for (final double v : interval) confidence.add(number(v));
+      merged.add("scoreConfidence", confidence);
+    }
+    if (merged.has("scorePercentiles")) {
+      final JsonObject percentiles = new JsonObject();
+      for (final String rank : merged.getAsJsonObject("scorePercentiles").keySet())
+        percentiles.add(rank, number(stats.getPercentile(Double.parseDouble(rank))));
+      merged.add("scorePercentiles", percentiles);
+    }
+    return merged;
+  }
+
+  /**
+   * How JMH made the score of the metric from the raw data: the mean for the time and most metrics, the sum for
+   * {@code gc.count} and {@code gc.time}, the maximum for {@code cpu.temp}. Found by comparing the score of each
+   * group with its raw data; the mean if they do not tell (e.g. one value in each group).
+   */
+  private static Aggregation aggregation(List<JsonObject> metrics) {
+    candidates:
+    for (final Aggregation a : Aggregation.values()) {
+      boolean decisive = false;
+      for (final JsonObject m : metrics) {
+        final ListStatistics stats = statistics(m.getAsJsonArray("rawData"));
+        if (stats.getN() == 0) continue;
+        final double score = m.get("score").getAsDouble();
+        final double[] values = {stats.getMean(), stats.getSum(), stats.getMax(), stats.getMin()};
+        if (!close(values[a.ordinal()], score)) continue candidates;
+        for (final double v : values) if (!close(v, score)) decisive = true;
+      }
+      if (decisive) return a;
+    }
+    return Aggregation.MEAN;
+  }
+
+  private static boolean close(double a, double b) {
+    return Math.abs(a - b) <= 1e-9 * Math.max(1, Math.max(Math.abs(a), Math.abs(b)));
+  }
+
+  /** The statistics of all the values of the raw data (forks of iterations). */
+  private static ListStatistics statistics(JsonArray rawData) {
+    final ListStatistics stats = new ListStatistics();
+    for (final var fork : rawData)
+      for (final var v : fork.getAsJsonArray()) stats.addValue(v.getAsDouble());
+    return stats;
+  }
+
+  private static boolean isNaN(JsonElement e) {
+    return e.isJsonPrimitive() && e.getAsString().equals("NaN");
+  }
+
+  /** The number for JSON, "NaN" (a string, as JMH writes it) if it is not a number. */
+  private static JsonPrimitive number(double v) {
+    return Double.isNaN(v) || Double.isInfinite(v) ? new JsonPrimitive("NaN") : new JsonPrimitive(v);
+  }
+
+  /**
+   * Runs the combination once and discards its results, so that the first benchmark starts with the heatsink as warm
+   * as the later ones do. The CPU cools down from 90 °C to the target in a few tens of seconds, but the heatsink and
+   * the heat pipes stay warmer than at the start of the run, and the warmer they are, the lower the frequency of
+   * the CPU under load: without this run, the first benchmark of each run was faster than the others.
+   * The run has the same options, but at most {@code maxForks} forks: as many as run in a row in the benchmarks.
+   */
+  private static void warmUp(Combination combination, List<String> options, int maxForks, Path tmp)
+      throws IOException, InterruptedException {
+    say(String.format("%n>>> Warm-up run, discarded: %s", combination));
+    final List<String> warmUpOptions = forkCount(options) > maxForks ? withForks(options, maxForks) : options;
+    final int exitCode = runJmh(jmhArgs(combination, warmUpOptions, tmp.resolve("warmup.json")));
+    say(">>> End of the warm-up run" + (exitCode == 0 ? "" : " (JMH exit code " + exitCode + ")"));
+  }
+
+  /** The arguments of JMH to run the combination with the options, writing the results into {@code file}. */
+  private static List<String> jmhArgs(Combination combination, List<String> options, Path file) {
+    final List<String> jmhArgs = new ArrayList<>(options);
+    jmhArgs.add("^" + combination.benchmark().replace(".", "\\.") + "$");
+    combination.params().forEach((k, v) -> jmhArgs.addAll(List.of("-p", k + "=" + v)));
+    jmhArgs.addAll(List.of("-rf", "json", "-rff", file.toString()));
+    return jmhArgs;
   }
 
   /** Deletes the directory with the files in it (no subdirectories); ignores errors. */

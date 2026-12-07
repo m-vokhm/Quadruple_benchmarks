@@ -80,8 +80,9 @@ The simplest way is the script `run.sh`, which runs JMH and saves everything abo
     ./run.sh [-Q <Quadruple version>] [JMH options] [benchmarks]
 
 `-Q` selects the version of `Quadruple` (by default the one in `pom.xml`); the jar for it is built if it does not exist.
-Everything else is passed to JMH. On Linux, the script also lets the CPU cool down between the benchmarks and reruns
-a benchmark during which the CPU slowed down (see [CPU heating and cooling](#cpu-heating-and-cooling)).
+Everything else is passed to JMH. On Linux, the script also lets the CPU cool down to the same temperature before
+each benchmark, runs more than 4 forks in groups, and reruns a benchmark during which the CPU slowed down
+(see [CPU heating and cooling](#cpu-heating-and-cooling)).
 The same can be done from an IDE by running the class `RunBenchmarks` as a Java application with the JMH options
 as the program arguments, or from the command line:
 
@@ -115,7 +116,7 @@ and 5 measurement iterations of 1 second (3 warmup iterations for the large arra
 
 | Option | Meaning |
 |---|---|
-| `-f <n>` | number of forks; `-f 10` to recheck a suspicious benchmark, `-f 1` for a quick try |
+| `-f <n>` | number of forks; `-f 10` to recheck a suspicious benchmark (run in groups of at most 4, see [CPU heating and cooling](#cpu-heating-and-cooling)), `-f 1` for a quick try |
 | `-wi <n>` | number of warmup iterations |
 | `-w <time>` | duration of a warmup iteration, e.g. `1s`, `500ms` |
 | `-i <n>` | number of measurement iterations |
@@ -168,35 +169,48 @@ The temperature under load says little (it is always at the limit); what matters
 heatsink, are when a benchmark starts, and the frequency it ran at. So `RunBenchmarks` (and `run.sh`) does
 the following, on Linux, if the temperature of the CPU can be read:
 
-1. At the start, it measures the idle temperature of the CPU: waits until the temperature stops dropping.
-   It depends on the room and on the background load, so the targets below are relative to it.
-2. Each benchmark, with each combination of its parameters, runs in a JMH process of its own.
-   Before it, the CPU cools down to *idle + 5 °C* (usually from 10 to 60 seconds).
-   At the end of each measurement iteration (when JMH prints `Iteration n: ...`), `RunBenchmarks` reads the frequency
+1. Each benchmark, with each combination of its parameters, runs in a JMH process of its own.
+   Before it, the CPU cools down to **50 °C** (from about 90 °C it takes 20-40 seconds).
+   The target is the same for every run: it used to be set relative to the idle temperature measured at the start
+   of each run, but that varied from 43.6 to 49.8 °C (with the room and with how hot the laptop was after the previous
+   runs), and so did the conditions of the runs to compare.
+2. Before the first benchmark, a **warm-up run** of it is made, with the same options (at most 4 forks), and its
+   results are discarded (`>>> Warm-up run, discarded` in the log). Without it, the first benchmark of a run started
+   with a cold heatsink and was faster than the others: cooling down to 50 °C takes the CPU back to the target,
+   but not the heatsink and the heat pipes, which stay warmer after a benchmark than at the start of a run.
+3. At most **4 forks run in a row**. In a run of 10 forks (about 100 s) the CPU got hotter from fork to fork, and the
+   last forks were 1.5-2% slower than the first ones (most of this drift is within the first minute); with 3-4 forks
+   it stays within 1%. More forks (`-f`) run in groups, each by a JMH process of its own, as equal as possible
+   (10: 4 + 3 + 3), with the CPU cooling down to the same target before each group (`>>> Forks 5-7 of 10` in the log).
+   The results of the groups are merged into one result, as if JMH had run all the forks at once: the raw data
+   are concatenated, and the score, its error and percentiles are computed from them the way JMH computes them.
+4. At the end of each measurement iteration (when JMH prints `Iteration n: ...`), `RunBenchmarks` reads the frequency
    of the fastest core and the temperature, and adds them to the results as `cpu.freq` and `cpu.temp`.
    It reads them from its own process, so nothing is added to the JVM of the benchmark: a profiler doing this inside
    that JVM (`ThermalProfiler`) turned out to affect the results.
-3. If during some fork the frequency (the median over its iterations) was more than 3% lower than in the fastest
-   fork of this benchmark,
-   the benchmark is run again after the CPU cools down to *idle + 3 °C*, and if needed once more after
-   *idle + 2 °C*. Of the attempts, the one whose slowest fork was the fastest goes into the results. After the third
-   attempt, the CPU cools down to *idle + 2 °C* again.
-4. A wait is limited to 5 minutes; if the CPU does not cool down by then (e.g. the room got warmer), the run goes on,
-   with a message.
+5. If during some fork the frequency (the median over its iterations) was more than 3% lower than in the fastest
+   fork of this benchmark, the benchmark (all its forks, in all the groups) is run again after the CPU cools down
+   to 48 °C, and if needed once more after 47 °C. Of the attempts, the one whose slowest fork was the fastest goes
+   into the results. After the third attempt, the CPU cools down to 47 °C again.
+6. A wait is limited to 5 minutes; if the CPU does not cool down by then (e.g. the room got warmer), the run goes on,
+   with a message. In a hot room, set lower targets (`cooling.targets`).
 
 The waits (`Waiting for the CPU to cool down to ...`) and the retries (`CPU slowdown: fork 2 at 4447 MHz, ...`)
 are shown on the console and recorded in the log, with the total waiting time and the list of rerun benchmarks
-at the end. The cooling adds about a minute per benchmark, i.e. roughly doubles the time of the run.
+at the end. The cooling adds about half a minute per benchmark (and per group of forks), i.e. roughly doubles the
+time of the run. The settings of the cooling are in the header of the log (`Cooling:`).
 
 The settings are Java system properties; with `run.sh` they are given in `JAVA_OPTS`
 (in an IDE, as VM arguments of `RunBenchmarks`):
 
 | Property | Meaning |
 |---|---|
-| `-Dcooling=off` | no cooling and no retries: all the benchmarks in one JMH process, as JMH runs them |
-| `-Dcooling.idle=<°C>` | the idle temperature, instead of measuring it |
-| `-Dcooling.margins=5,3,2` | how much above the idle temperature the CPU must cool down before a benchmark, before the 2nd attempt and before the 3rd one, °C |
+| `-Dcooling=off` | no cooling, no warm-up run, no groups of forks and no retries: all the benchmarks in one JMH process, as JMH runs them |
+| `-Dcooling.targets=50,48,47` | the temperatures to cool down to before a benchmark (and each group of its forks), before its 2nd attempt and before its 3rd one, °C |
+| `-Dcooling.maxForks=4` | the most forks run in a row |
 | `-Dcooling.slowdown=3` | the slowdown of a fork, in % of the frequency of the fastest fork, that causes a retry |
+| `-Dcooling.idle=measure` or `-Dcooling.idle=<°C>` | instead of `cooling.targets`, targets relative to the idle temperature, measured at the start of the run (waiting until the temperature stops dropping) or given |
+| `-Dcooling.margins=5,3,2` | with `cooling.idle`: how much above the idle temperature the targets are, °C |
 
     JAVA_OPTS="-Dcooling=off" ./run.sh -f 1 -wi 2 -i 2 QuadArithmeticBench
 
