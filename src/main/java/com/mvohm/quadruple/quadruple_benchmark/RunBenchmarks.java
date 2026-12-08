@@ -277,13 +277,19 @@ public final class RunBenchmarks {
             break;
           }
           attempts.add(result);
-          final double[] forks = forkFrequencies(result);
+          final double[] forks = forkMedians(result, ThermalProfiler.FREQUENCY);
           frequencies.add(forks);
           if (forks.length == 0) break;   // No frequency: cannot tell
           best = Double.isNaN(best) ? Arrays.stream(forks).max().getAsDouble()
                                     : Math.max(best, Arrays.stream(forks).max().getAsDouble());
           final List<Integer> slow = cooling.slowForks(forks, best);
           if (slow.isEmpty()) break;
+          final double cores = median(forkMedians(result, CpuTimeProfiler.CORES));
+          if (cores >= cooling.maxCores) {   // The frequency depends on the load here, not on the heat: see Cooling.maxCores
+            say(slowdownMessage(forks, slow, best) + String.format("; not run again: %.1f cores busy (%s or more)",
+                cores, Cooling.fmt(cooling.maxCores)));
+            break;
+          }
           say(slowdownMessage(forks, slow, best)
               + (attempt < MAX_ATTEMPTS ? "; running it again"
                                         : "; taking the attempt whose slowest fork was the fastest"));
@@ -346,7 +352,7 @@ public final class RunBenchmarks {
         return null;
       }
       sensors.addTo(result);
-      final String cpu = cpuSummary(forkFrequencies(result), result);
+      final String cpu = cpuSummary(forkMedians(result, ThermalProfiler.FREQUENCY), result);
       if (!cpu.isEmpty()) say(cpu);
       results.add(result);
       first = last + 1;
@@ -645,23 +651,29 @@ public final class RunBenchmarks {
   }
 
   /**
-   * The CPU frequency of each fork, from {@link SensorReadings} (or {@link ThermalProfiler}); empty if none.
-   * The median over the iterations: a single reading is sometimes several % off (3.9 GHz amid 4.55 GHz),
-   * which would shift the mean of 5 readings by ~3 % and cause a needless retry.
+   * The value of a secondary metric for each fork, the median over its iterations; empty if there is no such metric.
+   * For the CPU frequency ({@link ThermalProfiler#FREQUENCY}, from {@link SensorReadings}), the median rather than
+   * the mean: a single reading is sometimes several % off (3.9 GHz amid 4.55 GHz), which would shift the mean of
+   * 5 readings by ~3 % and cause a needless retry.
    */
-  private static double[] forkFrequencies(JsonObject result) {
+  private static double[] forkMedians(JsonObject result, String metric) {
     final JsonObject secondary = result.getAsJsonObject("secondaryMetrics");
-    if (secondary == null || !secondary.has(ThermalProfiler.FREQUENCY)) return new double[0];
-    final JsonArray forks = secondary.getAsJsonObject(ThermalProfiler.FREQUENCY).getAsJsonArray("rawData");
+    if (secondary == null || !secondary.has(metric)) return new double[0];
+    final JsonArray forks = secondary.getAsJsonObject(metric).getAsJsonArray("rawData");
     final double[] medians = new double[forks.size()];
     for (int i = 0; i < medians.length; i++) {
       final double[] values = new double[forks.get(i).getAsJsonArray().size()];
       for (int k = 0; k < values.length; k++) values[k] = forks.get(i).getAsJsonArray().get(k).getAsDouble();
-      Arrays.sort(values);
-      final int n = values.length;
-      medians[i] = n == 0 ? Double.NaN : n % 2 == 1 ? values[n / 2] : (values[n / 2 - 1] + values[n / 2]) / 2;
+      medians[i] = median(values);
     }
     return medians;
+  }
+
+  /** The median of the values; NaN if there are none. Sorts {@code values}. */
+  private static double median(double[] values) {
+    Arrays.sort(values);
+    final int n = values.length;
+    return n == 0 ? Double.NaN : n % 2 == 1 ? values[n / 2] : (values[n / 2 - 1] + values[n / 2]) / 2;
   }
 
   /**

@@ -39,7 +39,8 @@ import java.util.function.Consumer;
  *     idle + {@code margins[level]};
  * <li>{@code -Dcooling.margins=5,3,2} -- these margins above the idle temperature, °C;
  * <li>{@code -Dcooling.slowdown=3} -- the slowdown threshold, see {@link #slowForks};
- * <li>{@code -Dcooling.maxForks=4} -- the most forks run in a row.
+ * <li>{@code -Dcooling.maxForks=4} -- the most forks run in a row;
+ * <li>{@code -Dcooling.maxCores=3} -- no retry if the benchmark kept this many cores busy or more, see {@link #maxCores}.
  * </ul>
  */
 final class Cooling {
@@ -58,14 +59,26 @@ final class Cooling {
   final double slowdownPercent;
   /** The most forks run in a row. */
   final int maxForks;
+  /**
+   * No retry for a benchmark that kept this many cores busy or more ({@code cpu.cores} of {@link CpuTimeProfiler},
+   * the median over the forks): with 3.5-4 cores busy (the GC of BigDecimal in {@link LargeArrayBench} on 8M
+   * elements), the frequency of all the cores drops by load, not by heat, and varies from fork to fork by up to 7 %,
+   * unrelated to the times of the forks, so the retries only waste time (12 of the 14 retries in the runs of
+   * 2026-12-06/08). With 2-3 busy cores (BigDecimal on 4M and 8M elements with larger heaps) such retries are rare
+   * (2 of ~30 combinations, also needless), and are kept: they cost little, and the check still catches a slowdown
+   * by heat. Quadruple keeps at most 1.9 cores busy.
+   */
+  final double maxCores;
   private final Consumer<String> say;
   private double totalWaitSeconds;
 
-  private Cooling(double idle, double[] targets, double slowdownPercent, int maxForks, Consumer<String> say) {
+  private Cooling(double idle, double[] targets, double slowdownPercent, int maxForks, double maxCores,
+                  Consumer<String> say) {
     this.idle = idle;
     this.targets = targets;
     this.slowdownPercent = slowdownPercent;
     this.maxForks = maxForks;
+    this.maxCores = maxCores;
     this.say = say;
   }
 
@@ -84,12 +97,14 @@ final class Cooling {
     final double slowdown = Double.parseDouble(System.getProperty("cooling.slowdown", "3"));
     final int maxForks = Integer.parseInt(System.getProperty("cooling.maxForks", "4"));
     if (maxForks < 1) throw new IllegalArgumentException("cooling.maxForks must be at least 1");
+    final double maxCores = Double.parseDouble(System.getProperty("cooling.maxCores", "3"));
     final String idleProperty = System.getProperty("cooling.idle");
     if (idleProperty == null)
-      return new Cooling(Double.NaN, threeValues("cooling.targets", "50,48,47"), slowdown, maxForks, say);
+      return new Cooling(Double.NaN, threeValues("cooling.targets", "50,48,47"), slowdown, maxForks, maxCores, say);
     final double[] margins = threeValues("cooling.margins", "5,3,2");
     final double idle = idleProperty.equals("measure") ? measureIdle(say) : Double.parseDouble(idleProperty);
-    return new Cooling(idle, Arrays.stream(margins).map(m -> idle + m).toArray(), slowdown, maxForks, say);
+    return new Cooling(idle, Arrays.stream(margins).map(m -> idle + m).toArray(), slowdown, maxForks, maxCores,
+                       say);
   }
 
   /** The value of the property: 3 numbers separated by commas. */
@@ -102,15 +117,16 @@ final class Cooling {
 
   /**
    * E.g. "warm-up run; cool down to 50 °C before each benchmark; at most 4 forks in a row; if the CPU slows down ...,
-   * up to 2 retries after cooling down to 48 and 47 °C" (with "idle 45.6 °C; " at the start if the targets are
+   * up to 2 retries after cooling down to 48 and 47 °C (none with 3 or more busy cores)" (with "idle 45.6 °C; " at the start if the targets are
    * relative) -- for the description of the run.
    */
   String description() {
     return String.format("%swarm-up run; cool down to %s °C before each benchmark; at most %d forks in a row "
         + "(more in groups, cooling down before each); if the CPU slows down "
-        + "(a fork's frequency > %s %% below the best), up to 2 retries after cooling down to %s and %s °C",
+        + "(a fork's frequency > %s %% below the best), up to 2 retries after cooling down to %s and %s °C "
+        + "(none with %s or more busy cores)",
         Double.isNaN(idle) ? "" : String.format("idle %.1f °C; ", idle),
-        degrees(target(0)), maxForks, fmt(slowdownPercent), degrees(target(1)), degrees(target(2)));
+        degrees(target(0)), maxForks, fmt(slowdownPercent), degrees(target(1)), degrees(target(2)), fmt(maxCores));
   }
 
   /** The temperature to cool down to before a benchmark (level 0), before its 2nd attempt (1) or its 3rd one (2). */
@@ -194,7 +210,8 @@ final class Cooling {
     return fmt(Math.round(t * 10) / 10.0);
   }
 
-  private static String fmt(double x) {
+  /** E.g. "3" or "2.5" */
+  static String fmt(double x) {
     return x == Math.rint(x) ? String.valueOf((long) x) : String.valueOf(x);
   }
 

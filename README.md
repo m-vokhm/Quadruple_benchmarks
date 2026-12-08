@@ -193,6 +193,12 @@ the following, on Linux, if the temperature of the CPU can be read:
    fork of this benchmark, the benchmark (all its forks, in all the groups) is run again after the CPU cools down
    to 48 °C, and if needed once more after 47 °C. Of the attempts, the one whose slowest fork was the fastest goes
    into the results. After the third attempt, the CPU cools down to 47 °C again.
+   There is no retry for a benchmark that kept **3 or more cores busy** (`cpu.cores` of `CpuTimeProfiler`,
+   the median over the forks; without this profiler, the check is always made): with 3.5-4 busy cores
+   (`BigDecimal` in `LargeArrayBench` on 8M elements, where the garbage collector works hard), the frequency of all
+   the cores drops by load, not by heat, and varies from fork to fork by up to 7%, but the times of the forks do not
+   follow it, so the retries only took time (up to 2 hours for `LargeArrayBench`). Such a slowdown is reported in the
+   log with `not run again: 3.8 cores busy`.
 6. A wait is limited to 5 minutes; if the CPU does not cool down by then (e.g. the room got warmer), the run goes on,
    with a message. In a hot room, set lower targets (`cooling.targets`).
 
@@ -210,6 +216,7 @@ The settings are Java system properties; with `run.sh` they are given in `JAVA_O
 | `-Dcooling.targets=50,48,47` | the temperatures to cool down to before a benchmark (and each group of its forks), before its 2nd attempt and before its 3rd one, °C |
 | `-Dcooling.maxForks=4` | the most forks run in a row |
 | `-Dcooling.slowdown=3` | the slowdown of a fork, in % of the frequency of the fastest fork, that causes a retry |
+| `-Dcooling.maxCores=3` | no retry if the benchmark kept this many cores busy or more (with `CpuTimeProfiler`) |
 | `-Dcooling.idle=measure` or `-Dcooling.idle=<°C>` | instead of `cooling.targets`, targets relative to the idle temperature, measured at the start of the run (waiting until the temperature stops dropping) or given |
 | `-Dcooling.margins=5,3,2` | with `cooling.idle`: how much above the idle temperature the targets are, °C |
 

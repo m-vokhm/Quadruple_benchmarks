@@ -29,6 +29,9 @@ import org.openjdk.jmh.results.ScalarResult;
  */
 public class CpuTimeProfiler implements InternalProfiler {
 
+  /** The name of the metric of the busy cores: the CPU time of the process per wall-clock time. */
+  static final String CORES = "cpu.cores";
+
   private final com.sun.management.OperatingSystemMXBean os =
       (com.sun.management.OperatingSystemMXBean) ManagementFactory.getOperatingSystemMXBean();
   private final List<GarbageCollectorMXBean> gcBeans = ManagementFactory.getGarbageCollectorMXBeans();
@@ -56,7 +59,7 @@ public class CpuTimeProfiler implements InternalProfiler {
     final long ops = result.getMetadata().getAllOps();
     return List.of(
         new ScalarResult("cpu.time.norm", (double) cpu / ops, "ns/op", AggregationPolicy.AVG),
-        new ScalarResult("cpu.cores", (double) cpu / wall, "cores", AggregationPolicy.AVG),
+        new ScalarResult(CORES, (double) cpu / wall, "cores", AggregationPolicy.AVG),
         new ScalarResult("gc.pause.norm", (double) gcNanos / ops, "ns/op", AggregationPolicy.AVG));
   }
 
