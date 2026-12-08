@@ -25,8 +25,8 @@ import com.mvohm.quadruple.quadruple_benchmark.BenchData.Operands;
 
 /**
  * {@link BigDecimal} arithmetic with the precision of 38 decimal digits, for comparison with
- * {@link QuadArithmeticBench}. The operands are the same values as there, converted to {@code BigDecimal};
- * the subnormal data sets are not applicable.
+ * {@link QuadArithmeticBench}. The operands are the same values as there, converted to {@code BigDecimal}
+ * and rounded to 38 digits ({@link BenchData#toBigDecimals38}); the subnormal data sets are not applicable.
  */
 @State(Scope.Thread)
 @BenchmarkMode(Mode.AverageTime)
@@ -49,9 +49,9 @@ public class BigDecimalArithmeticBench {
   @Setup(Level.Trial)
   public void setup() {
     final Operands operands = BenchData.operands(dataSet, SIZE);
-    op1 = BenchData.toBigDecimals(operands.first());
-    op2 = BenchData.toBigDecimals(operands.second());
-    sqrtArgs = BenchData.toBigDecimals(BenchData.absValues(operands.first()));
+    op1 = BenchData.toBigDecimals38(operands.first());
+    op2 = BenchData.toBigDecimals38(operands.second());
+    sqrtArgs = BenchData.toBigDecimals38(BenchData.absValues(operands.first()));
   }
 
   @Benchmark @OperationsPerInvocation(SIZE)

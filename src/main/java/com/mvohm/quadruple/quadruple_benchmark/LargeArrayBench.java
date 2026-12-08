@@ -68,7 +68,7 @@ public class LargeArrayBench {
     }
   }
 
-  /** The BigDecimal data: the same values as in {@link QuadData}. */
+  /** The BigDecimal data: the same values as in {@link QuadData}, rounded to 38 digits. */
   @State(Scope.Thread)
   public static class BigDecimalData {
     BigDecimal[] a, b, r;
@@ -76,8 +76,8 @@ public class LargeArrayBench {
     @Setup(Level.Trial)
     public void setup(BenchmarkParams params) {
       final Operands operands = BenchData.largeNormalOperands(params.getOpsPerInvocation());
-      a = BenchData.toBigDecimalsParallel(operands.first());
-      b = BenchData.toBigDecimalsParallel(operands.second());
+      a = BenchData.toBigDecimals38Parallel(operands.first());
+      b = BenchData.toBigDecimals38Parallel(operands.second());
       r = new BigDecimal[a.length];
     }
   }

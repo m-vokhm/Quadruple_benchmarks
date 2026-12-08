@@ -56,9 +56,7 @@ public class BigDecimalConversionBench {
   public void setup() {
     longs         = BenchData.randomLongs(SIZE);
     normalDoubles = BenchData.randomNormalDoubles(SIZE);
-    values        = BenchData.toBigDecimals(BenchData.operands(DataSet.NORMAL, SIZE).first());
-    for (int i = 0; i < SIZE; i++)
-      values[i] = values[i].round(MC_38);
+    values        = BenchData.toBigDecimals38(BenchData.operands(DataSet.NORMAL, SIZE).first());
     doubleResults = new double[SIZE];
   }
 

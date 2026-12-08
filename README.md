@@ -13,7 +13,7 @@ They serve two purposes:
 | Class | What |
 |---|---|
 | `QuadArithmeticBench` | `add`, `subtract`, `multiply`, `divide`, `sqrt` of `Quadruple`, in the instance form (`r.assign(a).add(b)`, the result goes to a preallocated instance) and in the static form (`Quadruple.add(a, b)`, creates a new instance); `assign(Quadruple)` alone as a baseline for the instance form |
-| `BigDecimalArithmeticBench` | the same operations of `BigDecimal` with `MathContext(38, HALF_EVEN)`, on the same values |
+| `BigDecimalArithmeticBench` | the same operations of `BigDecimal` with `MathContext(38, HALF_EVEN)`, on the same values rounded to 38 digits |
 | `ConversionBench` | `assign(long)`, `assign(double)` (normal and subnormal), `assign(BigDecimal)` (exact ~100-digit and short up to 19-digit values), `doubleValue()`, `bigDecimalValue()`, `toString()` |
 | `BigDecimalConversionBench` | the `BigDecimal` counterparts: `BigDecimal.valueOf(long)`, `new BigDecimal(double, MathContext(38))`, `doubleValue()`, `toString()` (on values rounded to 38 digits) |
 | `ParseBench` | `assign(String)` on different kinds of strings |
@@ -41,7 +41,8 @@ The speed of `Quadruple` depends on the code branch the operands lead to, so the
 | `SUBNORMAL` | both operands subnormal (multiplication underflows to zero) |
 | `SUBNORMAL_MIXED` | a subnormal and a value near 1 (multiplication and division give subnormal results) |
 
-`BigDecimal` runs on `NORMAL` and `WIDE_EXP` only. Parsing runs on the string sets (parameter `stringSet`):
+`BigDecimal` runs on `NORMAL` and `WIDE_EXP` only, on the same values rounded to 38 digits (before 2026-12-08
+they were exact, 78-100 digits long, which made `BigDecimal` arithmetic 2-2.4 times slower). Parsing runs on the string sets (parameter `stringSet`):
 `SHORT` (`123.45`, `6.02e23`), `DIGITS_20`, `FULL` (40 digits, as produced by `toString()`), `DIGITS_80`
 (mantissas of 20, 40 and 80 digits, exponents -40..40), `LONG` (60..100 digits),
 `BIG_EXP` (exponents up to the limits of the range), `SUBNORMAL`, `INTEGER`,

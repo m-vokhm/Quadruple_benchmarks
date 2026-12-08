@@ -1,6 +1,8 @@
 package com.mvohm.quadruple.quadruple_benchmark;
 
 import java.math.BigDecimal;
+import java.math.MathContext;
+import java.math.RoundingMode;
 import java.util.Arrays;
 import java.util.Random;
 import java.util.stream.IntStream;
@@ -121,10 +123,10 @@ public final class BenchData {
     return new Operands(first, second);
   }
 
-  /** The same as {@link #toBigDecimals(Quadruple[])}, but in parallel, for large arrays. */
-  public static BigDecimal[] toBigDecimalsParallel(Quadruple[] values) {
+  /** The same as {@link #toBigDecimals38(Quadruple[])}, but in parallel, for large arrays. */
+  public static BigDecimal[] toBigDecimals38Parallel(Quadruple[] values) {
     final BigDecimal[] result = new BigDecimal[values.length];
-    Arrays.parallelSetAll(result, i -> values[i].bigDecimalValue());
+    Arrays.parallelSetAll(result, i -> values[i].bigDecimalValue().round(MC_38));
     return result;
   }
 
@@ -196,8 +198,26 @@ public final class BenchData {
     return result;
   }
 
+  /** Precision of {@code BigDecimal} comparable with that of Quadruple (128 bits ~ 38.5 decimal digits). */
+  public static final MathContext MC_38 = new MathContext(38, RoundingMode.HALF_EVEN);
+
   /**
-   * Converts the given values to {@code BigDecimal}.
+   * Converts the given values to {@code BigDecimal} rounded to 38 digits ({@link #MC_38}): the operands
+   * of {@code BigDecimal} compared with Quadruple, of a comparable precision.
+   * Practical only for moderate exponents ({@link DataSet#NORMAL}, {@link DataSet#WIDE_EXP}).
+   */
+  public static BigDecimal[] toBigDecimals38(Quadruple[] values) {
+    final BigDecimal[] result = new BigDecimal[values.length];
+    for (int i = 0; i < values.length; i++)
+      result[i] = values[i].bigDecimalValue().round(MC_38);
+    return result;
+  }
+
+  /**
+   * Converts the given values to {@code BigDecimal} exactly: as long as the binary fraction requires, i.e.
+   * 78-100 digits for {@link DataSet#NORMAL}. For {@code assign(BigDecimal)} of such long values only;
+   * the operands of {@code BigDecimal} compared with Quadruple are {@link #toBigDecimals38(Quadruple[])}
+   * (with these exact ones, {@code BigDecimal} arithmetic ran 2-2.4 times slower).
    * Practical only for moderate exponents ({@link DataSet#NORMAL}, {@link DataSet#WIDE_EXP}):
    * subnormal values would require decimal numbers of hundreds of millions of digits.
    */
