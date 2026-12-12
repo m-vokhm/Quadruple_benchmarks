@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Runs the benchmarks and saves the log, the results and the tables into results/<YYYY_MM_DD>/
+# Runs the benchmarks and saves the log, the results and the tables into runs/<YYYY_MM_DD>/
 # (see RunBenchmarks).
 #
 # Usage: ./run.sh [-Q <Quadruple version>] [JMH options and benchmark names]

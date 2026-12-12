@@ -38,7 +38,8 @@ import com.google.gson.JsonPrimitive;
 import org.openjdk.jmh.util.ListStatistics;
 
 /**
- * Runs the benchmarks and saves everything about the run into {@code results/<YYYY_MM_DD>/}:
+ * Runs the benchmarks and saves everything about the run into {@code runs/<YYYY_MM_DD>/} (not in git;
+ * the results of the releases are kept in {@code results/<version>/}):
  * <ul>
  * <li>{@code <version>_<label>_<HHMM>.log} -- the description of the machine, then the console output of JMH,
  *     in which the repeated description of the environment ({@code # JMH version}, {@code # VM options}, ...)
@@ -116,7 +117,7 @@ public final class RunBenchmarks {
 
     final ZonedDateTime start = ZonedDateTime.now().truncatedTo(ChronoUnit.SECONDS);
     final String version = quadrupleVersion();
-    final Path dir = Path.of(System.getProperty("results.dir", "results"),
+    final Path dir = Path.of(System.getProperty("results.dir", "runs"),
                              start.format(DateTimeFormatter.ofPattern("yyyy_MM_dd")));
     Files.createDirectories(dir);
     final String name = version + "_" + label(args) + "_" + start.format(DateTimeFormatter.ofPattern("HHmm"));

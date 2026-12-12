@@ -64,12 +64,12 @@ as the heap fills up (with 4 GB, about 80% of it is taken by live data).
 
 ## Building
 
-Requires Java 17+ and Maven. The version of `Quadruple` is set by the `quadruple.version` property (default 1.2.1);
+Requires Java 17+ and Maven. The version of `Quadruple` is set by the `quadruple.version` property (default 1.3.0);
 it is taken from the local Maven repository, so a version not published to Maven Central
 must first be installed there with `mvn install` in the Quadruple project.
 
-    mvn clean package                              # -> target/benchmarks-1.2.1.jar
-    mvn clean package -Dquadruple.version=1.2.2-SNAPSHOT   # -> target/benchmarks-1.2.2-SNAPSHOT.jar
+    mvn clean package                              # -> target/benchmarks-1.3.0.jar
+    mvn clean package -Dquadruple.version=1.3.1-SNAPSHOT   # -> target/benchmarks-1.3.1-SNAPSHOT.jar
 
 The name of the jar includes the version of `Quadruple`, so jars for different versions can coexist.
 
@@ -87,9 +87,9 @@ each benchmark, runs more than 4 forks in groups, and reruns a benchmark during 
 The same can be done from an IDE by running the class `RunBenchmarks` as a Java application with the JMH options
 as the program arguments, or from the command line:
 
-    java -cp target/benchmarks-1.2.1.jar com.mvohm.quadruple.quadruple_benchmark.RunBenchmarks [JMH options] [benchmarks]
+    java -cp target/benchmarks-1.3.0.jar com.mvohm.quadruple.quadruple_benchmark.RunBenchmarks [JMH options] [benchmarks]
 
-The JMH runner can also be used directly, `java -jar target/benchmarks-1.2.1.jar [JMH options] [benchmarks]`;
+The JMH runner can also be used directly, `java -jar target/benchmarks-1.3.0.jar [JMH options] [benchmarks]`;
 then nothing is saved unless `-rf json -rff <file>` is given, and there is no cooling.
 
 ### Choosing the benchmarks
@@ -100,7 +100,7 @@ then nothing is saved unless `-rf json -rff <file>` is given, and there is no co
 | `<regexp>` | only the benchmarks whose full names (`package.Class.method`) contain a match of the regular expression; several can be given | `./run.sh ParseBench BigDecimalParseBench` |
 | `-e <regexp>` | exclude the matching benchmarks | `./run.sh LargeArrayBench -e Size16M -e Size8M_` |
 | `-p <param>=<values>` | run only with the given values of a parameter (comma-separated) | `./run.sh QuadArithmeticBench -p dataSet=NORMAL,WIDE_EXP` |
-| `-l` | list the benchmarks (with a regexp: the matching ones) and exit | `java -jar target/benchmarks-1.2.1.jar -l Parse` |
+| `-l` | list the benchmarks (with a regexp: the matching ones) and exit | `java -jar target/benchmarks-1.3.0.jar -l Parse` |
 | `-lp` | the same with their parameters | |
 | `-h` | all the options of JMH | |
 
@@ -158,7 +158,7 @@ are recorded in the log of each run.
 ### CPU heating and cooling
 
 A CPU under load heats up and, at its temperature limit, lowers its frequency, so the same code runs slower.
-On a laptop this happens within seconds: on the AMD Ryzen 7 170 used for the baseline, one busy core takes the CPU
+On a laptop this happens within seconds: on the AMD Ryzen 7 170 used for the results below, one busy core takes the CPU
 from 59 to its limit of 92 °C in under 10 seconds; after that, the frequency depends on how hot the heatsink is,
 and it drifts from 4.6 to 4.2 GHz in a minute and a half of load. In a long run, the heatsink warms up and the later
 benchmarks run slower: a full run without cooling was on average about 3.5% slower than an earlier one
@@ -227,13 +227,13 @@ The settings are Java system properties; with `run.sh` they are given in `JAVA_O
 1. Run the benchmarks with both versions on the same machine, under the same conditions
    (idle machine, same power profile, the same cooling settings) and with the same options, preferably one right
    after the other. Both versions should be built by the same compiler: the Eclipse compiler and `javac` produce
-   different bytecode, which can run at a different speed. The baseline of 1.2.1,
-   `results/baseline/1.2.1-javac_full_1529.json`, was made with tag `v1.2.1` built by `javac` and installed into
-   the local Maven repository as version `1.2.1-javac`:
+   different bytecode, which can run at a different speed. The results of the releases
+   in `results/` were obtained with the versions built by `javac`, i.e. by `mvn install` in the Quadruple project,
+   with these options:
 
-       ./run.sh -Q 1.2.1-javac -e Size16M -prof gc -prof com.mvohm.quadruple.quadruple_benchmark.CpuTimeProfiler
+       ./run.sh -Q 1.3.0 -e Size16M -prof gc -prof com.mvohm.quadruple.quadruple_benchmark.CpuTimeProfiler
 
-   so the version to compare runs with the same options, after `-Q 1.2.2-SNAPSHOT` (which must come first).
+   so the version to compare runs with the same options, after `-Q 1.3.1-SNAPSHOT` (which must come first).
 
    **Keeping the options the same is up to you**: `CompareResults` does not check it. Different profilers, numbers of
    forks or iterations, or cooling settings can shift the results by more than the 2% threshold. The options
@@ -241,14 +241,14 @@ The settings are Java system properties; with `run.sh` they are given in `JAVA_O
 
    To check a change in one operation, a short run of its benchmarks is usually enough, with the same options:
 
-       ./run.sh -Q 1.2.2-SNAPSHOT -e Size16M -prof gc \
+       ./run.sh -Q 1.3.1-SNAPSHOT -e Size16M -prof gc \
             -prof com.mvohm.quadruple.quadruple_benchmark.CpuTimeProfiler QuadArithmeticBench.multiply
 
    `CompareResults` compares the benchmarks present in both files and lists the rest as present in only one of them.
 2. Compare:
 
-       java -cp target/benchmarks-1.2.1.jar com.mvohm.quadruple.quadruple_benchmark.CompareResults \
-            results/baseline/1.2.1-javac_full_1529.json results/<date>/1.2.2-SNAPSHOT_full_<time>.json
+       java -cp target/benchmarks-1.3.0.jar com.mvohm.quadruple.quadruple_benchmark.CompareResults \
+            results/1.2.4/1.2.4_full.json runs/<date>/1.3.1-SNAPSHOT_full_<time>.json
 
 `CompareResults` compares the **medians over forks**. Occasionally the JIT compiles the same code differently in one
 of the forks, which makes that fork several percent (rarely, several times) slower; the median is not affected
@@ -261,9 +261,14 @@ by a single such fork, unlike the mean reported by JMH. Marks in the output:
 
 ## Results
 
-Each run made by `run.sh` (or `RunBenchmarks`) is saved into `results/<YYYY_MM_DD>/`, under the name
-`<Quadruple version>_<full or the benchmarks>_<HHMM>`. The runs worth keeping, such as the baseline,
-are moved to `results/baseline/`:
+Each run made by `run.sh` (or `RunBenchmarks`) is saved into `runs/<YYYY_MM_DD>/` (not in git), under the name
+`<Quadruple version>_<full or the benchmarks>_<HHMM>`.
+
+The directory `results/` contains the full results for each release of Quadruple, starting from 1.2.1,
+in `results/<version>/<version>_full.*`. Some of them are assembled from several runs, where a benchmark was
+taken from a run of another version if the code it measures is the same in both; `SOURCES.md` in each directory
+tells which run each benchmark is from. All the results there were obtained with the same benchmarks
+on the same machine and can be compared with each other.
 
 | File | Contents |
 |---|---|
@@ -281,23 +286,20 @@ For the large arrays, *clock* is the wall-clock time and *total CPU* is the CPU 
 
 The tables can be (re)made from any JSON file of JMH:
 
-    java -cp target/benchmarks-1.2.1.jar com.mvohm.quadruple.quadruple_benchmark.ResultTables <result.json>
+    java -cp target/benchmarks-1.3.0.jar com.mvohm.quadruple.quadruple_benchmark.ResultTables <result.json>
 
-The older runs (before `run.sh`) have a `.env.txt` with the description of the machine instead of the log.
+The assembled results have a `.env.txt` with the description of the machine instead of a log of the same name.
 
-Baseline (`results/baseline/1.2.1-javac_full_1529`), Quadruple 1.2.1, AMD Ryzen 7 170, OpenJDK 21.0.13,
+Quadruple 1.2.4 (`results/1.2.4`), AMD Ryzen 7 170, OpenJDK 21.0.13,
 `NORMAL` data set, ns per operation (medians over forks):
 
 | Operation | Quadruple, instance | Quadruple, static | BigDecimal (38 digits) |
 |---|---:|---:|---:|
-| add | 6.53 | 7.15 | 397 |
-| subtract | 6.49 | 7.49 | 404 |
-| multiply | 62.4 | 63.1 | 488 |
-| divide | 96.0 | 97.5 | 418 |
-| sqrt | 489 | 523 | 3734 |
-
-Note that these numbers are not comparable with the older ones in the Quadruple README,
-which were obtained with a previous version of these benchmarks that had considerable measurement overhead.
+| add | 6.65 | 7.85 | 188 |
+| subtract | 6.64 | 7.91 | 195 |
+| multiply | 12.4 | 12.7 | 221 |
+| divide | 27.0 | 28.1 | 241 |
+| sqrt | 30.1 | 31.1 | 3128 |
 
 ## License
 
