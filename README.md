@@ -248,7 +248,7 @@ The settings are Java system properties; with `run.sh` they are given in `JAVA_O
 2. Compare:
 
        java -cp target/benchmarks-1.3.0.jar com.mvohm.quadruple.quadruple_benchmark.CompareResults \
-            results/1.2.4/1.2.4_full.json runs/<date>/1.3.1-SNAPSHOT_full_<time>.json
+            results/1.3.0/1.3.0_full.json runs/<date>/1.3.1-SNAPSHOT_full_<time>.json
 
 `CompareResults` compares the **medians over forks**. Occasionally the JIT compiles the same code differently in one
 of the forks, which makes that fork several percent (rarely, several times) slower; the median is not affected
@@ -268,7 +268,8 @@ The directory `results/` contains the full results for each release of Quadruple
 in `results/<version>/<version>_full.*`. Some of them are assembled from several runs, where a benchmark was
 taken from a run of another version if the code it measures is the same in both; `SOURCES.md` in each directory
 tells which run each benchmark is from. All the results there were obtained with the same benchmarks
-on the same machine and can be compared with each other.
+on the same machine and can be compared with each other, except for the times of `BigDecimal`: before 1.3.0
+they are overstated by up to 37% (see [SOURCES.md](results/1.3.0/SOURCES.md) of 1.3.0).
 
 | File | Contents |
 |---|---|
@@ -290,16 +291,16 @@ The tables can be (re)made from any JSON file of JMH:
 
 The assembled results have a `.env.txt` with the description of the machine instead of a log of the same name.
 
-Quadruple 1.2.4 (`results/1.2.4`), AMD Ryzen 7 170, OpenJDK 21.0.13,
+Quadruple 1.3.0 (`results/1.3.0`), AMD Ryzen 7 170, OpenJDK 21.0.13,
 `NORMAL` data set, ns per operation (medians over forks):
 
 | Operation | Quadruple, instance | Quadruple, static | BigDecimal (38 digits) |
 |---|---:|---:|---:|
-| add | 6.65 | 7.85 | 188 |
-| subtract | 6.64 | 7.91 | 195 |
-| multiply | 12.4 | 12.7 | 221 |
-| divide | 27.0 | 28.1 | 241 |
-| sqrt | 30.1 | 31.1 | 3128 |
+| add | 6.61 | 7.67 | 188 |
+| subtract | 6.45 | 7.80 | 192 |
+| multiply | 12.3 | 12.7 | 189 |
+| divide | 27.0 | 27.4 | 185 |
+| sqrt | 30.1 | 31.4 | 2283 |
 
 ## License
 
