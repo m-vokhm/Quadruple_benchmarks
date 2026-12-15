@@ -14,6 +14,7 @@ They serve two purposes:
 |---|---|
 | `QuadArithmeticBench` | `add`, `subtract`, `multiply`, `divide`, `sqrt` of `Quadruple`, in the instance form (`r.assign(a).add(b)`, the result goes to a preallocated instance) and in the static form (`Quadruple.add(a, b)`, creates a new instance); `assign(Quadruple)` alone as a baseline for the instance form |
 | `BigDecimalArithmeticBench` | the same operations of `BigDecimal` with `MathContext(38, HALF_EVEN)`, on the same values rounded to 38 digits |
+| `QuadShuffledBench`, `BigDecimalShuffledBench` | the same arithmetic on the `NORMAL` data set, with the operands combined differently in each invocation (see [Repeated and shuffled operands](#repeated-and-shuffled-operands)) |
 | `ConversionBench` | `assign(long)`, `assign(double)` (normal and subnormal), `assign(BigDecimal)` (exact ~100-digit and short up to 19-digit values), `doubleValue()`, `bigDecimalValue()`, `toString()` |
 | `BigDecimalConversionBench` | the `BigDecimal` counterparts: `BigDecimal.valueOf(long)`, `new BigDecimal(double, MathContext(38))`, `doubleValue()`, `toString()` (on values rounded to 38 digits) |
 | `ParseBench` | `assign(String)` on different kinds of strings |
@@ -47,6 +48,24 @@ they were exact, 78-100 digits long, which made `BigDecimal` arithmetic 2-2.4 ti
 (mantissas of 20, 40 and 80 digits, exponents -40..40), `LONG` (60..100 digits),
 `BIG_EXP` (exponents up to the limits of the range), `SUBNORMAL`, `INTEGER`,
 `SPECIAL` (`NaN`, `-Infinity`, `MAX_VALUE`, `0.0`...; not for `BigDecimal`).
+
+### Repeated and shuffled operands
+
+`QuadArithmeticBench` and `BigDecimalArithmeticBench` process the same 4096 pairs of operands over and over.
+The data are random, but the branch predictor of a modern CPU memorizes which way each conditional jump goes for each pair,
+so the jumps cost nothing. In real calculations, e.g. over matrices, the data are mostly new, and each mispredicted jump
+costs as much as dozens of simple operations. `QuadShuffledBench` and `BigDecimalShuffledBench` use the same values,
+but shift the second operands relative to the first ones by a different distance in each invocation, which gives about
+16 million different pairs that still fit in the CPU cache; the arguments of `sqrt` are taken in a different order.
+
+With Quadruple 1.3.0, the difference is large: e.g. `add` takes about 18 ns instead of 6.6, `divide` 48 instead of 27.
+Since 1.3.1 the arithmetic has almost no unpredictable branches, and the difference is small.
+
+There is one more effect that these benchmarks do *not* show, since JMH runs each of them in a separate JVM.
+In 1.3.0 the speed of `multiply` depended on what the program had done before: after any use of `divide`, `sqrt`,
+`toString` or parsing it took about 29 ns on shuffled operands instead of 18.5. These operations share a method computing a carry,
+and the statistics of its branches, collected by the JVM over all of them, made the JIT compiler replace conditional moves with
+jumps. In 1.3.1 `multiply` does not use that method, and its speed does not depend on the other operations.
 
 ### Large arrays
 
