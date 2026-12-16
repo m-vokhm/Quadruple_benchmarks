@@ -58,8 +58,16 @@ costs as much as dozens of simple operations. `QuadShuffledBench` and `BigDecima
 but shift the second operands relative to the first ones by a different distance in each invocation, which gives about
 16 million different pairs that still fit in the CPU cache; the arguments of `sqrt` are taken in a different order.
 
-With Quadruple 1.3.0, the difference is large: e.g. `add` takes about 18 ns instead of 6.6, `divide` 48 instead of 27.
-Since 1.3.1 the arithmetic has almost no unpredictable branches, and the difference is small.
+With Quadruple 1.3.0, the difference is large, while the arithmetic of 1.3.1 has almost no unpredictable branches, so the difference is small
+(instance methods, ns per operation):
+
+| Operation | 1.3.0, repeated | 1.3.0, shuffled | 1.3.1, repeated | 1.3.1, shuffled |
+|---|---:|---:|---:|---:|
+| add | 6.61 | 17.8 | 9.41 | 12.4 |
+| subtract | 6.45 | 17.5 | 9.77 | 12.7 |
+| multiply | 12.3 | 17.6 | 16.3 | 16.5 |
+| divide | 27.0 | 45.9 | 25.2 | 25.3 |
+| sqrt | 30.1 | 46.9 | 14.9 | 17.1 |
 
 There is one more effect that these benchmarks do *not* show, since JMH runs each of them in a separate JVM.
 In 1.3.0 the speed of `multiply` depended on what the program had done before: after any use of `divide`, `sqrt`,
@@ -83,12 +91,12 @@ as the heap fills up (with 4 GB, about 80% of it is taken by live data).
 
 ## Building
 
-Requires Java 17+ and Maven. The version of `Quadruple` is set by the `quadruple.version` property (default 1.3.0);
+Requires Java 17+ and Maven. The version of `Quadruple` is set by the `quadruple.version` property (default 1.3.1);
 it is taken from the local Maven repository, so a version not published to Maven Central
 must first be installed there with `mvn install` in the Quadruple project.
 
-    mvn clean package                              # -> target/benchmarks-1.3.0.jar
-    mvn clean package -Dquadruple.version=1.3.1-SNAPSHOT   # -> target/benchmarks-1.3.1-SNAPSHOT.jar
+    mvn clean package                              # -> target/benchmarks-1.3.1.jar
+    mvn clean package -Dquadruple.version=1.4.0-SNAPSHOT   # -> target/benchmarks-1.4.0-SNAPSHOT.jar
 
 The name of the jar includes the version of `Quadruple`, so jars for different versions can coexist.
 
@@ -106,9 +114,9 @@ each benchmark, runs more than 4 forks in groups, and reruns a benchmark during 
 The same can be done from an IDE by running the class `RunBenchmarks` as a Java application with the JMH options
 as the program arguments, or from the command line:
 
-    java -cp target/benchmarks-1.3.0.jar com.mvohm.quadruple.quadruple_benchmark.RunBenchmarks [JMH options] [benchmarks]
+    java -cp target/benchmarks-1.3.1.jar com.mvohm.quadruple.quadruple_benchmark.RunBenchmarks [JMH options] [benchmarks]
 
-The JMH runner can also be used directly, `java -jar target/benchmarks-1.3.0.jar [JMH options] [benchmarks]`;
+The JMH runner can also be used directly, `java -jar target/benchmarks-1.3.1.jar [JMH options] [benchmarks]`;
 then nothing is saved unless `-rf json -rff <file>` is given, and there is no cooling.
 
 ### Choosing the benchmarks
@@ -119,7 +127,7 @@ then nothing is saved unless `-rf json -rff <file>` is given, and there is no co
 | `<regexp>` | only the benchmarks whose full names (`package.Class.method`) contain a match of the regular expression; several can be given | `./run.sh ParseBench BigDecimalParseBench` |
 | `-e <regexp>` | exclude the matching benchmarks | `./run.sh LargeArrayBench -e Size16M -e Size8M_` |
 | `-p <param>=<values>` | run only with the given values of a parameter (comma-separated) | `./run.sh QuadArithmeticBench -p dataSet=NORMAL,WIDE_EXP` |
-| `-l` | list the benchmarks (with a regexp: the matching ones) and exit | `java -jar target/benchmarks-1.3.0.jar -l Parse` |
+| `-l` | list the benchmarks (with a regexp: the matching ones) and exit | `java -jar target/benchmarks-1.3.1.jar -l Parse` |
 | `-lp` | the same with their parameters | |
 | `-h` | all the options of JMH | |
 
@@ -250,9 +258,9 @@ The settings are Java system properties; with `run.sh` they are given in `JAVA_O
    in `results/` were obtained with the versions built by `javac`, i.e. by `mvn install` in the Quadruple project,
    with these options:
 
-       ./run.sh -Q 1.3.0 -e Size16M -prof gc -prof com.mvohm.quadruple.quadruple_benchmark.CpuTimeProfiler
+       ./run.sh -Q 1.3.1 -e Size16M -prof gc -prof com.mvohm.quadruple.quadruple_benchmark.CpuTimeProfiler
 
-   so the version to compare runs with the same options, after `-Q 1.3.1-SNAPSHOT` (which must come first).
+   so the version to compare runs with the same options, after `-Q 1.4.0-SNAPSHOT` (which must come first).
 
    **Keeping the options the same is up to you**: `CompareResults` does not check it. Different profilers, numbers of
    forks or iterations, or cooling settings can shift the results by more than the 2% threshold. The options
@@ -260,14 +268,14 @@ The settings are Java system properties; with `run.sh` they are given in `JAVA_O
 
    To check a change in one operation, a short run of its benchmarks is usually enough, with the same options:
 
-       ./run.sh -Q 1.3.1-SNAPSHOT -e Size16M -prof gc \
+       ./run.sh -Q 1.4.0-SNAPSHOT -e Size16M -prof gc \
             -prof com.mvohm.quadruple.quadruple_benchmark.CpuTimeProfiler QuadArithmeticBench.multiply
 
    `CompareResults` compares the benchmarks present in both files and lists the rest as present in only one of them.
 2. Compare:
 
-       java -cp target/benchmarks-1.3.0.jar com.mvohm.quadruple.quadruple_benchmark.CompareResults \
-            results/1.3.0/1.3.0_full.json runs/<date>/1.3.1-SNAPSHOT_full_<time>.json
+       java -cp target/benchmarks-1.3.1.jar com.mvohm.quadruple.quadruple_benchmark.CompareResults \
+            results/1.3.1/1.3.1_full.json runs/<date>/1.4.0-SNAPSHOT_full_<time>.json
 
 `CompareResults` compares the **medians over forks**. Occasionally the JIT compiles the same code differently in one
 of the forks, which makes that fork several percent (rarely, several times) slower; the median is not affected
@@ -306,20 +314,20 @@ For the large arrays, *clock* is the wall-clock time and *total CPU* is the CPU 
 
 The tables can be (re)made from any JSON file of JMH:
 
-    java -cp target/benchmarks-1.3.0.jar com.mvohm.quadruple.quadruple_benchmark.ResultTables <result.json>
+    java -cp target/benchmarks-1.3.1.jar com.mvohm.quadruple.quadruple_benchmark.ResultTables <result.json>
 
 The assembled results have a `.env.txt` with the description of the machine instead of a log of the same name.
 
-Quadruple 1.3.0 (`results/1.3.0`), AMD Ryzen 7 170, OpenJDK 21.0.13,
-`NORMAL` data set, ns per operation (medians over forks):
+Quadruple 1.3.1 (`results/1.3.1`), AMD Ryzen 7 170, OpenJDK 21.0.13,
+`NORMAL` data set, shuffled operands, ns per operation (medians over forks):
 
 | Operation | Quadruple, instance | Quadruple, static | BigDecimal (38 digits) |
 |---|---:|---:|---:|
-| add | 6.61 | 7.67 | 188 |
-| subtract | 6.45 | 7.80 | 192 |
-| multiply | 12.3 | 12.7 | 189 |
-| divide | 27.0 | 27.4 | 185 |
-| sqrt | 30.1 | 31.4 | 2283 |
+| add | 12.4 | 12.2 | 177 |
+| subtract | 12.7 | 12.2 | 185 |
+| multiply | 16.5 | 15.8 | 183 |
+| divide | 25.3 | 25.5 | 184 |
+| sqrt | 17.1 | 17.1 | 2215 |
 
 ## License
 

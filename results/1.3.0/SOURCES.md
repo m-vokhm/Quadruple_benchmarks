@@ -2,6 +2,9 @@
 
 One full run of 2026-12-12, 17:22, of tag `v1.3.0` built by `javac`.
 
+`1.3.0_shuffled.*` is a separate run of 2026-12-15, 15:45, of the same version: `QuadShuffledBench` and `BigDecimalShuffledBench`,
+which did not exist at the time of the full run. See [SOURCES.md](../1.3.1/SOURCES.md) of 1.3.1.
+
 **`BigDecimal` here is faster than in the results of the previous versions**, by 14-27% in `divide`, `multiply` and `sqrt`
 on `NORMAL`, by 16-18% in `doubleValue` and `new_double`, and by 6-21% on the large arrays, though its code,
 the JVM and the operands are the same.

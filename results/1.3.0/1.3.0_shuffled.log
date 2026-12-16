@@ -1,0 +1,3444 @@
+Quadruple version: 1.3.0
+Date: 2026-12-15T15:45:20+02:00
+Benchmarks commit: 9321af4
+Run: -e Size16M -prof gc -prof com.mvohm.quadruple.quadruple_benchmark.CpuTimeProfiler ShuffledBench
+Cooling: warm-up run; cool down to 50 °C before each benchmark; at most 4 forks in a row (more in groups, cooling down before each); if the CPU slows down (a fork's frequency > 3 % below the best), up to 2 retries after cooling down to 48 and 47 °C (none with 3 or more busy cores)
+
+CPU: AMD Ryzen 7 170 with Radeon Graphics
+CPU(s):                                  16
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+CPU max MHz:                             4830.6001
+L1d cache:                               256 KiB (8 instances)
+L2 cache:                                4 MiB (8 instances)
+L3 cache:                                16 MiB (1 instance)
+
+CPU freq: driver amd-pstate-epp, governor powersave, EPP balance_performance, power profile "balanced", on AC power
+Memory: 14.9 GiB
+OS: Ubuntu 24.04.5 LTS, kernel 7.0.0-42-generic
+
+openjdk version "21.0.13.0.3" 2026-10-24 LTS
+OpenJDK Runtime Environment (build 21.0.13.0.3+5-LTS)
+OpenJDK 64-Bit Server VM (build 21.0.13.0.3+5-LTS, mixed mode, sharing)
+====================================================================================================
+
+>>> Warm-up run, discarded: BigDecimalShuffledBench.add
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.3, OpenJDK 64-Bit Server VM, 21.0.13.0.3+5-LTS
+# VM invoker: /usr/lib/jvm/bellsoft-java21-full-amd64/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.add
+
+# Run progress: 0.00% complete, ETA 00:00:30
+# Fork: 1 of 3
+# Warmup Iteration   1: 396.192 ns/op
+# Warmup Iteration   2: 206.057 ns/op
+# Warmup Iteration   3: 186.971 ns/op
+# Warmup Iteration   4: 188.513 ns/op
+# Warmup Iteration   5: 185.545 ns/op
+Iteration   1: 186.886 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      192.399 ns/op
+                 gc.alloc.rate:      2556.287 MB/sec
+                 gc.alloc.rate.norm: 501.057 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.747 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   2: 186.676 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      192.105 ns/op
+                 gc.alloc.rate:      2559.180 MB/sec
+                 gc.alloc.rate.norm: 501.072 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.560 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   3: 186.274 ns/op
+                 cpu.cores:          1.020 cores
+                 cpu.time.norm:      189.949 ns/op
+                 gc.alloc.rate:      2564.994 MB/sec
+                 gc.alloc.rate.norm: 501.107 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.559 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   4: 186.742 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      190.385 ns/op
+                 gc.alloc.rate:      2558.373 MB/sec
+                 gc.alloc.rate.norm: 501.069 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.560 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   5: 185.718 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      187.515 ns/op
+                 gc.alloc.rate:      2572.283 MB/sec
+                 gc.alloc.rate.norm: 501.068 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.371 ns/op
+                 gc.time:            2.000 ms
+
+
+# Run progress: 33.33% complete, ETA 00:00:20
+# Fork: 2 of 3
+# Warmup Iteration   1: 405.849 ns/op
+# Warmup Iteration   2: 211.901 ns/op
+# Warmup Iteration   3: 189.266 ns/op
+# Warmup Iteration   4: 190.627 ns/op
+# Warmup Iteration   5: 189.044 ns/op
+Iteration   1: 191.421 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      197.073 ns/op
+                 gc.alloc.rate:      2495.708 MB/sec
+                 gc.alloc.rate.norm: 501.063 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.765 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   2: 190.860 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      194.550 ns/op
+                 gc.alloc.rate:      2503.125 MB/sec
+                 gc.alloc.rate.norm: 501.074 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.572 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   3: 188.714 ns/op
+                 cpu.cores:          1.040 cores
+                 cpu.time.norm:      196.218 ns/op
+                 gc.alloc.rate:      2531.674 MB/sec
+                 gc.alloc.rate.norm: 501.111 B/op
+                 gc.count:           3.000 counts
+                 gc.pause.norm:      0.943 ns/op
+                 gc.time:            5.000 ms
+
+Iteration   4: 188.394 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      190.117 ns/op
+                 gc.alloc.rate:      2535.633 MB/sec
+                 gc.alloc.rate.norm: 501.068 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.565 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   5: 192.802 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      194.619 ns/op
+                 gc.alloc.rate:      2477.775 MB/sec
+                 gc.alloc.rate.norm: 501.089 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.385 ns/op
+                 gc.time:            2.000 ms
+
+
+# Run progress: 66.67% complete, ETA 00:00:10
+# Fork: 3 of 3
+# Warmup Iteration   1: 405.723 ns/op
+# Warmup Iteration   2: 210.176 ns/op
+# Warmup Iteration   3: 185.294 ns/op
+# Warmup Iteration   4: 185.614 ns/op
+# Warmup Iteration   5: 186.434 ns/op
+Iteration   1: 191.287 ns/op
+                 cpu.cores:          1.039 cores
+                 cpu.time.norm:      198.830 ns/op
+                 gc.alloc.rate:      2497.457 MB/sec
+                 gc.alloc.rate.norm: 501.055 B/op
+                 gc.count:           3.000 counts
+                 gc.pause.norm:      0.956 ns/op
+                 gc.time:            5.000 ms
+
+Iteration   2: 189.567 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      193.191 ns/op
+                 gc.alloc.rate:      2520.162 MB/sec
+                 gc.alloc.rate.norm: 501.075 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.758 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   3: 188.461 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      194.032 ns/op
+                 gc.alloc.rate:      2535.086 MB/sec
+                 gc.alloc.rate.norm: 501.107 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.565 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   4: 192.894 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      194.773 ns/op
+                 gc.alloc.rate:      2476.870 MB/sec
+                 gc.alloc.rate.norm: 501.084 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.386 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   5: 185.035 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      186.805 ns/op
+                 gc.alloc.rate:      2581.685 MB/sec
+                 gc.alloc.rate.norm: 501.063 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.370 ns/op
+                 gc.time:            2.000 ms
+
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.add":
+  188.782 ±(99.9%) 2.762 ns/op [Average]
+  (min, avg, max) = (185.035, 188.782, 192.894), stdev = 2.583
+  CI (99.9%): [186.020, 191.544] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.add:cpu.cores":
+  1.021 ±(99.9%) 0.012 cores [Average]
+  (min, avg, max) = (1.009, 1.021, 1.040), stdev = 0.011
+  CI (99.9%): [1.010, 1.033] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.add:cpu.time.norm":
+  192.837 ±(99.9%) 3.658 ns/op [Average]
+  (min, avg, max) = (186.805, 192.837, 198.830), stdev = 3.421
+  CI (99.9%): [189.179, 196.495] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.add:gc.alloc.rate":
+  2531.086 ±(99.9%) 36.899 MB/sec [Average]
+  (min, avg, max) = (2476.870, 2531.086, 2581.685), stdev = 34.515
+  CI (99.9%): [2494.187, 2567.985] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.add:gc.alloc.rate.norm":
+  501.077 ±(99.9%) 0.020 B/op [Average]
+  (min, avg, max) = (501.055, 501.077, 501.111), stdev = 0.018
+  CI (99.9%): [501.058, 501.097] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.add:gc.count":
+  32.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.133, 3.000), stdev = 0.352
+  CI (99.9%): [32.000, 32.000] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.add:gc.pause.norm":
+  0.604 ±(99.9%) 0.207 ns/op [Average]
+  (min, avg, max) = (0.370, 0.604, 0.956), stdev = 0.193
+  CI (99.9%): [0.397, 0.811] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.add:gc.time":
+  48.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 3.200, 5.000), stdev = 1.014
+  CI (99.9%): [48.000, 48.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:31
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                       Mode  Cnt     Score    Error   Units
+BigDecimalShuffledBench.add                     avgt   15   188.782 ±  2.762   ns/op
+BigDecimalShuffledBench.add:cpu.cores           avgt   15     1.021 ±  0.012   cores
+BigDecimalShuffledBench.add:cpu.time.norm       avgt   15   192.837 ±  3.658   ns/op
+BigDecimalShuffledBench.add:gc.alloc.rate       avgt   15  2531.086 ± 36.899  MB/sec
+BigDecimalShuffledBench.add:gc.alloc.rate.norm  avgt   15   501.077 ±  0.020    B/op
+BigDecimalShuffledBench.add:gc.count            avgt   15    32.000           counts
+BigDecimalShuffledBench.add:gc.pause.norm       avgt   15     0.604 ±  0.207   ns/op
+BigDecimalShuffledBench.add:gc.time             avgt   15    48.000               ms
+
+Benchmark result is saved to /tmp/jmh-cooling6490438185426713846/warmup.json
+>>> End of the warm-up run
+
+>>> [1/15] BigDecimalShuffledBench.add
+Waiting for the CPU to cool down to 50 °C before the benchmark (now 81.0 °C) ...
+  cooled down to 50.0 °C in 39 s
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.add
+
+# Run progress: 0.00% complete, ETA 00:00:30
+# Fork: 1 of 3
+# Warmup Iteration   1: 400.072 ns/op
+# Warmup Iteration   2: 207.055 ns/op
+# Warmup Iteration   3: 185.149 ns/op
+# Warmup Iteration   4: 185.431 ns/op
+# Warmup Iteration   5: 186.320 ns/op
+Iteration   1: 184.992 ns/op
+                 cpu.cores:          1.040 cores
+                 cpu.time.norm:      192.353 ns/op
+                 gc.alloc.rate:      2582.547 MB/sec
+                 gc.alloc.rate.norm: 501.058 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.740 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   2: 185.481 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      190.938 ns/op
+                 gc.alloc.rate:      2575.663 MB/sec
+                 gc.alloc.rate.norm: 501.062 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.742 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   3: 183.160 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      186.674 ns/op
+                 gc.alloc.rate:      2608.497 MB/sec
+                 gc.alloc.rate.norm: 501.112 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.549 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   4: 183.455 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      186.955 ns/op
+                 gc.alloc.rate:      2604.122 MB/sec
+                 gc.alloc.rate.norm: 501.059 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.550 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   5: 186.687 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      188.518 ns/op
+                 gc.alloc.rate:      2558.806 MB/sec
+                 gc.alloc.rate.norm: 501.083 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.373 ns/op
+                 gc.time:            2.000 ms
+
+
+# Run progress: 33.33% complete, ETA 00:00:20
+# Fork: 2 of 3
+# Warmup Iteration   1: 391.110 ns/op
+# Warmup Iteration   2: 206.194 ns/op
+# Warmup Iteration   3: 188.615 ns/op
+# Warmup Iteration   4: 186.049 ns/op
+# Warmup Iteration   5: 186.655 ns/op
+Iteration   1: 187.907 ns/op
+                 cpu.cores:          1.039 cores
+                 cpu.time.norm:      195.313 ns/op
+                 gc.alloc.rate:      2542.370 MB/sec
+                 gc.alloc.rate.norm: 501.056 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.563 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   2: 186.915 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      190.531 ns/op
+                 gc.alloc.rate:      2555.974 MB/sec
+                 gc.alloc.rate.norm: 501.073 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.747 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   3: 186.622 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      190.239 ns/op
+                 gc.alloc.rate:      2560.039 MB/sec
+                 gc.alloc.rate.norm: 501.110 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.560 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   4: 189.129 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      190.853 ns/op
+                 gc.alloc.rate:      2525.902 MB/sec
+                 gc.alloc.rate.norm: 501.072 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.567 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   5: 189.496 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      193.191 ns/op
+                 gc.alloc.rate:      2520.688 MB/sec
+                 gc.alloc.rate.norm: 501.066 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.379 ns/op
+                 gc.time:            2.000 ms
+
+
+# Run progress: 66.67% complete, ETA 00:00:10
+# Fork: 3 of 3
+# Warmup Iteration   1: 393.803 ns/op
+# Warmup Iteration   2: 203.527 ns/op
+# Warmup Iteration   3: 184.957 ns/op
+# Warmup Iteration   4: 198.051 ns/op
+# Warmup Iteration   5: 193.571 ns/op
+Iteration   1: 187.127 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      192.546 ns/op
+                 gc.alloc.rate:      2552.876 MB/sec
+                 gc.alloc.rate.norm: 501.049 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.748 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   2: 187.658 ns/op
+                 cpu.cores:          1.039 cores
+                 cpu.time.norm:      195.012 ns/op
+                 gc.alloc.rate:      2545.874 MB/sec
+                 gc.alloc.rate.norm: 501.081 B/op
+                 gc.count:           3.000 counts
+                 gc.pause.norm:      0.938 ns/op
+                 gc.time:            5.000 ms
+
+Iteration   3: 184.888 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      188.511 ns/op
+                 gc.alloc.rate:      2584.218 MB/sec
+                 gc.alloc.rate.norm: 501.108 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.554 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   4: 185.152 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      188.797 ns/op
+                 gc.alloc.rate:      2580.190 MB/sec
+                 gc.alloc.rate.norm: 501.077 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.555 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   5: 189.736 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      191.446 ns/op
+                 gc.alloc.rate:      2517.772 MB/sec
+                 gc.alloc.rate.norm: 501.066 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.379 ns/op
+                 gc.time:            2.000 ms
+
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.add":
+  186.560 ±(99.9%) 2.183 ns/op [Average]
+  (min, avg, max) = (183.160, 186.560, 189.736), stdev = 2.042
+  CI (99.9%): [184.377, 188.744] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.add:cpu.cores":
+  1.022 ±(99.9%) 0.011 cores [Average]
+  (min, avg, max) = (1.009, 1.022, 1.040), stdev = 0.011
+  CI (99.9%): [1.011, 1.034] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.add:cpu.time.norm":
+  190.792 ±(99.9%) 2.805 ns/op [Average]
+  (min, avg, max) = (186.674, 190.792, 195.313), stdev = 2.624
+  CI (99.9%): [187.987, 193.597] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.add:gc.alloc.rate":
+  2561.036 ±(99.9%) 30.103 MB/sec [Average]
+  (min, avg, max) = (2517.772, 2561.036, 2608.497), stdev = 28.158
+  CI (99.9%): [2530.933, 2591.139] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.add:gc.alloc.rate.norm":
+  501.075 ±(99.9%) 0.022 B/op [Average]
+  (min, avg, max) = (501.049, 501.075, 501.112), stdev = 0.020
+  CI (99.9%): [501.054, 501.097] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.add:gc.count":
+  31.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.067, 3.000), stdev = 0.258
+  CI (99.9%): [31.000, 31.000] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.add:gc.pause.norm":
+  0.596 ±(99.9%) 0.171 ns/op [Average]
+  (min, avg, max) = (0.373, 0.596, 0.938), stdev = 0.160
+  CI (99.9%): [0.425, 0.767] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.add:gc.time":
+  48.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 3.200, 5.000), stdev = 0.862
+  CI (99.9%): [48.000, 48.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:31
+
+Benchmark                                       Mode  Cnt     Score    Error   Units
+BigDecimalShuffledBench.add                     avgt   15   186.560 ±  2.183   ns/op
+BigDecimalShuffledBench.add:cpu.cores           avgt   15     1.022 ±  0.011   cores
+BigDecimalShuffledBench.add:cpu.time.norm       avgt   15   190.792 ±  2.805   ns/op
+BigDecimalShuffledBench.add:gc.alloc.rate       avgt   15  2561.036 ± 30.103  MB/sec
+BigDecimalShuffledBench.add:gc.alloc.rate.norm  avgt   15   501.075 ±  0.022    B/op
+BigDecimalShuffledBench.add:gc.count            avgt   15    31.000           counts
+BigDecimalShuffledBench.add:gc.pause.norm       avgt   15     0.596 ±  0.171   ns/op
+BigDecimalShuffledBench.add:gc.time             avgt   15    48.000               ms
+
+Benchmark result is saved to /tmp/jmh-cooling6490438185426713846/0_1_0.json
+>>> CPU: 4592 / 4590 / 4578 MHz by fork, 78-85 °C
+
+>>> [2/15] BigDecimalShuffledBench.divide
+Waiting for the CPU to cool down to 50 °C before the benchmark (now 83.1 °C) ...
+  cooled down to 49.8 °C in 48 s
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.divide
+
+# Run progress: 0.00% complete, ETA 00:00:30
+# Fork: 1 of 3
+# Warmup Iteration   1: 338.429 ns/op
+# Warmup Iteration   2: 207.034 ns/op
+# Warmup Iteration   3: 183.520 ns/op
+# Warmup Iteration   4: 183.458 ns/op
+# Warmup Iteration   5: 182.477 ns/op
+Iteration   1: 182.679 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      187.941 ns/op
+                 gc.alloc.rate:      2129.514 MB/sec
+                 gc.alloc.rate.norm: 408.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.912 ns/op
+                 gc.time:            5.000 ms
+
+Iteration   2: 183.396 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      186.955 ns/op
+                 gc.alloc.rate:      2121.163 MB/sec
+                 gc.alloc.rate.norm: 408.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.550 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   3: 182.241 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      184.016 ns/op
+                 gc.alloc.rate:      2134.536 MB/sec
+                 gc.alloc.rate.norm: 408.001 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.364 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   4: 182.821 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      188.222 ns/op
+                 gc.alloc.rate:      2127.778 MB/sec
+                 gc.alloc.rate.norm: 408.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.914 ns/op
+                 gc.time:            5.000 ms
+
+Iteration   5: 183.469 ns/op
+                 cpu.cores:          1.020 cores
+                 cpu.time.norm:      187.095 ns/op
+                 gc.alloc.rate:      2120.260 MB/sec
+                 gc.alloc.rate.norm: 408.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.550 ns/op
+                 gc.time:            3.000 ms
+
+
+# Run progress: 33.33% complete, ETA 00:00:20
+# Fork: 2 of 3
+# Warmup Iteration   1: 336.505 ns/op
+# Warmup Iteration   2: 206.146 ns/op
+# Warmup Iteration   3: 184.296 ns/op
+# Warmup Iteration   4: 184.329 ns/op
+# Warmup Iteration   5: 184.596 ns/op
+Iteration   1: 183.582 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      188.929 ns/op
+                 gc.alloc.rate:      2118.853 MB/sec
+                 gc.alloc.rate.norm: 408.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.734 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   2: 183.252 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      183.151 ns/op
+                 gc.alloc.rate:      2122.827 MB/sec
+                 gc.alloc.rate.norm: 408.001 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.366 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   3: 183.442 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      186.955 ns/op
+                 gc.alloc.rate:      2120.619 MB/sec
+                 gc.alloc.rate.norm: 408.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.733 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   4: 183.515 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      188.929 ns/op
+                 gc.alloc.rate:      2119.742 MB/sec
+                 gc.alloc.rate.norm: 408.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.734 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   5: 184.659 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      190.072 ns/op
+                 gc.alloc.rate:      2106.546 MB/sec
+                 gc.alloc.rate.norm: 408.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.738 ns/op
+                 gc.time:            4.000 ms
+
+
+# Run progress: 66.67% complete, ETA 00:00:10
+# Fork: 3 of 3
+# Warmup Iteration   1: 339.664 ns/op
+# Warmup Iteration   2: 210.284 ns/op
+# Warmup Iteration   3: 185.757 ns/op
+# Warmup Iteration   4: 185.948 ns/op
+# Warmup Iteration   5: 186.495 ns/op
+Iteration   1: 186.252 ns/op
+                 cpu.cores:          1.030 cores
+                 cpu.time.norm:      191.811 ns/op
+                 gc.alloc.rate:      2088.566 MB/sec
+                 gc.alloc.rate.norm: 408.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.745 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   2: 186.170 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      187.944 ns/op
+                 gc.alloc.rate:      2089.418 MB/sec
+                 gc.alloc.rate.norm: 408.001 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.372 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   3: 186.463 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      190.094 ns/op
+                 gc.alloc.rate:      2086.017 MB/sec
+                 gc.alloc.rate.norm: 408.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.745 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   4: 185.654 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      191.083 ns/op
+                 gc.alloc.rate:      2095.119 MB/sec
+                 gc.alloc.rate.norm: 408.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.928 ns/op
+                 gc.time:            5.000 ms
+
+Iteration   5: 186.948 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      188.663 ns/op
+                 gc.alloc.rate:      2080.763 MB/sec
+                 gc.alloc.rate.norm: 408.001 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.187 ns/op
+                 gc.time:            1.000 ms
+
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.divide":
+  184.303 ±(99.9%) 1.678 ns/op [Average]
+  (min, avg, max) = (182.241, 184.303, 186.948), stdev = 1.569
+  CI (99.9%): [182.625, 185.981] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.divide:cpu.cores":
+  1.021 ±(99.9%) 0.011 cores [Average]
+  (min, avg, max) = (0.999, 1.021, 1.030), stdev = 0.010
+  CI (99.9%): [1.010, 1.031] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.divide:cpu.time.norm":
+  188.124 ±(99.9%) 2.509 ns/op [Average]
+  (min, avg, max) = (183.151, 188.124, 191.811), stdev = 2.346
+  CI (99.9%): [185.615, 190.633] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.divide:gc.alloc.rate":
+  2110.781 ±(99.9%) 19.202 MB/sec [Average]
+  (min, avg, max) = (2080.763, 2110.781, 2134.536), stdev = 17.961
+  CI (99.9%): [2091.580, 2129.983] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.divide:gc.alloc.rate.norm":
+  408.001 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (408.001, 408.001, 408.001), stdev = 0.001
+  CI (99.9%): [408.001, 408.001] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.divide:gc.count":
+  26.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.733, 2.000), stdev = 0.458
+  CI (99.9%): [26.000, 26.000] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.divide:gc.pause.norm":
+  0.638 ±(99.9%) 0.245 ns/op [Average]
+  (min, avg, max) = (0.187, 0.638, 0.928), stdev = 0.229
+  CI (99.9%): [0.393, 0.883] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.divide:gc.time":
+  52.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 3.467, 5.000), stdev = 1.246
+  CI (99.9%): [52.000, 52.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:31
+
+Benchmark                                          Mode  Cnt     Score    Error   Units
+BigDecimalShuffledBench.divide                     avgt   15   184.303 ±  1.678   ns/op
+BigDecimalShuffledBench.divide:cpu.cores           avgt   15     1.021 ±  0.011   cores
+BigDecimalShuffledBench.divide:cpu.time.norm       avgt   15   188.124 ±  2.509   ns/op
+BigDecimalShuffledBench.divide:gc.alloc.rate       avgt   15  2110.781 ± 19.202  MB/sec
+BigDecimalShuffledBench.divide:gc.alloc.rate.norm  avgt   15   408.001 ±  0.001    B/op
+BigDecimalShuffledBench.divide:gc.count            avgt   15    26.000           counts
+BigDecimalShuffledBench.divide:gc.pause.norm       avgt   15     0.638 ±  0.245   ns/op
+BigDecimalShuffledBench.divide:gc.time             avgt   15    52.000               ms
+
+Benchmark result is saved to /tmp/jmh-cooling6490438185426713846/1_1_0.json
+>>> CPU: 4656 / 4641 / 4591 MHz by fork, 81-87 °C
+
+>>> [3/15] BigDecimalShuffledBench.multiply
+Waiting for the CPU to cool down to 50 °C before the benchmark (now 84.8 °C) ...
+  cooled down to 49.9 °C in 20 s
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.multiply
+
+# Run progress: 0.00% complete, ETA 00:00:30
+# Fork: 1 of 3
+# Warmup Iteration   1: 379.419 ns/op
+# Warmup Iteration   2: 209.131 ns/op
+# Warmup Iteration   3: 183.506 ns/op
+# Warmup Iteration   4: 184.286 ns/op
+# Warmup Iteration   5: 184.639 ns/op
+Iteration   1: 183.234 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      188.646 ns/op
+                 gc.alloc.rate:      2331.142 MB/sec
+                 gc.alloc.rate.norm: 448.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.733 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   2: 183.103 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      186.674 ns/op
+                 gc.alloc.rate:      2332.668 MB/sec
+                 gc.alloc.rate.norm: 448.001 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.366 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   3: 183.368 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      186.955 ns/op
+                 gc.alloc.rate:      2329.408 MB/sec
+                 gc.alloc.rate.norm: 448.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.550 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   4: 183.716 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      189.071 ns/op
+                 gc.alloc.rate:      2325.009 MB/sec
+                 gc.alloc.rate.norm: 448.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.918 ns/op
+                 gc.time:            5.000 ms
+
+Iteration   5: 184.918 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      186.663 ns/op
+                 gc.alloc.rate:      2309.770 MB/sec
+                 gc.alloc.rate.norm: 448.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.370 ns/op
+                 gc.time:            2.000 ms
+
+
+# Run progress: 33.33% complete, ETA 00:00:20
+# Fork: 2 of 3
+# Warmup Iteration   1: 347.174 ns/op
+# Warmup Iteration   2: 197.819 ns/op
+# Warmup Iteration   3: 182.678 ns/op
+# Warmup Iteration   4: 182.457 ns/op
+# Warmup Iteration   5: 182.576 ns/op
+Iteration   1: 183.783 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      189.214 ns/op
+                 gc.alloc.rate:      2324.073 MB/sec
+                 gc.alloc.rate.norm: 448.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.735 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   2: 181.869 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      187.241 ns/op
+                 gc.alloc.rate:      2348.505 MB/sec
+                 gc.alloc.rate.norm: 448.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.545 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   3: 182.743 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      188.081 ns/op
+                 gc.alloc.rate:      2337.371 MB/sec
+                 gc.alloc.rate.norm: 448.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.913 ns/op
+                 gc.time:            5.000 ms
+
+Iteration   4: 181.864 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      183.605 ns/op
+                 gc.alloc.rate:      2348.707 MB/sec
+                 gc.alloc.rate.norm: 448.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.545 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   5: 182.599 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      184.292 ns/op
+                 gc.alloc.rate:      2338.998 MB/sec
+                 gc.alloc.rate.norm: 448.001 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.182 ns/op
+                 gc.time:            1.000 ms
+
+
+# Run progress: 66.67% complete, ETA 00:00:10
+# Fork: 3 of 3
+# Warmup Iteration   1: 348.658 ns/op
+# Warmup Iteration   2: 200.984 ns/op
+# Warmup Iteration   3: 184.851 ns/op
+# Warmup Iteration   4: 185.327 ns/op
+# Warmup Iteration   5: 184.919 ns/op
+Iteration   1: 185.234 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      190.648 ns/op
+                 gc.alloc.rate:      2306.051 MB/sec
+                 gc.alloc.rate.norm: 448.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.555 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   2: 184.800 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      190.215 ns/op
+                 gc.alloc.rate:      2311.481 MB/sec
+                 gc.alloc.rate.norm: 448.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.739 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   3: 184.997 ns/op
+                 cpu.cores:          1.020 cores
+                 cpu.time.norm:      188.654 ns/op
+                 gc.alloc.rate:      2308.909 MB/sec
+                 gc.alloc.rate.norm: 448.001 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.370 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   4: 184.953 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      188.511 ns/op
+                 gc.alloc.rate:      2309.410 MB/sec
+                 gc.alloc.rate.norm: 448.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.739 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   5: 185.146 ns/op
+                 cpu.cores:          1.020 cores
+                 cpu.time.norm:      188.797 ns/op
+                 gc.alloc.rate:      2307.126 MB/sec
+                 gc.alloc.rate.norm: 448.001 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.555 ns/op
+                 gc.time:            3.000 ms
+
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.multiply":
+  183.755 ±(99.9%) 1.274 ns/op [Average]
+  (min, avg, max) = (181.864, 183.755, 185.234), stdev = 1.192
+  CI (99.9%): [182.481, 185.029] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.multiply:cpu.cores":
+  1.022 ±(99.9%) 0.009 cores [Average]
+  (min, avg, max) = (1.009, 1.022, 1.029), stdev = 0.008
+  CI (99.9%): [1.013, 1.030] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.multiply:cpu.time.norm":
+  187.818 ±(99.9%) 2.101 ns/op [Average]
+  (min, avg, max) = (183.605, 187.818, 190.648), stdev = 1.965
+  CI (99.9%): [185.717, 189.919] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.multiply:gc.alloc.rate":
+  2324.575 ±(99.9%) 16.094 MB/sec [Average]
+  (min, avg, max) = (2306.051, 2324.575, 2348.707), stdev = 15.054
+  CI (99.9%): [2308.481, 2340.669] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.multiply:gc.alloc.rate.norm":
+  448.001 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (448.001, 448.001, 448.001), stdev = 0.001
+  CI (99.9%): [448.001, 448.001] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.multiply:gc.count":
+  27.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.800, 2.000), stdev = 0.414
+  CI (99.9%): [27.000, 27.000] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.multiply:gc.pause.norm":
+  0.588 ±(99.9%) 0.225 ns/op [Average]
+  (min, avg, max) = (0.182, 0.588, 0.918), stdev = 0.210
+  CI (99.9%): [0.363, 0.812] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.multiply:gc.time":
+  48.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 3.200, 5.000), stdev = 1.146
+  CI (99.9%): [48.000, 48.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:31
+
+Benchmark                                            Mode  Cnt     Score    Error   Units
+BigDecimalShuffledBench.multiply                     avgt   15   183.755 ±  1.274   ns/op
+BigDecimalShuffledBench.multiply:cpu.cores           avgt   15     1.022 ±  0.009   cores
+BigDecimalShuffledBench.multiply:cpu.time.norm       avgt   15   187.818 ±  2.101   ns/op
+BigDecimalShuffledBench.multiply:gc.alloc.rate       avgt   15  2324.575 ± 16.094  MB/sec
+BigDecimalShuffledBench.multiply:gc.alloc.rate.norm  avgt   15   448.001 ±  0.001    B/op
+BigDecimalShuffledBench.multiply:gc.count            avgt   15    27.000           counts
+BigDecimalShuffledBench.multiply:gc.pause.norm       avgt   15     0.588 ±  0.225   ns/op
+BigDecimalShuffledBench.multiply:gc.time             avgt   15    48.000               ms
+
+Benchmark result is saved to /tmp/jmh-cooling6490438185426713846/2_1_0.json
+>>> CPU: 4635 / 4622 / 4595 MHz by fork, 81-85 °C
+
+>>> [4/15] BigDecimalShuffledBench.sqrt
+Waiting for the CPU to cool down to 50 °C before the benchmark (now 84.1 °C) ...
+  cooled down to 49.9 °C in 19 s
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.sqrt
+
+# Run progress: 0.00% complete, ETA 00:00:30
+# Fork: 1 of 3
+# Warmup Iteration   1: 5480.580 ns/op
+# Warmup Iteration   2: 2666.575 ns/op
+# Warmup Iteration   3: 2247.091 ns/op
+# Warmup Iteration   4: 2244.081 ns/op
+# Warmup Iteration   5: 2260.521 ns/op
+Iteration   1: 2244.746 ns/op
+                 cpu.cores:          1.025 cores
+                 cpu.time.norm:      2307.017 ns/op
+                 gc.alloc.rate:      2542.701 MB/sec
+                 gc.alloc.rate.norm: 6002.240 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      8.959 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   2: 2244.494 ns/op
+                 cpu.cores:          1.028 cores
+                 cpu.time.norm:      2307.017 ns/op
+                 gc.alloc.rate:      2549.670 MB/sec
+                 gc.alloc.rate.norm: 6002.240 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      8.959 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   3: 2247.183 ns/op
+                 cpu.cores:          1.036 cores
+                 cpu.time.norm:      2329.415 ns/op
+                 gc.alloc.rate:      2546.592 MB/sec
+                 gc.alloc.rate.norm: 6002.240 B/op
+                 gc.count:           3.000 counts
+                 gc.pause.norm:      11.199 ns/op
+                 gc.time:            5.000 ms
+
+Iteration   4: 2252.126 ns/op
+                 cpu.cores:          1.004 cores
+                 cpu.time.norm:      2262.220 ns/op
+                 gc.alloc.rate:      2540.806 MB/sec
+                 gc.alloc.rate.norm: 6002.240 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      6.719 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   5: 2256.224 ns/op
+                 cpu.cores:          1.002 cores
+                 cpu.time.norm:      2262.220 ns/op
+                 gc.alloc.rate:      2536.293 MB/sec
+                 gc.alloc.rate.norm: 6002.240 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      6.719 ns/op
+                 gc.time:            3.000 ms
+
+
+# Run progress: 33.33% complete, ETA 00:00:21
+# Fork: 2 of 3
+# Warmup Iteration   1: 4772.420 ns/op
+# Warmup Iteration   2: 2461.434 ns/op
+# Warmup Iteration   3: 2245.337 ns/op
+# Warmup Iteration   4: 2230.424 ns/op
+# Warmup Iteration   5: 2239.448 ns/op
+Iteration   1: 2230.647 ns/op
+                 cpu.cores:          1.025 cores
+                 cpu.time.norm:      2286.044 ns/op
+                 gc.alloc.rate:      2565.535 MB/sec
+                 gc.alloc.rate.norm: 6002.240 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      8.878 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   2: 2234.648 ns/op
+                 cpu.cores:          1.023 cores
+                 cpu.time.norm:      2286.044 ns/op
+                 gc.alloc.rate:      2560.942 MB/sec
+                 gc.alloc.rate.norm: 6002.240 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      8.878 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   3: 2228.173 ns/op
+                 cpu.cores:          1.026 cores
+                 cpu.time.norm:      2286.044 ns/op
+                 gc.alloc.rate:      2568.364 MB/sec
+                 gc.alloc.rate.norm: 6002.240 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      8.878 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   4: 2227.802 ns/op
+                 cpu.cores:          1.006 cores
+                 cpu.time.norm:      2241.655 ns/op
+                 gc.alloc.rate:      2568.684 MB/sec
+                 gc.alloc.rate.norm: 6002.240 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      6.658 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   5: 2228.726 ns/op
+                 cpu.cores:          1.006 cores
+                 cpu.time.norm:      2241.655 ns/op
+                 gc.alloc.rate:      2567.641 MB/sec
+                 gc.alloc.rate.norm: 6002.240 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      4.439 ns/op
+                 gc.time:            2.000 ms
+
+
+# Run progress: 66.67% complete, ETA 00:00:10
+# Fork: 3 of 3
+# Warmup Iteration   1: 4772.509 ns/op
+# Warmup Iteration   2: 2427.536 ns/op
+# Warmup Iteration   3: 2205.926 ns/op
+# Warmup Iteration   4: 2207.904 ns/op
+# Warmup Iteration   5: 2220.148 ns/op
+Iteration   1: 2208.200 ns/op
+                 cpu.cores:          1.026 cores
+                 cpu.time.norm:      2265.449 ns/op
+                 gc.alloc.rate:      2563.945 MB/sec
+                 gc.alloc.rate.norm: 5938.239 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      6.598 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   2: 2209.451 ns/op
+                 cpu.cores:          1.025 cores
+                 cpu.time.norm:      2265.449 ns/op
+                 gc.alloc.rate:      2562.507 MB/sec
+                 gc.alloc.rate.norm: 5938.239 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      8.798 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   3: 2204.621 ns/op
+                 cpu.cores:          1.027 cores
+                 cpu.time.norm:      2265.449 ns/op
+                 gc.alloc.rate:      2568.141 MB/sec
+                 gc.alloc.rate.norm: 5938.239 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      8.798 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   4: 2212.790 ns/op
+                 cpu.cores:          1.014 cores
+                 cpu.time.norm:      2243.454 ns/op
+                 gc.alloc.rate:      2558.635 MB/sec
+                 gc.alloc.rate.norm: 5938.239 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      4.399 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   5: 2216.255 ns/op
+                 cpu.cores:          1.012 cores
+                 cpu.time.norm:      2243.454 ns/op
+                 gc.alloc.rate:      2554.421 MB/sec
+                 gc.alloc.rate.norm: 5938.239 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      6.598 ns/op
+                 gc.time:            3.000 ms
+
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.sqrt":
+  2229.739 ±(99.9%) 17.974 ns/op [Average]
+  (min, avg, max) = (2204.621, 2229.739, 2256.224), stdev = 16.813
+  CI (99.9%): [2211.765, 2247.713] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.sqrt:cpu.cores":
+  1.019 ±(99.9%) 0.011 cores [Average]
+  (min, avg, max) = (1.002, 1.019, 1.036), stdev = 0.011
+  CI (99.9%): [1.008, 1.030] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.sqrt:cpu.time.norm":
+  2272.839 ±(99.9%) 28.745 ns/op [Average]
+  (min, avg, max) = (2241.655, 2272.839, 2329.415), stdev = 26.888
+  CI (99.9%): [2244.094, 2301.584] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.sqrt:gc.alloc.rate":
+  2556.992 ±(99.9%) 11.907 MB/sec [Average]
+  (min, avg, max) = (2536.293, 2556.992, 2568.684), stdev = 11.138
+  CI (99.9%): [2545.084, 2568.899] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.sqrt:gc.alloc.rate.norm":
+  5980.906 ±(99.9%) 33.386 B/op [Average]
+  (min, avg, max) = (5938.239, 5980.906, 6002.240), stdev = 31.229
+  CI (99.9%): [5947.521, 6014.292] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.sqrt:gc.count":
+  31.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.067, 3.000), stdev = 0.258
+  CI (99.9%): [31.000, 31.000] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.sqrt:gc.pause.norm":
+  7.699 ±(99.9%) 1.999 ns/op [Average]
+  (min, avg, max) = (4.399, 7.699, 11.199), stdev = 1.870
+  CI (99.9%): [5.699, 9.698] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.sqrt:gc.time":
+  52.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 3.467, 5.000), stdev = 0.834
+  CI (99.9%): [52.000, 52.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:31
+
+Benchmark                                        Mode  Cnt     Score    Error   Units
+BigDecimalShuffledBench.sqrt                     avgt   15  2229.739 ± 17.974   ns/op
+BigDecimalShuffledBench.sqrt:cpu.cores           avgt   15     1.019 ±  0.011   cores
+BigDecimalShuffledBench.sqrt:cpu.time.norm       avgt   15  2272.839 ± 28.745   ns/op
+BigDecimalShuffledBench.sqrt:gc.alloc.rate       avgt   15  2556.992 ± 11.907  MB/sec
+BigDecimalShuffledBench.sqrt:gc.alloc.rate.norm  avgt   15  5980.906 ± 33.386    B/op
+BigDecimalShuffledBench.sqrt:gc.count            avgt   15    31.000           counts
+BigDecimalShuffledBench.sqrt:gc.pause.norm       avgt   15     7.699 ±  1.999   ns/op
+BigDecimalShuffledBench.sqrt:gc.time             avgt   15    52.000               ms
+
+Benchmark result is saved to /tmp/jmh-cooling6490438185426713846/3_1_0.json
+>>> CPU: 4616 / 4591 / 4598 MHz by fork, 81-84 °C
+
+>>> [5/15] BigDecimalShuffledBench.subtract
+Waiting for the CPU to cool down to 50 °C before the benchmark (now 82.8 °C) ...
+  cooled down to 49.8 °C in 20 s
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.subtract
+
+# Run progress: 0.00% complete, ETA 00:00:30
+# Fork: 1 of 3
+# Warmup Iteration   1: 461.207 ns/op
+# Warmup Iteration   2: 200.186 ns/op
+# Warmup Iteration   3: 180.115 ns/op
+# Warmup Iteration   4: 180.236 ns/op
+# Warmup Iteration   5: 180.308 ns/op
+Iteration   1: 181.494 ns/op
+                 cpu.cores:          1.039 cores
+                 cpu.time.norm:      188.638 ns/op
+                 gc.alloc.rate:      3052.309 MB/sec
+                 gc.alloc.rate.norm: 581.068 B/op
+                 gc.count:           3.000 counts
+                 gc.pause.norm:      1.088 ns/op
+                 gc.time:            6.000 ms
+
+Iteration   2: 180.764 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      182.518 ns/op
+                 gc.alloc.rate:      3064.709 MB/sec
+                 gc.alloc.rate.norm: 581.080 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.542 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   3: 182.290 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      184.016 ns/op
+                 gc.alloc.rate:      3039.334 MB/sec
+                 gc.alloc.rate.norm: 581.129 B/op
+                 gc.count:           3.000 counts
+                 gc.pause.norm:      0.911 ns/op
+                 gc.time:            5.000 ms
+
+Iteration   4: 180.840 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      184.325 ns/op
+                 gc.alloc.rate:      3063.239 MB/sec
+                 gc.alloc.rate.norm: 581.063 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.542 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   5: 183.692 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      187.236 ns/op
+                 gc.alloc.rate:      3015.740 MB/sec
+                 gc.alloc.rate.norm: 581.070 B/op
+                 gc.count:           3.000 counts
+                 gc.pause.norm:      0.734 ns/op
+                 gc.time:            4.000 ms
+
+
+# Run progress: 33.33% complete, ETA 00:00:20
+# Fork: 2 of 3
+# Warmup Iteration   1: 417.797 ns/op
+# Warmup Iteration   2: 191.388 ns/op
+# Warmup Iteration   3: 185.387 ns/op
+# Warmup Iteration   4: 184.831 ns/op
+# Warmup Iteration   5: 184.666 ns/op
+Iteration   1: 184.814 ns/op
+                 cpu.cores:          1.039 cores
+                 cpu.time.norm:      192.062 ns/op
+                 gc.alloc.rate:      2997.761 MB/sec
+                 gc.alloc.rate.norm: 581.066 B/op
+                 gc.count:           3.000 counts
+                 gc.pause.norm:      1.108 ns/op
+                 gc.time:            6.000 ms
+
+Iteration   2: 184.978 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      188.511 ns/op
+                 gc.alloc.rate:      2995.157 MB/sec
+                 gc.alloc.rate.norm: 581.079 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.554 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   3: 185.176 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      188.797 ns/op
+                 gc.alloc.rate:      2992.180 MB/sec
+                 gc.alloc.rate.norm: 581.127 B/op
+                 gc.count:           3.000 counts
+                 gc.pause.norm:      0.925 ns/op
+                 gc.time:            5.000 ms
+
+Iteration   4: 184.911 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      186.663 ns/op
+                 gc.alloc.rate:      2996.108 MB/sec
+                 gc.alloc.rate.norm: 581.061 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.554 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   5: 184.897 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      188.511 ns/op
+                 gc.alloc.rate:      2996.474 MB/sec
+                 gc.alloc.rate.norm: 581.085 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.370 ns/op
+                 gc.time:            2.000 ms
+
+
+# Run progress: 66.67% complete, ETA 00:00:10
+# Fork: 3 of 3
+# Warmup Iteration   1: 414.639 ns/op
+# Warmup Iteration   2: 191.192 ns/op
+# Warmup Iteration   3: 184.588 ns/op
+# Warmup Iteration   4: 183.582 ns/op
+# Warmup Iteration   5: 183.275 ns/op
+Iteration   1: 183.520 ns/op
+                 cpu.cores:          1.039 cores
+                 cpu.time.norm:      190.764 ns/op
+                 gc.alloc.rate:      3018.891 MB/sec
+                 gc.alloc.rate.norm: 581.064 B/op
+                 gc.count:           3.000 counts
+                 gc.pause.norm:      1.284 ns/op
+                 gc.time:            7.000 ms
+
+Iteration   2: 183.175 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      188.504 ns/op
+                 gc.alloc.rate:      3024.551 MB/sec
+                 gc.alloc.rate.norm: 581.088 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.549 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   3: 183.574 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      187.095 ns/op
+                 gc.alloc.rate:      3018.129 MB/sec
+                 gc.alloc.rate.norm: 581.128 B/op
+                 gc.count:           3.000 counts
+                 gc.pause.norm:      0.734 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   4: 184.802 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      186.522 ns/op
+                 gc.alloc.rate:      2997.776 MB/sec
+                 gc.alloc.rate.norm: 581.073 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.554 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   5: 184.713 ns/op
+                 cpu.cores:          1.020 cores
+                 cpu.time.norm:      188.369 ns/op
+                 gc.alloc.rate:      2999.028 MB/sec
+                 gc.alloc.rate.norm: 581.064 B/op
+                 gc.count:           3.000 counts
+                 gc.pause.norm:      0.923 ns/op
+                 gc.time:            5.000 ms
+
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.subtract":
+  183.576 ±(99.9%) 1.665 ns/op [Average]
+  (min, avg, max) = (180.764, 183.576, 185.176), stdev = 1.557
+  CI (99.9%): [181.911, 185.241] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.subtract:cpu.cores":
+  1.021 ±(99.9%) 0.012 cores [Average]
+  (min, avg, max) = (1.009, 1.021, 1.039), stdev = 0.011
+  CI (99.9%): [1.010, 1.033] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.subtract:cpu.time.norm":
+  187.502 ±(99.9%) 2.668 ns/op [Average]
+  (min, avg, max) = (182.518, 187.502, 192.062), stdev = 2.495
+  CI (99.9%): [184.834, 190.170] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.subtract:gc.alloc.rate":
+  3018.092 ±(99.9%) 27.433 MB/sec [Average]
+  (min, avg, max) = (2992.180, 3018.092, 3064.709), stdev = 25.661
+  CI (99.9%): [2990.659, 3045.526] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.subtract:gc.alloc.rate.norm":
+  581.083 ±(99.9%) 0.026 B/op [Average]
+  (min, avg, max) = (581.061, 581.083, 581.129), stdev = 0.025
+  CI (99.9%): [581.057, 581.109] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.subtract:gc.count":
+  38.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.533, 3.000), stdev = 0.516
+  CI (99.9%): [38.000, 38.000] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.subtract:gc.pause.norm":
+  0.758 ±(99.9%) 0.286 ns/op [Average]
+  (min, avg, max) = (0.370, 0.758, 1.284), stdev = 0.267
+  CI (99.9%): [0.472, 1.044] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.BigDecimalShuffledBench.subtract:gc.time":
+  62.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 4.133, 7.000), stdev = 1.457
+  CI (99.9%): [62.000, 62.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:31
+
+Benchmark                                            Mode  Cnt     Score    Error   Units
+BigDecimalShuffledBench.subtract                     avgt   15   183.576 ±  1.665   ns/op
+BigDecimalShuffledBench.subtract:cpu.cores           avgt   15     1.021 ±  0.012   cores
+BigDecimalShuffledBench.subtract:cpu.time.norm       avgt   15   187.502 ±  2.668   ns/op
+BigDecimalShuffledBench.subtract:gc.alloc.rate       avgt   15  3018.092 ± 27.433  MB/sec
+BigDecimalShuffledBench.subtract:gc.alloc.rate.norm  avgt   15   581.083 ±  0.026    B/op
+BigDecimalShuffledBench.subtract:gc.count            avgt   15    38.000           counts
+BigDecimalShuffledBench.subtract:gc.pause.norm       avgt   15     0.758 ±  0.286   ns/op
+BigDecimalShuffledBench.subtract:gc.time             avgt   15    62.000               ms
+
+Benchmark result is saved to /tmp/jmh-cooling6490438185426713846/4_1_0.json
+>>> CPU: 4628 / 4604 / 4616 MHz by fork, 80-86 °C
+
+>>> [6/15] QuadShuffledBench.add_instance
+Waiting for the CPU to cool down to 50 °C before the benchmark (now 84.9 °C) ...
+  cooled down to 49.9 °C in 20 s
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.add_instance
+
+# Run progress: 0.00% complete, ETA 00:00:30
+# Fork: 1 of 3
+# Warmup Iteration   1: 19.948 ns/op
+# Warmup Iteration   2: 17.026 ns/op
+# Warmup Iteration   3: 17.037 ns/op
+# Warmup Iteration   4: 17.032 ns/op
+# Warmup Iteration   5: 17.000 ns/op
+Iteration   1: 16.873 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      16.870 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   2: 16.905 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      16.901 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   3: 17.159 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      17.499 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 19.108 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      19.103 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   5: 19.147 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      19.144 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+
+# Run progress: 33.33% complete, ETA 00:00:20
+# Fork: 2 of 3
+# Warmup Iteration   1: 17.197 ns/op
+# Warmup Iteration   2: 16.977 ns/op
+# Warmup Iteration   3: 17.073 ns/op
+# Warmup Iteration   4: 17.099 ns/op
+# Warmup Iteration   5: 16.999 ns/op
+Iteration   1: 16.955 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      17.121 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   2: 16.944 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      16.940 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   3: 17.490 ns/op
+                 cpu.cores:          1.039 cores
+                 cpu.time.norm:      18.186 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 18.919 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      18.915 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   5: 18.884 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      19.069 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+
+# Run progress: 66.67% complete, ETA 00:00:10
+# Fork: 3 of 3
+# Warmup Iteration   1: 17.261 ns/op
+# Warmup Iteration   2: 17.037 ns/op
+# Warmup Iteration   3: 17.026 ns/op
+# Warmup Iteration   4: 17.017 ns/op
+# Warmup Iteration   5: 17.034 ns/op
+Iteration   1: 17.030 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      17.025 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   2: 17.063 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      17.060 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   3: 17.385 ns/op
+                 cpu.cores:          1.030 cores
+                 cpu.time.norm:      17.903 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 19.022 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      19.016 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   5: 19.034 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      19.221 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.add_instance":
+  17.861 ±(99.9%) 1.063 ns/op [Average]
+  (min, avg, max) = (16.873, 17.861, 19.147), stdev = 0.994
+  CI (99.9%): [16.798, 18.924] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.add_instance:cpu.cores":
+  1.007 ±(99.9%) 0.014 cores [Average]
+  (min, avg, max) = (0.999, 1.007, 1.039), stdev = 0.013
+  CI (99.9%): [0.994, 1.021] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.add_instance:cpu.time.norm":
+  17.998 ±(99.9%) 1.051 ns/op [Average]
+  (min, avg, max) = (16.870, 17.998, 19.221), stdev = 0.983
+  CI (99.9%): [16.947, 19.049] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.add_instance:gc.alloc.rate":
+  0.007 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.007, 0.007, 0.007), stdev = 0.001
+  CI (99.9%): [0.007, 0.007] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.add_instance:gc.alloc.rate.norm":
+  ≈ 10⁻⁴ B/op
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.add_instance:gc.count":
+  ≈ 0 counts
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.add_instance:gc.pause.norm":
+  ≈ 0 ns/op
+
+
+# Run complete. Total time: 00:00:30
+
+Benchmark                                          Mode  Cnt   Score    Error   Units
+QuadShuffledBench.add_instance                     avgt   15  17.861 ±  1.063   ns/op
+QuadShuffledBench.add_instance:cpu.cores           avgt   15   1.007 ±  0.014   cores
+QuadShuffledBench.add_instance:cpu.time.norm       avgt   15  17.998 ±  1.051   ns/op
+QuadShuffledBench.add_instance:gc.alloc.rate       avgt   15   0.007 ±  0.001  MB/sec
+QuadShuffledBench.add_instance:gc.alloc.rate.norm  avgt   15  ≈ 10⁻⁴             B/op
+QuadShuffledBench.add_instance:gc.count            avgt   15     ≈ 0           counts
+QuadShuffledBench.add_instance:gc.pause.norm       avgt   15     ≈ 0            ns/op
+
+Benchmark result is saved to /tmp/jmh-cooling6490438185426713846/5_1_0.json
+>>> CPU: 4630 / 4666 / 4616 MHz by fork, 79-83 °C
+
+>>> [7/15] QuadShuffledBench.add_static
+Waiting for the CPU to cool down to 50 °C before the benchmark (now 82.1 °C) ...
+  cooled down to 49.9 °C in 16 s
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.add_static
+
+# Run progress: 0.00% complete, ETA 00:00:30
+# Fork: 1 of 3
+# Warmup Iteration   1: 34.915 ns/op
+# Warmup Iteration   2: 20.240 ns/op
+# Warmup Iteration   3: 17.552 ns/op
+# Warmup Iteration   4: 17.481 ns/op
+# Warmup Iteration   5: 17.692 ns/op
+Iteration   1: 17.584 ns/op
+                 cpu.cores:          1.020 cores
+                 cpu.time.norm:      17.933 ns/op
+                 gc.alloc.rate:      2169.034 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.070 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   2: 17.698 ns/op
+                 cpu.cores:          1.020 cores
+                 cpu.time.norm:      18.049 ns/op
+                 gc.alloc.rate:      2155.011 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.071 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   3: 17.592 ns/op
+                 cpu.cores:          1.030 cores
+                 cpu.time.norm:      18.117 ns/op
+                 gc.alloc.rate:      2167.984 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.035 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   4: 18.190 ns/op
+                 cpu.cores:          1.030 cores
+                 cpu.time.norm:      18.732 ns/op
+                 gc.alloc.rate:      2096.673 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.073 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   5: 19.032 ns/op
+                 cpu.cores:          1.030 cores
+                 cpu.time.norm:      19.600 ns/op
+                 gc.alloc.rate:      2003.947 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.057 ns/op
+                 gc.time:            3.000 ms
+
+
+# Run progress: 33.33% complete, ETA 00:00:20
+# Fork: 2 of 3
+# Warmup Iteration   1: 31.033 ns/op
+# Warmup Iteration   2: 19.079 ns/op
+# Warmup Iteration   3: 17.555 ns/op
+# Warmup Iteration   4: 17.731 ns/op
+# Warmup Iteration   5: 17.751 ns/op
+Iteration   1: 17.719 ns/op
+                 cpu.cores:          1.030 cores
+                 cpu.time.norm:      18.246 ns/op
+                 gc.alloc.rate:      2152.413 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.071 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   2: 17.756 ns/op
+                 cpu.cores:          1.020 cores
+                 cpu.time.norm:      18.108 ns/op
+                 gc.alloc.rate:      2147.840 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.071 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   3: 17.723 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      18.251 ns/op
+                 gc.alloc.rate:      2151.624 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.053 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   4: 18.373 ns/op
+                 cpu.cores:          1.040 cores
+                 cpu.time.norm:      19.104 ns/op
+                 gc.alloc.rate:      2075.708 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.055 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   5: 19.289 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      19.477 ns/op
+                 gc.alloc.rate:      1977.091 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.039 ns/op
+                 gc.time:            2.000 ms
+
+
+# Run progress: 66.67% complete, ETA 00:00:10
+# Fork: 3 of 3
+# Warmup Iteration   1: 30.984 ns/op
+# Warmup Iteration   2: 19.195 ns/op
+# Warmup Iteration   3: 17.665 ns/op
+# Warmup Iteration   4: 17.690 ns/op
+# Warmup Iteration   5: 17.713 ns/op
+Iteration   1: 17.589 ns/op
+                 cpu.cores:          1.030 cores
+                 cpu.time.norm:      18.114 ns/op
+                 gc.alloc.rate:      2168.211 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.070 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   2: 17.539 ns/op
+                 cpu.cores:          1.030 cores
+                 cpu.time.norm:      18.061 ns/op
+                 gc.alloc.rate:      2174.497 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.070 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   3: 17.718 ns/op
+                 cpu.cores:          1.039 cores
+                 cpu.time.norm:      18.423 ns/op
+                 gc.alloc.rate:      2152.235 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.071 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   4: 18.405 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      18.953 ns/op
+                 gc.alloc.rate:      2072.028 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.037 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   5: 19.107 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      19.293 ns/op
+                 gc.alloc.rate:      1995.247 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.057 ns/op
+                 gc.time:            3.000 ms
+
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.add_static":
+  18.087 ±(99.9%) 0.657 ns/op [Average]
+  (min, avg, max) = (17.539, 18.087, 19.289), stdev = 0.614
+  CI (99.9%): [17.431, 18.744] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.add_static:cpu.cores":
+  1.026 ±(99.9%) 0.010 cores [Average]
+  (min, avg, max) = (1.009, 1.026, 1.040), stdev = 0.009
+  CI (99.9%): [1.017, 1.036] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.add_static:cpu.time.norm":
+  18.564 ±(99.9%) 0.616 ns/op [Average]
+  (min, avg, max) = (17.933, 18.564, 19.600), stdev = 0.577
+  CI (99.9%): [17.948, 19.180] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.add_static:gc.alloc.rate":
+  2110.636 ±(99.9%) 74.527 MB/sec [Average]
+  (min, avg, max) = (1977.091, 2110.636, 2174.497), stdev = 69.713
+  CI (99.9%): [2036.109, 2185.163] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.add_static:gc.alloc.rate.norm":
+  40.000 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (40.000, 40.000, 40.000), stdev = 0.001
+  CI (99.9%): [40.000, 40.000] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.add_static:gc.count":
+  27.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.800, 2.000), stdev = 0.414
+  CI (99.9%): [27.000, 27.000] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.add_static:gc.pause.norm":
+  0.060 ±(99.9%) 0.015 ns/op [Average]
+  (min, avg, max) = (0.035, 0.060, 0.073), stdev = 0.014
+  CI (99.9%): [0.045, 0.075] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.add_static:gc.time":
+  50.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 3.333, 4.000), stdev = 0.816
+  CI (99.9%): [50.000, 50.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:31
+
+Benchmark                                        Mode  Cnt     Score    Error   Units
+QuadShuffledBench.add_static                     avgt   15    18.087 ±  0.657   ns/op
+QuadShuffledBench.add_static:cpu.cores           avgt   15     1.026 ±  0.010   cores
+QuadShuffledBench.add_static:cpu.time.norm       avgt   15    18.564 ±  0.616   ns/op
+QuadShuffledBench.add_static:gc.alloc.rate       avgt   15  2110.636 ± 74.527  MB/sec
+QuadShuffledBench.add_static:gc.alloc.rate.norm  avgt   15    40.000 ±  0.001    B/op
+QuadShuffledBench.add_static:gc.count            avgt   15    27.000           counts
+QuadShuffledBench.add_static:gc.pause.norm       avgt   15     0.060 ±  0.015   ns/op
+QuadShuffledBench.add_static:gc.time             avgt   15    50.000               ms
+
+Benchmark result is saved to /tmp/jmh-cooling6490438185426713846/6_1_0.json
+>>> CPU: 4642 / 4566 / 4594 MHz by fork, 80-84 °C
+
+>>> [8/15] QuadShuffledBench.divide_instance
+Waiting for the CPU to cool down to 50 °C before the benchmark (now 82.9 °C) ...
+  cooled down to 49.9 °C in 19 s
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.divide_instance
+
+# Run progress: 0.00% complete, ETA 00:00:30
+# Fork: 1 of 3
+# Warmup Iteration   1: 54.304 ns/op
+# Warmup Iteration   2: 45.764 ns/op
+# Warmup Iteration   3: 45.734 ns/op
+# Warmup Iteration   4: 45.762 ns/op
+# Warmup Iteration   5: 45.797 ns/op
+Iteration   1: 45.759 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      46.202 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   2: 45.811 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      45.796 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   3: 45.725 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      45.719 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 46.125 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      46.578 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   5: 46.145 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      46.134 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+
+# Run progress: 33.33% complete, ETA 00:00:20
+# Fork: 2 of 3
+# Warmup Iteration   1: 46.477 ns/op
+# Warmup Iteration   2: 45.686 ns/op
+# Warmup Iteration   3: 45.738 ns/op
+# Warmup Iteration   4: 45.665 ns/op
+# Warmup Iteration   5: 45.873 ns/op
+Iteration   1: 45.672 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      45.659 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   2: 45.663 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      45.651 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   3: 45.642 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      45.634 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 45.706 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      46.150 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   5: 45.623 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      45.608 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+
+# Run progress: 66.67% complete, ETA 00:00:10
+# Fork: 3 of 3
+# Warmup Iteration   1: 46.794 ns/op
+# Warmup Iteration   2: 45.991 ns/op
+# Warmup Iteration   3: 45.947 ns/op
+# Warmup Iteration   4: 45.913 ns/op
+# Warmup Iteration   5: 45.983 ns/op
+Iteration   1: 46.153 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      46.143 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   2: 45.958 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      45.943 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   3: 45.925 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      45.908 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 45.979 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      46.429 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   5: 46.024 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      46.012 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.divide_instance":
+  45.861 ±(99.9%) 0.207 ns/op [Average]
+  (min, avg, max) = (45.623, 45.861, 46.153), stdev = 0.194
+  CI (99.9%): [45.654, 46.068] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.divide_instance:cpu.cores":
+  1.002 ±(99.9%) 0.005 cores [Average]
+  (min, avg, max) = (0.999, 1.002, 1.010), stdev = 0.005
+  CI (99.9%): [0.997, 1.007] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.divide_instance:cpu.time.norm":
+  45.971 ±(99.9%) 0.321 ns/op [Average]
+  (min, avg, max) = (45.608, 45.971, 46.578), stdev = 0.301
+  CI (99.9%): [45.650, 46.292] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.divide_instance:gc.alloc.rate":
+  0.007 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.007, 0.007, 0.007), stdev = 0.001
+  CI (99.9%): [0.007, 0.007] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.divide_instance:gc.alloc.rate.norm":
+  ≈ 10⁻³ B/op
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.divide_instance:gc.count":
+  ≈ 0 counts
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.divide_instance:gc.pause.norm":
+  ≈ 0 ns/op
+
+
+# Run complete. Total time: 00:00:30
+
+Benchmark                                             Mode  Cnt   Score    Error   Units
+QuadShuffledBench.divide_instance                     avgt   15  45.861 ±  0.207   ns/op
+QuadShuffledBench.divide_instance:cpu.cores           avgt   15   1.002 ±  0.005   cores
+QuadShuffledBench.divide_instance:cpu.time.norm       avgt   15  45.971 ±  0.321   ns/op
+QuadShuffledBench.divide_instance:gc.alloc.rate       avgt   15   0.007 ±  0.001  MB/sec
+QuadShuffledBench.divide_instance:gc.alloc.rate.norm  avgt   15  ≈ 10⁻³             B/op
+QuadShuffledBench.divide_instance:gc.count            avgt   15     ≈ 0           counts
+QuadShuffledBench.divide_instance:gc.pause.norm       avgt   15     ≈ 0            ns/op
+
+Benchmark result is saved to /tmp/jmh-cooling6490438185426713846/7_1_0.json
+>>> CPU: 4652 / 4642 / 4630 MHz by fork, 76-79 °C
+
+>>> [9/15] QuadShuffledBench.divide_static
+Waiting for the CPU to cool down to 50 °C before the benchmark (now 78.5 °C) ...
+  cooled down to 49.8 °C in 16 s
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.divide_static
+
+# Run progress: 0.00% complete, ETA 00:00:30
+# Fork: 1 of 3
+# Warmup Iteration   1: 65.763 ns/op
+# Warmup Iteration   2: 61.120 ns/op
+# Warmup Iteration   3: 51.084 ns/op
+# Warmup Iteration   4: 46.505 ns/op
+# Warmup Iteration   5: 46.296 ns/op
+Iteration   1: 46.168 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      47.074 ns/op
+                 gc.alloc.rate:      826.017 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.092 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   2: 46.167 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      47.074 ns/op
+                 gc.alloc.rate:      826.090 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.092 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   3: 46.493 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      46.485 ns/op
+                 gc.alloc.rate:      820.273 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 46.170 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      46.622 ns/op
+                 gc.alloc.rate:      825.998 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.092 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   5: 46.429 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      46.879 ns/op
+                 gc.alloc.rate:      821.393 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.093 ns/op
+                 gc.time:            2.000 ms
+
+
+# Run progress: 33.33% complete, ETA 00:00:20
+# Fork: 2 of 3
+# Warmup Iteration   1: 57.728 ns/op
+# Warmup Iteration   2: 61.097 ns/op
+# Warmup Iteration   3: 49.088 ns/op
+# Warmup Iteration   4: 46.359 ns/op
+# Warmup Iteration   5: 46.473 ns/op
+Iteration   1: 46.173 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      46.622 ns/op
+                 gc.alloc.rate:      825.942 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.092 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   2: 46.180 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      46.630 ns/op
+                 gc.alloc.rate:      825.822 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.092 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   3: 46.162 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      46.151 ns/op
+                 gc.alloc.rate:      826.158 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 46.336 ns/op
+                 cpu.cores:          1.020 cores
+                 cpu.time.norm:      47.253 ns/op
+                 gc.alloc.rate:      823.081 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.093 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   5: 46.283 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      46.737 ns/op
+                 gc.alloc.rate:      823.929 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.093 ns/op
+                 gc.time:            2.000 ms
+
+
+# Run progress: 66.67% complete, ETA 00:00:10
+# Fork: 3 of 3
+# Warmup Iteration   1: 58.008 ns/op
+# Warmup Iteration   2: 61.614 ns/op
+# Warmup Iteration   3: 49.636 ns/op
+# Warmup Iteration   4: 46.303 ns/op
+# Warmup Iteration   5: 46.765 ns/op
+Iteration   1: 46.762 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      46.752 ns/op
+                 gc.alloc.rate:      815.539 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.094 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   2: 46.460 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      46.914 ns/op
+                 gc.alloc.rate:      820.801 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.046 ns/op
+                 gc.time:            1.000 ms
+
+Iteration   3: 46.177 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      46.169 ns/op
+                 gc.alloc.rate:      825.914 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 46.374 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      47.289 ns/op
+                 gc.alloc.rate:      822.276 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.093 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   5: 46.305 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      46.754 ns/op
+                 gc.alloc.rate:      823.537 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.093 ns/op
+                 gc.time:            2.000 ms
+
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.divide_static":
+  46.309 ±(99.9%) 0.184 ns/op [Average]
+  (min, avg, max) = (46.162, 46.309, 46.762), stdev = 0.172
+  CI (99.9%): [46.125, 46.493] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.divide_static:cpu.cores":
+  1.010 ±(99.9%) 0.008 cores [Average]
+  (min, avg, max) = (1.000, 1.010, 1.020), stdev = 0.008
+  CI (99.9%): [1.001, 1.018] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.divide_static:cpu.time.norm":
+  46.760 ±(99.9%) 0.362 ns/op [Average]
+  (min, avg, max) = (46.151, 46.760, 47.289), stdev = 0.339
+  CI (99.9%): [46.398, 47.123] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.divide_static:gc.alloc.rate":
+  823.518 ±(99.9%) 3.269 MB/sec [Average]
+  (min, avg, max) = (815.539, 823.518, 826.158), stdev = 3.058
+  CI (99.9%): [820.249, 826.787] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.divide_static:gc.alloc.rate.norm":
+  40.000 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (40.000, 40.000, 40.000), stdev = 0.001
+  CI (99.9%): [40.000, 40.000] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.divide_static:gc.count":
+  12.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (≈ 0, 0.800, 1.000), stdev = 0.414
+  CI (99.9%): [12.000, 12.000] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.divide_static:gc.pause.norm":
+  0.071 ±(99.9%) 0.041 ns/op [Average]
+  (min, avg, max) = (≈ 0, 0.071, 0.094), stdev = 0.039
+  CI (99.9%): [0.030, 0.112] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.divide_static:gc.time":
+  23.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (≈ 0, 1.533, 2.000), stdev = 0.834
+  CI (99.9%): [23.000, 23.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:31
+
+Benchmark                                           Mode  Cnt    Score    Error   Units
+QuadShuffledBench.divide_static                     avgt   15   46.309 ±  0.184   ns/op
+QuadShuffledBench.divide_static:cpu.cores           avgt   15    1.010 ±  0.008   cores
+QuadShuffledBench.divide_static:cpu.time.norm       avgt   15   46.760 ±  0.362   ns/op
+QuadShuffledBench.divide_static:gc.alloc.rate       avgt   15  823.518 ±  3.269  MB/sec
+QuadShuffledBench.divide_static:gc.alloc.rate.norm  avgt   15   40.000 ±  0.001    B/op
+QuadShuffledBench.divide_static:gc.count            avgt   15   12.000           counts
+QuadShuffledBench.divide_static:gc.pause.norm       avgt   15    0.071 ±  0.041   ns/op
+QuadShuffledBench.divide_static:gc.time             avgt   15   23.000               ms
+
+Benchmark result is saved to /tmp/jmh-cooling6490438185426713846/8_1_0.json
+>>> CPU: 4668 / 4616 / 4632 MHz by fork, 77-81 °C
+
+>>> [10/15] QuadShuffledBench.multiply_instance
+Waiting for the CPU to cool down to 50 °C before the benchmark (now 79.0 °C) ...
+  cooled down to 49.8 °C in 17 s
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.multiply_instance
+
+# Run progress: 0.00% complete, ETA 00:00:30
+# Fork: 1 of 3
+# Warmup Iteration   1: 20.211 ns/op
+# Warmup Iteration   2: 17.523 ns/op
+# Warmup Iteration   3: 17.394 ns/op
+# Warmup Iteration   4: 17.515 ns/op
+# Warmup Iteration   5: 17.411 ns/op
+Iteration   1: 17.423 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      17.593 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   2: 17.523 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      17.520 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   3: 17.555 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      17.727 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 17.521 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      17.517 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   5: 17.519 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      17.514 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+
+# Run progress: 33.33% complete, ETA 00:00:20
+# Fork: 2 of 3
+# Warmup Iteration   1: 17.708 ns/op
+# Warmup Iteration   2: 17.620 ns/op
+# Warmup Iteration   3: 17.626 ns/op
+# Warmup Iteration   4: 17.565 ns/op
+# Warmup Iteration   5: 17.636 ns/op
+Iteration   1: 17.635 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      17.631 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   2: 17.647 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      17.996 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   3: 17.707 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      17.880 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 17.479 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      17.475 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   5: 17.445 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      17.616 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+
+# Run progress: 66.67% complete, ETA 00:00:10
+# Fork: 3 of 3
+# Warmup Iteration   1: 17.710 ns/op
+# Warmup Iteration   2: 17.714 ns/op
+# Warmup Iteration   3: 17.701 ns/op
+# Warmup Iteration   4: 17.694 ns/op
+# Warmup Iteration   5: 17.716 ns/op
+Iteration   1: 17.585 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      17.758 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   2: 17.556 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      17.548 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   3: 17.595 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      17.942 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 17.619 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      17.613 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   5: 17.595 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      17.591 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.multiply_instance":
+  17.560 ±(99.9%) 0.083 ns/op [Average]
+  (min, avg, max) = (17.423, 17.560, 17.707), stdev = 0.078
+  CI (99.9%): [17.477, 17.643] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.multiply_instance:cpu.cores":
+  1.005 ±(99.9%) 0.008 cores [Average]
+  (min, avg, max) = (0.999, 1.005, 1.019), stdev = 0.007
+  CI (99.9%): [0.998, 1.013] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.multiply_instance:cpu.time.norm":
+  17.661 ±(99.9%) 0.176 ns/op [Average]
+  (min, avg, max) = (17.475, 17.661, 17.996), stdev = 0.164
+  CI (99.9%): [17.486, 17.837] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.multiply_instance:gc.alloc.rate":
+  0.007 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.007, 0.007, 0.007), stdev = 0.001
+  CI (99.9%): [0.007, 0.007] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.multiply_instance:gc.alloc.rate.norm":
+  ≈ 10⁻⁴ B/op
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.multiply_instance:gc.count":
+  ≈ 0 counts
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.multiply_instance:gc.pause.norm":
+  ≈ 0 ns/op
+
+
+# Run complete. Total time: 00:00:30
+
+Benchmark                                               Mode  Cnt   Score    Error   Units
+QuadShuffledBench.multiply_instance                     avgt   15  17.560 ±  0.083   ns/op
+QuadShuffledBench.multiply_instance:cpu.cores           avgt   15   1.005 ±  0.008   cores
+QuadShuffledBench.multiply_instance:cpu.time.norm       avgt   15  17.661 ±  0.176   ns/op
+QuadShuffledBench.multiply_instance:gc.alloc.rate       avgt   15   0.007 ±  0.001  MB/sec
+QuadShuffledBench.multiply_instance:gc.alloc.rate.norm  avgt   15  ≈ 10⁻⁴             B/op
+QuadShuffledBench.multiply_instance:gc.count            avgt   15     ≈ 0           counts
+QuadShuffledBench.multiply_instance:gc.pause.norm       avgt   15     ≈ 0            ns/op
+
+Benchmark result is saved to /tmp/jmh-cooling6490438185426713846/9_1_0.json
+>>> CPU: 4660 / 4582 / 4643 MHz by fork, 82-86 °C
+
+>>> [11/15] QuadShuffledBench.multiply_static
+Waiting for the CPU to cool down to 50 °C before the benchmark (now 84.0 °C) ...
+  cooled down to 49.9 °C in 17 s
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.multiply_static
+
+# Run progress: 0.00% complete, ETA 00:00:30
+# Fork: 1 of 3
+# Warmup Iteration   1: 35.707 ns/op
+# Warmup Iteration   2: 21.256 ns/op
+# Warmup Iteration   3: 17.993 ns/op
+# Warmup Iteration   4: 18.240 ns/op
+# Warmup Iteration   5: 18.165 ns/op
+Iteration   1: 18.202 ns/op
+                 cpu.cores:          1.030 cores
+                 cpu.time.norm:      18.744 ns/op
+                 gc.alloc.rate:      2095.278 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.073 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   2: 18.196 ns/op
+                 cpu.cores:          1.020 cores
+                 cpu.time.norm:      18.556 ns/op
+                 gc.alloc.rate:      2095.841 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.036 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   3: 18.193 ns/op
+                 cpu.cores:          1.020 cores
+                 cpu.time.norm:      18.553 ns/op
+                 gc.alloc.rate:      2096.174 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.073 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   4: 18.268 ns/op
+                 cpu.cores:          1.030 cores
+                 cpu.time.norm:      18.812 ns/op
+                 gc.alloc.rate:      2087.591 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.073 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   5: 18.638 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      19.007 ns/op
+                 gc.alloc.rate:      2045.960 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.037 ns/op
+                 gc.time:            2.000 ms
+
+
+# Run progress: 33.33% complete, ETA 00:00:20
+# Fork: 2 of 3
+# Warmup Iteration   1: 31.339 ns/op
+# Warmup Iteration   2: 19.901 ns/op
+# Warmup Iteration   3: 18.233 ns/op
+# Warmup Iteration   4: 18.197 ns/op
+# Warmup Iteration   5: 18.228 ns/op
+Iteration   1: 18.335 ns/op
+                 cpu.cores:          1.020 cores
+                 cpu.time.norm:      18.698 ns/op
+                 gc.alloc.rate:      2080.137 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.073 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   2: 18.256 ns/op
+                 cpu.cores:          1.020 cores
+                 cpu.time.norm:      18.619 ns/op
+                 gc.alloc.rate:      2088.998 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.037 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   3: 18.101 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      18.639 ns/op
+                 gc.alloc.rate:      2106.817 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.072 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   4: 18.498 ns/op
+                 cpu.cores:          1.040 cores
+                 cpu.time.norm:      19.235 ns/op
+                 gc.alloc.rate:      2061.569 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.055 ns/op
+                 gc.time:            3.000 ms
+
+Iteration   5: 18.829 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      19.013 ns/op
+                 gc.alloc.rate:      2025.590 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.056 ns/op
+                 gc.time:            3.000 ms
+
+
+# Run progress: 66.67% complete, ETA 00:00:10
+# Fork: 3 of 3
+# Warmup Iteration   1: 31.482 ns/op
+# Warmup Iteration   2: 20.029 ns/op
+# Warmup Iteration   3: 18.253 ns/op
+# Warmup Iteration   4: 18.296 ns/op
+# Warmup Iteration   5: 18.306 ns/op
+Iteration   1: 18.291 ns/op
+                 cpu.cores:          1.040 cores
+                 cpu.time.norm:      19.019 ns/op
+                 gc.alloc.rate:      2084.899 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.073 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   2: 18.273 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      18.453 ns/op
+                 gc.alloc.rate:      2087.057 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.037 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   3: 18.273 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      18.817 ns/op
+                 gc.alloc.rate:      2086.998 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.073 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   4: 18.550 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      19.101 ns/op
+                 gc.alloc.rate:      2055.861 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.074 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   5: 18.910 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      18.907 ns/op
+                 gc.alloc.rate:      2016.598 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.019 ns/op
+                 gc.time:            1.000 ms
+
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.multiply_static":
+  18.387 ±(99.9%) 0.260 ns/op [Average]
+  (min, avg, max) = (18.101, 18.387, 18.910), stdev = 0.244
+  CI (99.9%): [18.127, 18.648] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.multiply_static:cpu.cores":
+  1.023 ±(99.9%) 0.012 cores [Average]
+  (min, avg, max) = (1.000, 1.023, 1.040), stdev = 0.011
+  CI (99.9%): [1.011, 1.035] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.multiply_static:cpu.time.norm":
+  18.812 ±(99.9%) 0.246 ns/op [Average]
+  (min, avg, max) = (18.453, 18.812, 19.235), stdev = 0.230
+  CI (99.9%): [18.566, 19.057] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.multiply_static:gc.alloc.rate":
+  2074.358 ±(99.9%) 29.012 MB/sec [Average]
+  (min, avg, max) = (2016.598, 2074.358, 2106.817), stdev = 27.138
+  CI (99.9%): [2045.346, 2103.370] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.multiply_static:gc.alloc.rate.norm":
+  40.000 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (40.000, 40.000, 40.000), stdev = 0.001
+  CI (99.9%): [40.000, 40.000] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.multiply_static:gc.count":
+  25.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.667, 2.000), stdev = 0.488
+  CI (99.9%): [25.000, 25.000] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.multiply_static:gc.pause.norm":
+  0.057 ±(99.9%) 0.021 ns/op [Average]
+  (min, avg, max) = (0.019, 0.057, 0.074), stdev = 0.019
+  CI (99.9%): [0.037, 0.078] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.multiply_static:gc.time":
+  47.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 3.133, 4.000), stdev = 1.060
+  CI (99.9%): [47.000, 47.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:31
+
+Benchmark                                             Mode  Cnt     Score    Error   Units
+QuadShuffledBench.multiply_static                     avgt   15    18.387 ±  0.260   ns/op
+QuadShuffledBench.multiply_static:cpu.cores           avgt   15     1.023 ±  0.012   cores
+QuadShuffledBench.multiply_static:cpu.time.norm       avgt   15    18.812 ±  0.246   ns/op
+QuadShuffledBench.multiply_static:gc.alloc.rate       avgt   15  2074.358 ± 29.012  MB/sec
+QuadShuffledBench.multiply_static:gc.alloc.rate.norm  avgt   15    40.000 ±  0.001    B/op
+QuadShuffledBench.multiply_static:gc.count            avgt   15    25.000           counts
+QuadShuffledBench.multiply_static:gc.pause.norm       avgt   15     0.057 ±  0.021   ns/op
+QuadShuffledBench.multiply_static:gc.time             avgt   15    47.000               ms
+
+Benchmark result is saved to /tmp/jmh-cooling6490438185426713846/10_1_0.json
+>>> CPU: 4574 / 4566 / 4541 MHz by fork, 83-88 °C
+
+>>> [12/15] QuadShuffledBench.sqrt_instance
+Waiting for the CPU to cool down to 50 °C before the benchmark (now 86.8 °C) ...
+  cooled down to 49.9 °C in 20 s
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.sqrt_instance
+
+# Run progress: 0.00% complete, ETA 00:00:30
+# Fork: 1 of 3
+# Warmup Iteration   1: 54.335 ns/op
+# Warmup Iteration   2: 46.924 ns/op
+# Warmup Iteration   3: 46.905 ns/op
+# Warmup Iteration   4: 46.968 ns/op
+# Warmup Iteration   5: 47.030 ns/op
+Iteration   1: 47.098 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      47.557 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   2: 46.977 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      46.968 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   3: 46.896 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      46.887 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 46.952 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      46.941 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   5: 46.767 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      47.229 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+
+# Run progress: 33.33% complete, ETA 00:00:20
+# Fork: 2 of 3
+# Warmup Iteration   1: 46.889 ns/op
+# Warmup Iteration   2: 46.730 ns/op
+# Warmup Iteration   3: 46.459 ns/op
+# Warmup Iteration   4: 46.773 ns/op
+# Warmup Iteration   5: 46.809 ns/op
+Iteration   1: 46.773 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      47.229 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   2: 46.740 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      47.193 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   3: 46.858 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      46.842 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 46.852 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      46.833 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   5: 46.831 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      47.283 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+
+# Run progress: 66.67% complete, ETA 00:00:10
+# Fork: 3 of 3
+# Warmup Iteration   1: 47.477 ns/op
+# Warmup Iteration   2: 47.045 ns/op
+# Warmup Iteration   3: 47.004 ns/op
+# Warmup Iteration   4: 47.120 ns/op
+# Warmup Iteration   5: 47.065 ns/op
+Iteration   1: 47.060 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      47.050 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   2: 47.094 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      47.077 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   3: 46.810 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      46.797 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 46.870 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      47.329 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   5: 46.798 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      46.779 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.sqrt_instance":
+  46.892 ±(99.9%) 0.127 ns/op [Average]
+  (min, avg, max) = (46.740, 46.892, 47.098), stdev = 0.119
+  CI (99.9%): [46.765, 47.019] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.sqrt_instance:cpu.cores":
+  1.003 ±(99.9%) 0.005 cores [Average]
+  (min, avg, max) = (0.999, 1.003, 1.010), stdev = 0.005
+  CI (99.9%): [0.998, 1.009] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.sqrt_instance:cpu.time.norm":
+  47.066 ±(99.9%) 0.246 ns/op [Average]
+  (min, avg, max) = (46.779, 47.066, 47.557), stdev = 0.230
+  CI (99.9%): [46.820, 47.312] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.sqrt_instance:gc.alloc.rate":
+  0.007 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.007, 0.007, 0.007), stdev = 0.001
+  CI (99.9%): [0.007, 0.007] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.sqrt_instance:gc.alloc.rate.norm":
+  ≈ 10⁻³ B/op
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.sqrt_instance:gc.count":
+  ≈ 0 counts
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.sqrt_instance:gc.pause.norm":
+  ≈ 0 ns/op
+
+
+# Run complete. Total time: 00:00:30
+
+Benchmark                                           Mode  Cnt   Score    Error   Units
+QuadShuffledBench.sqrt_instance                     avgt   15  46.892 ±  0.127   ns/op
+QuadShuffledBench.sqrt_instance:cpu.cores           avgt   15   1.003 ±  0.005   cores
+QuadShuffledBench.sqrt_instance:cpu.time.norm       avgt   15  47.066 ±  0.246   ns/op
+QuadShuffledBench.sqrt_instance:gc.alloc.rate       avgt   15   0.007 ±  0.001  MB/sec
+QuadShuffledBench.sqrt_instance:gc.alloc.rate.norm  avgt   15  ≈ 10⁻³             B/op
+QuadShuffledBench.sqrt_instance:gc.count            avgt   15     ≈ 0           counts
+QuadShuffledBench.sqrt_instance:gc.pause.norm       avgt   15     ≈ 0            ns/op
+
+Benchmark result is saved to /tmp/jmh-cooling6490438185426713846/11_1_0.json
+>>> CPU: 4686 / 4727 / 4716 MHz by fork, 73-75 °C
+
+>>> [13/15] QuadShuffledBench.sqrt_static
+Waiting for the CPU to cool down to 50 °C before the benchmark (now 73.6 °C) ...
+  cooled down to 49.9 °C in 13 s
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.sqrt_static
+
+# Run progress: 0.00% complete, ETA 00:00:30
+# Fork: 1 of 3
+# Warmup Iteration   1: 67.424 ns/op
+# Warmup Iteration   2: 63.321 ns/op
+# Warmup Iteration   3: 52.180 ns/op
+# Warmup Iteration   4: 45.949 ns/op
+# Warmup Iteration   5: 45.982 ns/op
+Iteration   1: 46.047 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      46.499 ns/op
+                 gc.alloc.rate:      828.226 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.092 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   2: 46.036 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      46.464 ns/op
+                 gc.alloc.rate:      828.436 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.092 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   3: 46.435 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      46.423 ns/op
+                 gc.alloc.rate:      821.298 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 46.063 ns/op
+                 cpu.cores:          1.020 cores
+                 cpu.time.norm:      46.977 ns/op
+                 gc.alloc.rate:      827.845 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.092 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   5: 45.969 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      46.420 ns/op
+                 gc.alloc.rate:      829.561 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.092 ns/op
+                 gc.time:            2.000 ms
+
+
+# Run progress: 33.33% complete, ETA 00:00:20
+# Fork: 2 of 3
+# Warmup Iteration   1: 59.293 ns/op
+# Warmup Iteration   2: 63.119 ns/op
+# Warmup Iteration   3: 49.900 ns/op
+# Warmup Iteration   4: 46.038 ns/op
+# Warmup Iteration   5: 46.012 ns/op
+Iteration   1: 46.270 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      46.719 ns/op
+                 gc.alloc.rate:      824.174 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.093 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   2: 46.177 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      46.630 ns/op
+                 gc.alloc.rate:      825.828 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.092 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   3: 45.971 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      45.960 ns/op
+                 gc.alloc.rate:      829.510 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 46.081 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      46.534 ns/op
+                 gc.alloc.rate:      827.569 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.046 ns/op
+                 gc.time:            1.000 ms
+
+Iteration   5: 45.979 ns/op
+                 cpu.cores:          1.020 cores
+                 cpu.time.norm:      46.888 ns/op
+                 gc.alloc.rate:      829.420 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.092 ns/op
+                 gc.time:            2.000 ms
+
+
+# Run progress: 66.67% complete, ETA 00:00:10
+# Fork: 3 of 3
+# Warmup Iteration   1: 59.744 ns/op
+# Warmup Iteration   2: 63.879 ns/op
+# Warmup Iteration   3: 50.487 ns/op
+# Warmup Iteration   4: 46.161 ns/op
+# Warmup Iteration   5: 46.082 ns/op
+Iteration   1: 46.254 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      47.626 ns/op
+                 gc.alloc.rate:      824.531 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.092 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   2: 46.092 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      46.525 ns/op
+                 gc.alloc.rate:      827.420 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.092 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   3: 46.208 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      46.195 ns/op
+                 gc.alloc.rate:      825.359 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 46.482 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      46.932 ns/op
+                 gc.alloc.rate:      820.452 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.093 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   5: 46.568 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      47.487 ns/op
+                 gc.alloc.rate:      818.881 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.093 ns/op
+                 gc.time:            2.000 ms
+
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.sqrt_static":
+  46.176 ±(99.9%) 0.206 ns/op [Average]
+  (min, avg, max) = (45.969, 46.176, 46.568), stdev = 0.193
+  CI (99.9%): [45.970, 46.381] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.sqrt_static:cpu.cores":
+  1.011 ±(99.9%) 0.009 cores [Average]
+  (min, avg, max) = (1.000, 1.011, 1.029), stdev = 0.008
+  CI (99.9%): [1.002, 1.020] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.sqrt_static:cpu.time.norm":
+  46.685 ±(99.9%) 0.474 ns/op [Average]
+  (min, avg, max) = (45.960, 46.685, 47.626), stdev = 0.444
+  CI (99.9%): [46.211, 47.160] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.sqrt_static:gc.alloc.rate":
+  825.901 ±(99.9%) 3.668 MB/sec [Average]
+  (min, avg, max) = (818.881, 825.901, 829.561), stdev = 3.431
+  CI (99.9%): [822.233, 829.569] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.sqrt_static:gc.alloc.rate.norm":
+  40.000 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (40.000, 40.000, 40.000), stdev = 0.001
+  CI (99.9%): [40.000, 40.000] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.sqrt_static:gc.count":
+  12.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (≈ 0, 0.800, 1.000), stdev = 0.414
+  CI (99.9%): [12.000, 12.000] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.sqrt_static:gc.pause.norm":
+  0.071 ±(99.9%) 0.041 ns/op [Average]
+  (min, avg, max) = (≈ 0, 0.071, 0.093), stdev = 0.038
+  CI (99.9%): [0.030, 0.112] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.sqrt_static:gc.time":
+  23.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (≈ 0, 1.533, 2.000), stdev = 0.834
+  CI (99.9%): [23.000, 23.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:31
+
+Benchmark                                         Mode  Cnt    Score    Error   Units
+QuadShuffledBench.sqrt_static                     avgt   15   46.176 ±  0.206   ns/op
+QuadShuffledBench.sqrt_static:cpu.cores           avgt   15    1.011 ±  0.009   cores
+QuadShuffledBench.sqrt_static:cpu.time.norm       avgt   15   46.685 ±  0.474   ns/op
+QuadShuffledBench.sqrt_static:gc.alloc.rate       avgt   15  825.901 ±  3.668  MB/sec
+QuadShuffledBench.sqrt_static:gc.alloc.rate.norm  avgt   15   40.000 ±  0.001    B/op
+QuadShuffledBench.sqrt_static:gc.count            avgt   15   12.000           counts
+QuadShuffledBench.sqrt_static:gc.pause.norm       avgt   15    0.071 ±  0.041   ns/op
+QuadShuffledBench.sqrt_static:gc.time             avgt   15   23.000               ms
+
+Benchmark result is saved to /tmp/jmh-cooling6490438185426713846/12_1_0.json
+>>> CPU: 4644 / 4651 / 4620 MHz by fork, 73-76 °C
+
+>>> [14/15] QuadShuffledBench.subtract_instance
+Waiting for the CPU to cool down to 50 °C before the benchmark (now 76.0 °C) ...
+  cooled down to 49.9 °C in 15 s
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.subtract_instance
+
+# Run progress: 0.00% complete, ETA 00:00:30
+# Fork: 1 of 3
+# Warmup Iteration   1: 19.774 ns/op
+# Warmup Iteration   2: 17.136 ns/op
+# Warmup Iteration   3: 17.201 ns/op
+# Warmup Iteration   4: 17.219 ns/op
+# Warmup Iteration   5: 17.180 ns/op
+Iteration   1: 17.198 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      17.366 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   2: 17.223 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      17.220 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   3: 17.279 ns/op
+                 cpu.cores:          1.020 cores
+                 cpu.time.norm:      17.621 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 17.883 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      18.058 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   5: 17.835 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      17.831 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+
+# Run progress: 33.33% complete, ETA 00:00:20
+# Fork: 2 of 3
+# Warmup Iteration   1: 17.261 ns/op
+# Warmup Iteration   2: 17.192 ns/op
+# Warmup Iteration   3: 17.027 ns/op
+# Warmup Iteration   4: 17.024 ns/op
+# Warmup Iteration   5: 17.057 ns/op
+Iteration   1: 17.047 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      17.043 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   2: 17.018 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      17.014 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   3: 17.552 ns/op
+                 cpu.cores:          1.030 cores
+                 cpu.time.norm:      18.074 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 17.806 ns/op
+                 cpu.cores:          1.010 cores
+                 cpu.time.norm:      17.980 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   5: 17.837 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      17.834 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+
+# Run progress: 66.67% complete, ETA 00:00:10
+# Fork: 3 of 3
+# Warmup Iteration   1: 17.417 ns/op
+# Warmup Iteration   2: 17.200 ns/op
+# Warmup Iteration   3: 17.272 ns/op
+# Warmup Iteration   4: 17.333 ns/op
+# Warmup Iteration   5: 17.359 ns/op
+Iteration   1: 17.321 ns/op
+                 cpu.cores:          0.999 cores
+                 cpu.time.norm:      17.316 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   2: 17.190 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      17.187 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   3: 17.497 ns/op
+                 cpu.cores:          1.030 cores
+                 cpu.time.norm:      18.020 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   4: 17.833 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      17.831 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+Iteration   5: 17.856 ns/op
+                 cpu.cores:          1.000 cores
+                 cpu.time.norm:      17.853 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+                 gc.pause.norm:      ≈ 0 ns/op
+
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.subtract_instance":
+  17.492 ±(99.9%) 0.349 ns/op [Average]
+  (min, avg, max) = (17.018, 17.492, 17.883), stdev = 0.326
+  CI (99.9%): [17.143, 17.840] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.subtract_instance:cpu.cores":
+  1.007 ±(99.9%) 0.012 cores [Average]
+  (min, avg, max) = (0.999, 1.007, 1.030), stdev = 0.011
+  CI (99.9%): [0.995, 1.019] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.subtract_instance:cpu.time.norm":
+  17.617 ±(99.9%) 0.412 ns/op [Average]
+  (min, avg, max) = (17.014, 17.617, 18.074), stdev = 0.385
+  CI (99.9%): [17.204, 18.029] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.subtract_instance:gc.alloc.rate":
+  0.007 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.007, 0.007, 0.007), stdev = 0.001
+  CI (99.9%): [0.007, 0.007] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.subtract_instance:gc.alloc.rate.norm":
+  ≈ 10⁻⁴ B/op
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.subtract_instance:gc.count":
+  ≈ 0 counts
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.subtract_instance:gc.pause.norm":
+  ≈ 0 ns/op
+
+
+# Run complete. Total time: 00:00:30
+
+Benchmark                                               Mode  Cnt   Score    Error   Units
+QuadShuffledBench.subtract_instance                     avgt   15  17.492 ±  0.349   ns/op
+QuadShuffledBench.subtract_instance:cpu.cores           avgt   15   1.007 ±  0.012   cores
+QuadShuffledBench.subtract_instance:cpu.time.norm       avgt   15  17.617 ±  0.412   ns/op
+QuadShuffledBench.subtract_instance:gc.alloc.rate       avgt   15   0.007 ±  0.001  MB/sec
+QuadShuffledBench.subtract_instance:gc.alloc.rate.norm  avgt   15  ≈ 10⁻⁴             B/op
+QuadShuffledBench.subtract_instance:gc.count            avgt   15     ≈ 0           counts
+QuadShuffledBench.subtract_instance:gc.pause.norm       avgt   15     ≈ 0            ns/op
+
+Benchmark result is saved to /tmp/jmh-cooling6490438185426713846/13_1_0.json
+>>> CPU: 4634 / 4645 / 4662 MHz by fork, 80-83 °C
+
+>>> [15/15] QuadShuffledBench.subtract_static
+Waiting for the CPU to cool down to 50 °C before the benchmark (now 82.1 °C) ...
+  cooled down to 49.9 °C in 16 s
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.subtract_static
+
+# Run progress: 0.00% complete, ETA 00:00:30
+# Fork: 1 of 3
+# Warmup Iteration   1: 35.035 ns/op
+# Warmup Iteration   2: 20.204 ns/op
+# Warmup Iteration   3: 17.448 ns/op
+# Warmup Iteration   4: 17.597 ns/op
+# Warmup Iteration   5: 17.551 ns/op
+Iteration   1: 17.450 ns/op
+                 cpu.cores:          1.030 cores
+                 cpu.time.norm:      17.971 ns/op
+                 gc.alloc.rate:      2185.382 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.070 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   2: 17.623 ns/op
+                 cpu.cores:          1.020 cores
+                 cpu.time.norm:      17.972 ns/op
+                 gc.alloc.rate:      2164.111 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.070 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   3: 17.566 ns/op
+                 cpu.cores:          1.019 cores
+                 cpu.time.norm:      17.913 ns/op
+                 gc.alloc.rate:      2170.853 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.035 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   4: 18.264 ns/op
+                 cpu.cores:          1.040 cores
+                 cpu.time.norm:      18.991 ns/op
+                 gc.alloc.rate:      2088.117 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.091 ns/op
+                 gc.time:            5.000 ms
+
+Iteration   5: 19.035 ns/op
+                 cpu.cores:          1.009 cores
+                 cpu.time.norm:      19.222 ns/op
+                 gc.alloc.rate:      2003.172 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.057 ns/op
+                 gc.time:            3.000 ms
+
+
+# Run progress: 33.33% complete, ETA 00:00:20
+# Fork: 2 of 3
+# Warmup Iteration   1: 31.170 ns/op
+# Warmup Iteration   2: 19.333 ns/op
+# Warmup Iteration   3: 17.681 ns/op
+# Warmup Iteration   4: 17.647 ns/op
+# Warmup Iteration   5: 17.642 ns/op
+Iteration   1: 17.685 ns/op
+                 cpu.cores:          1.029 cores
+                 cpu.time.norm:      18.210 ns/op
+                 gc.alloc.rate:      2156.065 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.071 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   2: 17.664 ns/op
+                 cpu.cores:          1.020 cores
+                 cpu.time.norm:      18.015 ns/op
+                 gc.alloc.rate:      2159.145 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.071 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   3: 17.738 ns/op
+                 cpu.cores:          1.040 cores
+                 cpu.time.norm:      18.446 ns/op
+                 gc.alloc.rate:      2150.065 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.071 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   4: 18.385 ns/op
+                 cpu.cores:          1.030 cores
+                 cpu.time.norm:      18.933 ns/op
+                 gc.alloc.rate:      2074.481 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.037 ns/op
+                 gc.time:            2.000 ms
+
+Iteration   5: 19.145 ns/op
+                 cpu.cores:          1.020 cores
+                 cpu.time.norm:      19.524 ns/op
+                 gc.alloc.rate:      1992.074 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.057 ns/op
+                 gc.time:            3.000 ms
+
+
+# Run progress: 66.67% complete, ETA 00:00:10
+# Fork: 3 of 3
+# Warmup Iteration   1: 31.079 ns/op
+# Warmup Iteration   2: 19.151 ns/op
+# Warmup Iteration   3: 17.610 ns/op
+# Warmup Iteration   4: 17.639 ns/op
+# Warmup Iteration   5: 17.509 ns/op
+Iteration   1: 17.669 ns/op
+                 cpu.cores:          1.030 cores
+                 cpu.time.norm:      18.196 ns/op
+                 gc.alloc.rate:      2158.380 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.071 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   2: 17.501 ns/op
+                 cpu.cores:          1.030 cores
+                 cpu.time.norm:      18.022 ns/op
+                 gc.alloc.rate:      2179.266 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.070 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   3: 17.490 ns/op
+                 cpu.cores:          1.030 cores
+                 cpu.time.norm:      18.012 ns/op
+                 gc.alloc.rate:      2180.635 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.070 ns/op
+                 gc.time:            4.000 ms
+
+Iteration   4: 18.383 ns/op
+                 cpu.cores:          1.030 cores
+                 cpu.time.norm:      18.931 ns/op
+                 gc.alloc.rate:      2074.702 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           1.000 counts
+                 gc.pause.norm:      0.018 ns/op
+                 gc.time:            1.000 ms
+
+Iteration   5: 19.231 ns/op
+                 cpu.cores:          1.020 cores
+                 cpu.time.norm:      19.613 ns/op
+                 gc.alloc.rate:      1982.888 MB/sec
+                 gc.alloc.rate.norm: 40.000 B/op
+                 gc.count:           2.000 counts
+                 gc.pause.norm:      0.077 ns/op
+                 gc.time:            4.000 ms
+
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.subtract_static":
+  18.055 ±(99.9%) 0.685 ns/op [Average]
+  (min, avg, max) = (17.450, 18.055, 19.231), stdev = 0.641
+  CI (99.9%): [17.370, 18.740] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.subtract_static:cpu.cores":
+  1.026 ±(99.9%) 0.009 cores [Average]
+  (min, avg, max) = (1.009, 1.026, 1.040), stdev = 0.008
+  CI (99.9%): [1.017, 1.035] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.subtract_static:cpu.time.norm":
+  18.531 ±(99.9%) 0.651 ns/op [Average]
+  (min, avg, max) = (17.913, 18.531, 19.613), stdev = 0.609
+  CI (99.9%): [17.880, 19.182] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.subtract_static:gc.alloc.rate":
+  2114.622 ±(99.9%) 78.104 MB/sec [Average]
+  (min, avg, max) = (1982.888, 2114.622, 2185.382), stdev = 73.059
+  CI (99.9%): [2036.518, 2192.726] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.subtract_static:gc.alloc.rate.norm":
+  40.000 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (40.000, 40.000, 40.000), stdev = 0.001
+  CI (99.9%): [40.000, 40.000] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.subtract_static:gc.count":
+  27.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.800, 2.000), stdev = 0.414
+  CI (99.9%): [27.000, 27.000] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.subtract_static:gc.pause.norm":
+  0.062 ±(99.9%) 0.020 ns/op [Average]
+  (min, avg, max) = (0.018, 0.062, 0.091), stdev = 0.019
+  CI (99.9%): [0.042, 0.083] (assumes normal distribution)
+
+Secondary result "com.mvohm.quadruple.quadruple_benchmark.QuadShuffledBench.subtract_static:gc.time":
+  52.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 3.467, 5.000), stdev = 1.060
+  CI (99.9%): [52.000, 52.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:31
+
+Benchmark                                             Mode  Cnt     Score    Error   Units
+QuadShuffledBench.subtract_static                     avgt   15    18.055 ±  0.685   ns/op
+QuadShuffledBench.subtract_static:cpu.cores           avgt   15     1.026 ±  0.009   cores
+QuadShuffledBench.subtract_static:cpu.time.norm       avgt   15    18.531 ±  0.651   ns/op
+QuadShuffledBench.subtract_static:gc.alloc.rate       avgt   15  2114.622 ± 78.104  MB/sec
+QuadShuffledBench.subtract_static:gc.alloc.rate.norm  avgt   15    40.000 ±  0.001    B/op
+QuadShuffledBench.subtract_static:gc.count            avgt   15    27.000           counts
+QuadShuffledBench.subtract_static:gc.pause.norm       avgt   15     0.062 ±  0.020   ns/op
+QuadShuffledBench.subtract_static:gc.time             avgt   15    52.000               ms
+
+Benchmark result is saved to /tmp/jmh-cooling6490438185426713846/14_1_0.json
+>>> CPU: 4616 / 4617 / 4646 MHz by fork, 80-85 °C
+
+Waited for the CPU to cool down: 0:05:12 in all
+No retries
+
+Finished: 2026-12-15T15:58:54+02:00, duration 0:13:34, exit code 0

@@ -1,0 +1,64 @@
+Quadruple 1.3.0 benchmarks: summary
+
+Source: 1.3.0_ShuffledBench_1545.json
+
+Quadruple version: 1.3.0
+Date: 2026-12-15T15:45:20+02:00
+Benchmarks commit: 9321af4
+Run: -e Size16M -prof gc -prof com.mvohm.quadruple.quadruple_benchmark.CpuTimeProfiler ShuffledBench
+Cooling: warm-up run; cool down to 50 °C before each benchmark; at most 4 forks in a row (more in groups, cooling down before each); if the CPU slows down (a fork's frequency > 3 % below the best), up to 2 retries after cooling down to 48 and 47 °C (none with 3 or more busy cores)
+
+CPU: AMD Ryzen 7 170 with Radeon Graphics
+CPU(s):                                  16
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+CPU max MHz:                             4830.6001
+L1d cache:                               256 KiB (8 instances)
+L2 cache:                                4 MiB (8 instances)
+L3 cache:                                16 MiB (1 instance)
+
+CPU freq: driver amd-pstate-epp, governor powersave, EPP balance_performance, power profile "balanced", on AC power
+Memory: 14.9 GiB
+OS: Ubuntu 24.04.5 LTS, kernel 7.0.0-42-generic
+
+openjdk version "21.0.13.0.3" 2026-10-24 LTS
+OpenJDK Runtime Environment (build 21.0.13.0.3+5-LTS)
+OpenJDK 64-Bit Server VM (build 21.0.13.0.3+5-LTS, mixed mode, sharing)
+
+JMH 1.37, JDK 21.0.13.0.3 (OpenJDK 64-Bit Server VM 21.0.13.0.3+5-LTS)
+
+JMH settings:
+
+- BigDecimalShuffledBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+- QuadShuffledBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+
+How to read:
+
+- Times are in nanoseconds per operation. A value is the median of the mean times of the forks (separate runs of the JVM).
+- ± is the half-range of the fork means, (max - min) / 2: how much the value may differ from run to run.
+- A fork whose mean differs from the median by more than 5% is an outlier (e.g. the JIT compiled the code differently in that run): it is not included in ±, the value is marked with *, and the fork is listed below the table.
+- BD/Q is the time of BigDecimal divided by the time of Quadruple (of its instance form for arithmetic): how many times Quadruple is faster.
+- Arithmetic and conversions use the NORMAL data set only; all the data sets are in the details.
+- Operands repeated: the same 4096 pairs over and over, the branch predictor of the CPU memorizes them. Operands shuffled: the pairs are always new, as in most of real calculations.
+
+Time, ns/op
+
+Arithmetic, operands shuffled
+Operation	Quad. instance	±		Quad. static	±		BigDecimal	±		BD/Q
+add	17.8	0.0		18.1	0.1		187	2		10
+subtract	17.5	0.0		18.1	0.1		184	2		11
+multiply	17.6	0.0		18.4	0.1		184	1		10
+divide	45.9	0.2		46.3	0.1		184	2		4.0
+sqrt	46.9	0.1		46.1	0.1		2230	19		48
+
+Memory allocated on the heap, bytes/op
+
+Arithmetic
+Operation	Quad. instance	Quad. static	BigDecimal
+add	0	40	501
+subtract	0	40	581
+multiply	0	40	448
+divide	0	40	408
+sqrt	0	40	6002
+
