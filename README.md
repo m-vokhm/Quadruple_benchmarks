@@ -294,7 +294,8 @@ Each run made by `run.sh` (or `RunBenchmarks`) is saved into `runs/<YYYY_MM_DD>/
 `<Quadruple version>_<full or the benchmarks>_<HHMM>`.
 
 The directory `results/` contains the full results for each release of Quadruple, starting from 1.2.1,
-in `results/<version>/<version>_full.*`. Some of them are assembled from several runs, where a benchmark was
+in `results/<version>/<version>_full.*` (for 1.4.0, only `1.4.0_shuffled.*`, since the code of `Quadruple` that the other
+benchmarks measure is the same as in 1.3.1). Some of them are assembled from several runs, where a benchmark was
 taken from a run of another version if the code it measures is the same in both; `SOURCES.md` in each directory
 tells which run each benchmark is from. All the results there were obtained with the same benchmarks
 on the same machine and can be compared with each other, except for the times of `BigDecimal`: before 1.3.0
@@ -320,16 +321,16 @@ The tables can be (re)made from any JSON file of JMH:
 
 The assembled results have a `.env.txt` with the description of the machine instead of a log of the same name.
 
-Quadruple 1.3.1 (`results/1.3.1`), AMD Ryzen 7 170, OpenJDK 21.0.13,
+Quadruple 1.4.0 (`results/1.4.0`), AMD Ryzen 7 170, OpenJDK 21.0.13,
 `NORMAL` data set, shuffled operands, ns per operation (medians over forks):
 
-| Operation | Quadruple, instance | Quadruple, static | BigDecimal (38 digits) |
-|---|---:|---:|---:|
-| add | 12.4 | 12.2 | 177 |
-| subtract | 12.7 | 12.2 | 185 |
-| multiply | 16.5 | 15.8 | 183 |
-| divide | 25.3 | 25.5 | 184 |
-| sqrt | 17.1 | 17.1 | 2215 |
+| Operation | Quadruple, instance | Quadruple, static | QuadValue | BigDecimal (38 digits) |
+|---|---:|---:|---:|---:|
+| add | 12.4 | 12.2 | 12.9 | 180 |
+| subtract | 12.5 | 12.3 | 13.1 | 182 |
+| multiply | 16.4 | 15.7 | 16.2 | 179 |
+| divide | 25.2 | 25.5 | 26.5 | 180 |
+| sqrt | 16.9 | 16.8 | 19.8 | 2216 |
 
 ## License
 
