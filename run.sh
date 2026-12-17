@@ -27,7 +27,13 @@ fi
 jar="target/benchmarks-$version.jar"
 if [[ ! -f "$jar" ]]; then
   echo "Building $jar"
-  mvn -q package -Dquadruple.version="$version"
+  profile=()
+  # The versions before 1.4.0 don't have QuadValue
+  if [[ "$(printf '%s\n' 1.4.0 "${version%%-*}" | sort -V | head -1)" != "1.4.0" ]]; then
+    profile=(-P before-1.4)
+    rm -rf target/classes target/generated-sources  # There may be classes that use QuadValue
+  fi
+  mvn -q package -Dquadruple.version="$version" "${profile[@]}"
 fi
 
 exec java ${JAVA_OPTS:-} -cp "$jar" com.mvohm.quadruple.quadruple_benchmark.RunBenchmarks "$@"

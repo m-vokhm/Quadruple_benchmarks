@@ -413,6 +413,8 @@ public final class ResultTables {
   private static final String[] DATA_SETS = {"NORMAL", "WIDE_EXP", "SUBNORMAL", "SUBNORMAL_MIXED"};
   /** Not a data set, but the {@code NORMAL} one, with the operands shuffled, see {@link QuadShuffledBench} */
   private static final String SHUFFLED = "NORMAL, shuffled";
+  /** The benchmarks of QuadValue, on shuffled operands only; absent in the results of Quadruple before 1.4.0 */
+  private static final String QUAD_VALUE = "QuadValueShuffledBench";
 
   /** Conversions: the label, the Quadruple benchmark, its BigDecimal counterpart (or null). */
   private static final String[][] CONVERSIONS = {
@@ -526,13 +528,13 @@ public final class ResultTables {
       final String arithTitle = shuffled.isEmpty() ? "Arithmetic" : "Arithmetic, operands repeated";
       final List<RowSpec> conversions = conversionRows();
       final List<RowSpec> parsing = parseRows(true);
-      final String[] arithCols = {"Quad. instance", "Quad. static", "BigDecimal"};
+      final String[] arithCols = arithmeticColumns("NORMAL"), shuffledCols = arithmeticColumns(SHUFFLED);
       final String[] convCols = {"Quadruple", "BigDecimal"};
 
       if (!arithmetic.isEmpty() || !shuffled.isEmpty() || !conversions.isEmpty() || !parsing.isEmpty()) {
         doc.heading(2, "Time, ns/op");
         doc.table(timeTable(arithTitle, "Operation", arithCols, arithmetic));
-        doc.table(timeTable("Arithmetic, operands shuffled", "Operation", arithCols, shuffled));
+        doc.table(timeTable("Arithmetic, operands shuffled", "Operation", shuffledCols, shuffled));
         final Table conv = timeTable("Conversions", "Operation", convCols, conversions);
         if (conv != null) conv.notes.add(CONVERSION_NOTE);
         doc.table(conv);
@@ -540,7 +542,8 @@ public final class ResultTables {
             "Mantissa", convCols, parsing));
 
         final Table[] alloc = {
-            allocTable("Arithmetic", "Operation", arithCols, arithmetic.isEmpty() ? shuffled : arithmetic),
+            arithmetic.isEmpty() || hasQuadValue() ? allocTable("Arithmetic", "Operation", shuffledCols, shuffled)
+                                                   : allocTable("Arithmetic", "Operation", arithCols, arithmetic),
             allocTable("Conversions", "Operation", convCols, conversions),
             allocTable("Parsing", "Mantissa", convCols, parsing)};
         if (Arrays.stream(alloc).anyMatch(Objects::nonNull)) {
@@ -574,6 +577,15 @@ public final class ResultTables {
           for (final String[] f : FORMS) arrayRun(b, op, f[0]);
     }
 
+    private boolean hasQuadValue() { return runs.any(QUAD_VALUE); }
+
+    /** The columns of the tables of arithmetic, corresponding to the runs in {@link #arithmeticRows} */
+    private String[] arithmeticColumns(String dataSet) {
+      return dataSet.equals(SHUFFLED) && hasQuadValue() ?
+          new String[] {"Quad. instance", "Quad. static", "QuadValue", "BigDecimal"} :
+          new String[] {"Quad. instance", "Quad. static", "BigDecimal"};
+    }
+
     private List<RowSpec> arithmeticRows(String dataSet, boolean withAssign) {
       final List<RowSpec> rows = new ArrayList<>();
       final boolean shuffled = dataSet.equals(SHUFFLED);
@@ -583,11 +595,15 @@ public final class ResultTables {
       if (withAssign && !shuffled)
         rows.add(new RowSpec("assign (copy)",
             new Run[] {runs.get("QuadArithmeticBench.assign", dataSet), null, null}));
-      for (final String op : ARITHMETIC_OPS)
-        rows.add(new RowSpec(op, new Run[] {
-            runs.get(quad + op + "_instance", param),
-            runs.get(quad + op + "_static", param),
-            runs.get(bigDecimal + op, param)}));
+      for (final String op : ARITHMETIC_OPS) {
+        final List<Run> row = new ArrayList<>();
+        row.add(runs.get(quad + op + "_instance", param));
+        row.add(runs.get(quad + op + "_static", param));
+        if (shuffled && hasQuadValue())
+          row.add(runs.get(QUAD_VALUE + "." + op, null));
+        row.add(runs.get(bigDecimal + op, param));
+        rows.add(new RowSpec(op, row.toArray(new Run[0])));
+      }
       rows.removeIf(RowSpec::isEmpty);
       return rows;
     }
@@ -764,7 +780,6 @@ public final class ResultTables {
       final Doc doc = new Doc();
       header(doc, "details");
       howToRead(doc, false);
-      final String[] arithCols = {"Quad. instance", "Quad. static", "BigDecimal"};
       final String[] convCols = {"Quadruple", "BigDecimal"};
       final String[][] extras = {{"Allocated, bytes/op", ALLOC}, {"CPU frequency, MHz", FREQ},
                                  {"CPU temperature, °C", TEMP}};
@@ -776,7 +791,7 @@ public final class ResultTables {
         if (rows.isEmpty()) continue;
         doc.heading(2, "Arithmetic, " + dataSet);
         for (final RowSpec row : rows)
-          forkDetails(doc, row.label() + " (" + dataSet + ")", series(arithCols, row.runs()), extras);
+          forkDetails(doc, row.label() + " (" + dataSet + ")", series(arithmeticColumns(dataSet), row.runs()), extras);
       }
       final List<RowSpec> conversions = conversionRows();
       if (!conversions.isEmpty()) {

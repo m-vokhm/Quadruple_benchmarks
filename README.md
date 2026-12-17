@@ -15,6 +15,7 @@ They serve two purposes:
 | `QuadArithmeticBench` | `add`, `subtract`, `multiply`, `divide`, `sqrt` of `Quadruple`, in the instance form (`r.assign(a).add(b)`, the result goes to a preallocated instance) and in the static form (`Quadruple.add(a, b)`, creates a new instance); `assign(Quadruple)` alone as a baseline for the instance form |
 | `BigDecimalArithmeticBench` | the same operations of `BigDecimal` with `MathContext(38, HALF_EVEN)`, on the same values rounded to 38 digits |
 | `QuadShuffledBench`, `BigDecimalShuffledBench` | the same arithmetic on the `NORMAL` data set, with the operands combined differently in each invocation (see [Repeated and shuffled operands](#repeated-and-shuffled-operands)) |
+| `QuadValueShuffledBench` | the same operations of the immutable `QuadValue` (Quadruple 1.4.0 and later) on the same shuffled operands; each of them creates a new instance, like the static form of `Quadruple` |
 | `ConversionBench` | `assign(long)`, `assign(double)` (normal and subnormal), `assign(BigDecimal)` (exact ~100-digit and short up to 19-digit values), `doubleValue()`, `bigDecimalValue()`, `toString()` |
 | `BigDecimalConversionBench` | the `BigDecimal` counterparts: `BigDecimal.valueOf(long)`, `new BigDecimal(double, MathContext(38))`, `doubleValue()`, `toString()` (on values rounded to 38 digits) |
 | `ParseBench` | `assign(String)` on different kinds of strings |
@@ -91,14 +92,15 @@ as the heap fills up (with 4 GB, about 80% of it is taken by live data).
 
 ## Building
 
-Requires Java 17+ and Maven. The version of `Quadruple` is set by the `quadruple.version` property (default 1.3.1);
+Requires Java 17+ and Maven. The version of `Quadruple` is set by the `quadruple.version` property (default 1.4.0);
 it is taken from the local Maven repository, so a version not published to Maven Central
 must first be installed there with `mvn install` in the Quadruple project.
 
-    mvn clean package                              # -> target/benchmarks-1.3.1.jar
-    mvn clean package -Dquadruple.version=1.4.0-SNAPSHOT   # -> target/benchmarks-1.4.0-SNAPSHOT.jar
+    mvn clean package                              # -> target/benchmarks-1.4.0.jar
+    mvn clean package -Dquadruple.version=1.3.1 -P before-1.4   # -> target/benchmarks-1.3.1.jar
 
-The name of the jar includes the version of `Quadruple`, so jars for different versions can coexist.
+The versions before 1.4.0 don't have the class `QuadValue`, so the profile `before-1.4` excludes its benchmark
+(`run.sh` activates it by itself). The name of the jar includes the version of `Quadruple`, so jars for different versions can coexist.
 
 ## Running
 
