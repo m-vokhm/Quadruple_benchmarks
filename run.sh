@@ -28,10 +28,15 @@ jar="target/benchmarks-$version.jar"
 if [[ ! -f "$jar" ]]; then
   echo "Building $jar"
   profile=()
-  # The versions before 1.4.0 don't have QuadValue
-  if [[ "$(printf '%s\n' 1.4.0 "${version%%-*}" | sort -V | head -1)" != "1.4.0" ]]; then
+  older_than() { [[ "$(printf '%s\n' "$1" "${version%%-*}" | sort -V | head -1)" != "$1" ]]; }
+  # The versions before 1.4.0 don't have QuadValue, those before 1.6.0 don't have the whole QuadMath
+  if older_than 1.4.0; then
     profile=(-P before-1.4)
-    rm -rf target/classes target/generated-sources  # There may be classes that use QuadValue
+  elif older_than 1.6.0; then
+    profile=(-P before-1.6)
+  fi
+  if (( ${#profile[@]} )); then
+    rm -rf target/classes target/generated-sources  # There may be classes that use QuadValue or QuadMath
   fi
   mvn -q package -Dquadruple.version="$version" "${profile[@]}"
 fi

@@ -46,7 +46,7 @@ THE POSSIBILITY OF SUCH DAMAGE.
     <maven.compiler.release>17</maven.compiler.release>
     <jmh.version>1.37</jmh.version>
     <!-- The Quadruple version to benchmark; override with -Dquadruple.version=... -->
-    <quadruple.version>1.4.0</quadruple.version>
+    <quadruple.version>1.6.1</quadruple.version>
     <uberjar.name>benchmarks-${quadruple.version}</uberjar.name>
   </properties>
 
@@ -165,7 +165,7 @@ THE POSSIBILITY OF SUCH DAMAGE.
 
   <profiles>
     <profile>
-      <!-- For versions of Quadruple that don't have QuadValue. run.sh activates it when it's needed -->
+      <!-- For versions of Quadruple that don't have QuadValue (nor QuadMath). run.sh activates it when it's needed -->
       <id>before-1.4</id>
       <build>
         <plugins>
@@ -175,6 +175,24 @@ THE POSSIBILITY OF SUCH DAMAGE.
             <configuration>
               <excludes>
                 <exclude>**/QuadValue*.java</exclude>
+                <exclude>**/QuadMath*.java</exclude>
+              </excludes>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+    <profile>
+      <!-- For versions of Quadruple that don't have all the functions of QuadMath (trigonometry came in 1.6.0) -->
+      <id>before-1.6</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <configuration>
+              <excludes>
+                <exclude>**/QuadMath*.java</exclude>
               </excludes>
             </configuration>
           </plugin>

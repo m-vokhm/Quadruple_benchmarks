@@ -16,6 +16,7 @@ They serve two purposes:
 | `BigDecimalArithmeticBench` | the same operations of `BigDecimal` with `MathContext(38, HALF_EVEN)`, on the same values rounded to 38 digits |
 | `QuadShuffledBench`, `BigDecimalShuffledBench` | the same arithmetic on the `NORMAL` data set, with the operands combined differently in each invocation (see [Repeated and shuffled operands](#repeated-and-shuffled-operands)) |
 | `QuadValueShuffledBench` | the same operations of the immutable `QuadValue` (Quadruple 1.4.0 and later) on the same shuffled operands; each of them creates a new instance, like the static form of `Quadruple` |
+| `QuadMathBench` | the most used functions of `QuadMath` (Quadruple 1.6.0 and later): `exp`, `log`, `pow` (with real and with small integer exponents), `sin`, `cos`, `tan`, `atan`, `asin`; rough estimates, 2 forks of 3 iterations |
 | `ConversionBench` | `assign(long)`, `assign(double)` (normal and subnormal), `assign(BigDecimal)` (exact ~100-digit and short up to 19-digit values), `doubleValue()`, `bigDecimalValue()`, `toString()` |
 | `BigDecimalConversionBench` | the `BigDecimal` counterparts: `BigDecimal.valueOf(long)`, `new BigDecimal(double, MathContext(38))`, `doubleValue()`, `toString()` (on values rounded to 38 digits) |
 | `ParseBench` | `assign(String)` on different kinds of strings |
@@ -30,7 +31,7 @@ plus a negligible conversion.
 
 All the data are pseudo-random with a fixed seed and do not depend on the `Quadruple` version under test
 (the operands are built from their binary parts, the strings from random digits), so all runs process exactly
-the same values. Each benchmark invocation processes an array of 4096 values (or pairs of operands),
+the same values. Each benchmark invocation processes an array of 4096 values (or pairs of operands; 1024 in `QuadMathBench`),
 the reported time is per one operation.
 
 The speed of `Quadruple` depends on the code branch the operands lead to, so the arithmetic runs on several data sets
@@ -295,7 +296,7 @@ Each run made by `run.sh` (or `RunBenchmarks`) is saved into `runs/<YYYY_MM_DD>/
 
 The directory `results/` contains the full results for each release of Quadruple, starting from 1.2.1,
 in `results/<version>/<version>_full.*` (for 1.4.0, only `1.4.0_shuffled.*`, since the code of `Quadruple` that the other
-benchmarks measure is the same as in 1.3.1). Some of them are assembled from several runs, where a benchmark was
+benchmarks measure is the same as in 1.3.1; for 1.6.1, only `1.6.1_math.*`, the functions of `QuadMath`). Some of them are assembled from several runs, where a benchmark was
 taken from a run of another version if the code it measures is the same in both; `SOURCES.md` in each directory
 tells which run each benchmark is from. All the results there were obtained with the same benchmarks
 on the same machine and can be compared with each other, except for the times of `BigDecimal`: before 1.3.0
@@ -331,6 +332,19 @@ Quadruple 1.4.0 (`results/1.4.0`), AMD Ryzen 7 170, OpenJDK 21.0.13,
 | multiply | 16.4 | 15.7 | 16.2 | 179 |
 | divide | 25.2 | 25.5 | 26.5 | 180 |
 | sqrt | 16.9 | 16.8 | 19.8 | 2216 |
+
+The functions of `QuadMath`, Quadruple 1.6.1 (`results/1.6.1`), ns per operation, precise to about 3%:
+
+| Function | Arguments | Time |
+|---|---|---:|
+| `exp(x)` | -20 < x < 20 | 299 |
+| `log(x)` | e^-20 < x < e^20 | 413 |
+| `pow(x, y)` | e^-20 < x < e^20, -20 < y < 20 | 1570 |
+| `pow(x, n)` | -20 < x < 20, n = 2, 3, 4 | 119 |
+| `sin(x)`, `cos(x)` | -20 < x < 20 | 599, 555 |
+| `tan(x)` | -20 < x < 20 | 814 |
+| `atan(x)` | -20 < x < 20 | 571 |
+| `asin(x)` | -1 < x < 1 | 938 |
 
 ## License
 
