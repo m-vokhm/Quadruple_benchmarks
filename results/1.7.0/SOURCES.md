@@ -16,3 +16,7 @@ this run with those of other days; within this run, all the values are consisten
 
 The functions of `QuadMath` (`QuadMathBench`) in this run are 9-21% faster than in the [results of 1.6.1](../1.6.1),
 where they were run without cooling.
+
+`1.7.0_math.*` is a separate run of `QuadMathBench` of 2026-12-23, 12:03, without cooling, made for comparison with 1.7.1:
+it includes `fma`, `hypot` and `cbrt`, which were added to `QuadMathBench` only then. The other functions agree
+with the full run within 1-3%.

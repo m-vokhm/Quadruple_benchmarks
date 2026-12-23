@@ -16,7 +16,7 @@ They serve two purposes:
 | `BigDecimalArithmeticBench` | the same operations of `BigDecimal` with `MathContext(38, HALF_EVEN)`, on the same values rounded to 38 digits |
 | `QuadShuffledBench`, `BigDecimalShuffledBench` | the same arithmetic on the `NORMAL` data set, with the operands combined differently in each invocation (see [Repeated and shuffled operands](#repeated-and-shuffled-operands)) |
 | `QuadValueShuffledBench` | the same operations of the immutable `QuadValue` (Quadruple 1.4.0 and later) on the same shuffled operands; each of them creates a new instance, like the static form of `Quadruple` |
-| `QuadMathBench` | the most used functions of `QuadMath` (Quadruple 1.6.0 and later): `exp`, `log`, `pow` (with real and with small integer exponents), `sin`, `cos`, `tan`, `atan`, `asin`; rough estimates, 2 forks of 3 iterations |
+| `QuadMathBench` | the most used functions of `QuadMath` (Quadruple 1.6.0 and later): `fma`, `hypot`, `cbrt`, `exp`, `log`, `pow` (with real and with small integer exponents), `sin`, `cos`, `tan`, `atan`, `asin`; rough estimates, 2 forks of 3 iterations |
 | `ConversionBench` | `assign(long)`, `assign(double)` (normal and subnormal), `assign(BigDecimal)` (exact ~100-digit and short up to 19-digit values), `doubleValue()`, `bigDecimalValue()`, `toString()` |
 | `BigDecimalConversionBench` | the `BigDecimal` counterparts: `BigDecimal.valueOf(long)`, `new BigDecimal(double, MathContext(38))`, `doubleValue()`, `toString()` (on values rounded to 38 digits) |
 | `ParseBench` | `assign(String)` on different kinds of strings |
@@ -297,7 +297,7 @@ Each run made by `run.sh` (or `RunBenchmarks`) is saved into `runs/<YYYY_MM_DD>/
 
 The directory `results/` contains the full results for each release of Quadruple, starting from 1.2.1,
 in `results/<version>/<version>_full.*` (for 1.4.0, only `1.4.0_shuffled.*`, since the code of `Quadruple` that the other
-benchmarks measure is the same as in 1.3.1; for 1.6.1, only `1.6.1_math.*`, the functions of `QuadMath`; 1.7.0 has a full run again, on Java 21, where the jar of Quadruple is a multi-release one). Some of them are assembled from several runs, where a benchmark was
+benchmarks measure is the same as in 1.3.1; for 1.6.1, only `1.6.1_math.*`, the functions of `QuadMath`; 1.7.0 has a full run again, on Java 21, where the jar of Quadruple is a multi-release one, and a run of `QuadMathBench` with `fma`, `hypot` and `cbrt`; for 1.7.1, only `1.7.1_math.*`). Some of them are assembled from several runs, where a benchmark was
 taken from a run of another version if the code it measures is the same in both; `SOURCES.md` in each directory
 tells which run each benchmark is from. All the results there were obtained with the same benchmarks
 on the same machine and can be compared with each other, except for the times of `BigDecimal`: before 1.3.0

@@ -1,0 +1,389 @@
+Quadruple version: 1.7.0
+Date: 2026-12-23T12:03:42+02:00
+Benchmarks commit: 51a58c7 + uncommitted changes
+Run: QuadMathBench
+Cooling: off (all the benchmarks in one JMH process)
+
+CPU: AMD Ryzen 7 170 with Radeon Graphics
+CPU(s):                                  16
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+CPU max MHz:                             4830.6001
+L1d cache:                               256 KiB (8 instances)
+L2 cache:                                4 MiB (8 instances)
+L3 cache:                                16 MiB (1 instance)
+
+CPU freq: driver amd-pstate-epp, governor powersave, EPP balance_performance, power profile "balanced", on AC power
+Memory: 14.9 GiB
+OS: Ubuntu 24.04.5 LTS, kernel 7.0.0-42-generic
+
+openjdk version "21.0.13.0.3" 2026-10-24 LTS
+OpenJDK Runtime Environment (build 21.0.13.0.3+5-LTS)
+OpenJDK 64-Bit Server VM (build 21.0.13.0.3+5-LTS, mixed mode, sharing)
+====================================================================================================
+# JMH version: 1.37
+# VM version: JDK 21.0.13.0.3, OpenJDK 64-Bit Server VM, 21.0.13.0.3+5-LTS
+# VM invoker: /usr/lib/jvm/bellsoft-java21-full-amd64/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.asin
+
+# Run progress: 0.00% complete, ETA 00:02:24
+# Fork: 1 of 2
+# Warmup Iteration   1: 2148.668 ns/op
+# Warmup Iteration   2: 878.891 ns/op
+# Warmup Iteration   3: 853.006 ns/op
+Iteration   1: 842.190 ns/op
+Iteration   2: 847.015 ns/op
+Iteration   3: 865.898 ns/op
+
+# Run progress: 4.17% complete, ETA 00:02:26
+# Fork: 2 of 2
+# Warmup Iteration   1: 2184.366 ns/op
+# Warmup Iteration   2: 903.292 ns/op
+# Warmup Iteration   3: 863.500 ns/op
+Iteration   1: 864.846 ns/op
+Iteration   2: 853.448 ns/op
+Iteration   3: 860.697 ns/op
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.asin":
+  855.682 ±(99.9%) 27.350 ns/op [Average]
+  (min, avg, max) = (842.190, 855.682, 865.898), stdev = 9.753
+  CI (99.9%): [828.332, 883.033] (assumes normal distribution)
+
+
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.atan
+
+# Run progress: 8.33% complete, ETA 00:02:19
+# Fork: 1 of 2
+# Warmup Iteration   1: 1352.440 ns/op
+# Warmup Iteration   2: 504.345 ns/op
+# Warmup Iteration   3: 495.094 ns/op
+Iteration   1: 501.226 ns/op
+Iteration   2: 493.912 ns/op
+Iteration   3: 490.799 ns/op
+
+# Run progress: 12.50% complete, ETA 00:02:13
+# Fork: 2 of 2
+# Warmup Iteration   1: 1367.131 ns/op
+# Warmup Iteration   2: 506.255 ns/op
+# Warmup Iteration   3: 505.620 ns/op
+Iteration   1: 497.976 ns/op
+Iteration   2: 498.123 ns/op
+Iteration   3: 499.054 ns/op
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.atan":
+  496.848 ±(99.9%) 10.652 ns/op [Average]
+  (min, avg, max) = (490.799, 496.848, 501.226), stdev = 3.799
+  CI (99.9%): [486.197, 507.500] (assumes normal distribution)
+
+
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.cbrt
+
+# Run progress: 16.67% complete, ETA 00:02:06
+# Fork: 1 of 2
+# Warmup Iteration   1: 730.609 ns/op
+# Warmup Iteration   2: 502.560 ns/op
+# Warmup Iteration   3: 423.101 ns/op
+Iteration   1: 418.900 ns/op
+Iteration   2: 417.181 ns/op
+Iteration   3: 418.822 ns/op
+
+# Run progress: 20.83% complete, ETA 00:02:00
+# Fork: 2 of 2
+# Warmup Iteration   1: 733.400 ns/op
+# Warmup Iteration   2: 494.308 ns/op
+# Warmup Iteration   3: 428.326 ns/op
+Iteration   1: 417.113 ns/op
+Iteration   2: 413.094 ns/op
+Iteration   3: 417.995 ns/op
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.cbrt":
+  417.184 ±(99.9%) 6.017 ns/op [Average]
+  (min, avg, max) = (413.094, 417.184, 418.900), stdev = 2.146
+  CI (99.9%): [411.168, 423.201] (assumes normal distribution)
+
+
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.cos
+
+# Run progress: 25.00% complete, ETA 00:01:54
+# Fork: 1 of 2
+# Warmup Iteration   1: 1064.793 ns/op
+# Warmup Iteration   2: 512.368 ns/op
+# Warmup Iteration   3: 475.588 ns/op
+Iteration   1: 471.617 ns/op
+Iteration   2: 477.803 ns/op
+Iteration   3: 485.536 ns/op
+
+# Run progress: 29.17% complete, ETA 00:01:47
+# Fork: 2 of 2
+# Warmup Iteration   1: 1070.399 ns/op
+# Warmup Iteration   2: 516.348 ns/op
+# Warmup Iteration   3: 477.008 ns/op
+Iteration   1: 475.619 ns/op
+Iteration   2: 480.303 ns/op
+Iteration   3: 474.263 ns/op
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.cos":
+  477.524 ±(99.9%) 13.803 ns/op [Average]
+  (min, avg, max) = (471.617, 477.524, 485.536), stdev = 4.922
+  CI (99.9%): [463.721, 491.327] (assumes normal distribution)
+
+
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.exp
+
+# Run progress: 33.33% complete, ETA 00:01:41
+# Fork: 1 of 2
+# Warmup Iteration   1: 531.292 ns/op
+# Warmup Iteration   2: 310.923 ns/op
+# Warmup Iteration   3: 272.143 ns/op
+Iteration   1: 272.411 ns/op
+Iteration   2: 275.721 ns/op
+Iteration   3: 271.733 ns/op
+
+# Run progress: 37.50% complete, ETA 00:01:34
+# Fork: 2 of 2
+# Warmup Iteration   1: 530.501 ns/op
+# Warmup Iteration   2: 309.315 ns/op
+# Warmup Iteration   3: 272.886 ns/op
+Iteration   1: 273.236 ns/op
+Iteration   2: 272.903 ns/op
+Iteration   3: 278.815 ns/op
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.exp":
+  274.136 ±(99.9%) 7.470 ns/op [Average]
+  (min, avg, max) = (271.733, 274.136, 278.815), stdev = 2.664
+  CI (99.9%): [266.666, 281.607] (assumes normal distribution)
+
+
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.fma
+
+# Run progress: 41.67% complete, ETA 00:01:28
+# Fork: 1 of 2
+# Warmup Iteration   1: 175.855 ns/op
+# Warmup Iteration   2: 72.237 ns/op
+# Warmup Iteration   3: 73.390 ns/op
+Iteration   1: 73.099 ns/op
+Iteration   2: 72.406 ns/op
+Iteration   3: 72.990 ns/op
+
+# Run progress: 45.83% complete, ETA 00:01:22
+# Fork: 2 of 2
+# Warmup Iteration   1: 168.319 ns/op
+# Warmup Iteration   2: 71.577 ns/op
+# Warmup Iteration   3: 73.203 ns/op
+Iteration   1: 73.146 ns/op
+Iteration   2: 72.266 ns/op
+Iteration   3: 72.141 ns/op
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.fma":
+  72.675 ±(99.9%) 1.270 ns/op [Average]
+  (min, avg, max) = (72.141, 72.675, 73.146), stdev = 0.453
+  CI (99.9%): [71.405, 73.944] (assumes normal distribution)
+
+
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.hypot
+
+# Run progress: 50.00% complete, ETA 00:01:15
+# Fork: 1 of 2
+# Warmup Iteration   1: 416.153 ns/op
+# Warmup Iteration   2: 170.269 ns/op
+# Warmup Iteration   3: 168.448 ns/op
+Iteration   1: 167.414 ns/op
+Iteration   2: 169.313 ns/op
+Iteration   3: 176.634 ns/op
+
+# Run progress: 54.17% complete, ETA 00:01:09
+# Fork: 2 of 2
+# Warmup Iteration   1: 425.347 ns/op
+# Warmup Iteration   2: 168.356 ns/op
+# Warmup Iteration   3: 166.321 ns/op
+Iteration   1: 167.221 ns/op
+Iteration   2: 169.214 ns/op
+Iteration   3: 173.623 ns/op
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.hypot":
+  170.570 ±(99.9%) 10.543 ns/op [Average]
+  (min, avg, max) = (167.221, 170.570, 176.634), stdev = 3.760
+  CI (99.9%): [160.027, 181.113] (assumes normal distribution)
+
+
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.log
+
+# Run progress: 58.33% complete, ETA 00:01:03
+# Fork: 1 of 2
+# Warmup Iteration   1: 672.215 ns/op
+# Warmup Iteration   2: 410.268 ns/op
+# Warmup Iteration   3: 352.235 ns/op
+Iteration   1: 349.103 ns/op
+Iteration   2: 350.479 ns/op
+Iteration   3: 357.063 ns/op
+
+# Run progress: 62.50% complete, ETA 00:00:56
+# Fork: 2 of 2
+# Warmup Iteration   1: 667.495 ns/op
+# Warmup Iteration   2: 407.739 ns/op
+# Warmup Iteration   3: 350.180 ns/op
+Iteration   1: 349.453 ns/op
+Iteration   2: 353.508 ns/op
+Iteration   3: 351.992 ns/op
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.log":
+  351.933 ±(99.9%) 8.419 ns/op [Average]
+  (min, avg, max) = (349.103, 351.933, 357.063), stdev = 3.002
+  CI (99.9%): [343.514, 360.352] (assumes normal distribution)
+
+
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.pow
+
+# Run progress: 66.67% complete, ETA 00:00:50
+# Fork: 1 of 2
+# Warmup Iteration   1: 2151.435 ns/op
+# Warmup Iteration   2: 1793.497 ns/op
+# Warmup Iteration   3: 1312.936 ns/op
+Iteration   1: 1317.223 ns/op
+Iteration   2: 1320.727 ns/op
+Iteration   3: 1332.779 ns/op
+
+# Run progress: 70.83% complete, ETA 00:00:44
+# Fork: 2 of 2
+# Warmup Iteration   1: 2145.468 ns/op
+# Warmup Iteration   2: 1785.867 ns/op
+# Warmup Iteration   3: 1318.927 ns/op
+Iteration   1: 1322.230 ns/op
+Iteration   2: 1321.484 ns/op
+Iteration   3: 1322.269 ns/op
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.pow":
+  1322.785 ±(99.9%) 14.695 ns/op [Average]
+  (min, avg, max) = (1317.223, 1322.785, 1332.779), stdev = 5.240
+  CI (99.9%): [1308.090, 1337.481] (assumes normal distribution)
+
+
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.powSmallInteger
+
+# Run progress: 75.00% complete, ETA 00:00:37
+# Fork: 1 of 2
+# Warmup Iteration   1: 233.770 ns/op
+# Warmup Iteration   2: 112.394 ns/op
+# Warmup Iteration   3: 106.228 ns/op
+Iteration   1: 105.519 ns/op
+Iteration   2: 106.559 ns/op
+Iteration   3: 105.120 ns/op
+
+# Run progress: 79.17% complete, ETA 00:00:31
+# Fork: 2 of 2
+# Warmup Iteration   1: 228.512 ns/op
+# Warmup Iteration   2: 104.959 ns/op
+# Warmup Iteration   3: 102.228 ns/op
+Iteration   1: 102.931 ns/op
+Iteration   2: 102.341 ns/op
+Iteration   3: 101.831 ns/op
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.powSmallInteger":
+  104.050 ±(99.9%) 5.422 ns/op [Average]
+  (min, avg, max) = (101.831, 104.050, 106.559), stdev = 1.934
+  CI (99.9%): [98.628, 109.472] (assumes normal distribution)
+
+
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.sin
+
+# Run progress: 83.33% complete, ETA 00:00:25
+# Fork: 1 of 2
+# Warmup Iteration   1: 1094.501 ns/op
+# Warmup Iteration   2: 525.283 ns/op
+# Warmup Iteration   3: 476.880 ns/op
+Iteration   1: 476.100 ns/op
+Iteration   2: 476.355 ns/op
+Iteration   3: 471.981 ns/op
+
+# Run progress: 87.50% complete, ETA 00:00:18
+# Fork: 2 of 2
+# Warmup Iteration   1: 1081.039 ns/op
+# Warmup Iteration   2: 526.030 ns/op
+# Warmup Iteration   3: 478.727 ns/op
+Iteration   1: 482.013 ns/op
+Iteration   2: 476.499 ns/op
+Iteration   3: 477.891 ns/op
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.sin":
+  476.806 ±(99.9%) 9.075 ns/op [Average]
+  (min, avg, max) = (471.981, 476.806, 482.013), stdev = 3.236
+  CI (99.9%): [467.732, 485.881] (assumes normal distribution)
+
+
+# Benchmark: com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.tan
+
+# Run progress: 91.67% complete, ETA 00:00:12
+# Fork: 1 of 2
+# Warmup Iteration   1: 1624.426 ns/op
+# Warmup Iteration   2: 704.384 ns/op
+# Warmup Iteration   3: 653.163 ns/op
+Iteration   1: 657.151 ns/op
+Iteration   2: 651.955 ns/op
+Iteration   3: 657.233 ns/op
+
+# Run progress: 95.83% complete, ETA 00:00:06
+# Fork: 2 of 2
+# Warmup Iteration   1: 1635.703 ns/op
+# Warmup Iteration   2: 708.129 ns/op
+# Warmup Iteration   3: 670.573 ns/op
+Iteration   1: 674.888 ns/op
+Iteration   2: 667.424 ns/op
+Iteration   3: 687.877 ns/op
+
+
+Result "com.mvohm.quadruple.quadruple_benchmark.QuadMathBench.tan":
+  666.088 ±(99.9%) 37.872 ns/op [Average]
+  (min, avg, max) = (651.955, 666.088, 687.877), stdev = 13.506
+  CI (99.9%): [628.216, 703.960] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:02:31
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                      Mode  Cnt     Score    Error  Units
+QuadMathBench.asin             avgt    6   855.682 ± 27.350  ns/op
+QuadMathBench.atan             avgt    6   496.848 ± 10.652  ns/op
+QuadMathBench.cbrt             avgt    6   417.184 ±  6.017  ns/op
+QuadMathBench.cos              avgt    6   477.524 ± 13.803  ns/op
+QuadMathBench.exp              avgt    6   274.136 ±  7.470  ns/op
+QuadMathBench.fma              avgt    6    72.675 ±  1.270  ns/op
+QuadMathBench.hypot            avgt    6   170.570 ± 10.543  ns/op
+QuadMathBench.log              avgt    6   351.933 ±  8.419  ns/op
+QuadMathBench.pow              avgt    6  1322.785 ± 14.695  ns/op
+QuadMathBench.powSmallInteger  avgt    6   104.050 ±  5.422  ns/op
+QuadMathBench.sin              avgt    6   476.806 ±  9.075  ns/op
+QuadMathBench.tan              avgt    6   666.088 ± 37.872  ns/op
+
+Benchmark result is saved to runs/2026_12_23/1.7.0_QuadMathBench_1203.json
+
+Finished: 2026-12-23T12:06:14+02:00, duration 0:02:32, exit code 0

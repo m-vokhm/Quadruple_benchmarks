@@ -1,0 +1,378 @@
+Quadruple 1.7.1 benchmarks: details
+
+Source: 1.7.1_QuadMathBench_1206.json
+
+Quadruple version: 1.7.1
+Date: 2026-12-23T12:06:14+02:00
+Benchmarks commit: 51a58c7 + uncommitted changes
+Run: QuadMathBench
+Cooling: off (all the benchmarks in one JMH process)
+
+CPU: AMD Ryzen 7 170 with Radeon Graphics
+CPU(s):                                  16
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+CPU max MHz:                             4830.6001
+L1d cache:                               256 KiB (8 instances)
+L2 cache:                                4 MiB (8 instances)
+L3 cache:                                16 MiB (1 instance)
+
+CPU freq: driver amd-pstate-epp, governor powersave, EPP balance_performance, power profile "balanced", on AC power
+Memory: 14.9 GiB
+OS: Ubuntu 24.04.5 LTS, kernel 7.0.0-42-generic
+
+openjdk version "21.0.13.0.3" 2026-10-24 LTS
+OpenJDK Runtime Environment (build 21.0.13.0.3+5-LTS)
+OpenJDK 64-Bit Server VM (build 21.0.13.0.3+5-LTS, mixed mode, sharing)
+
+JMH 1.37, JDK 21.0.13.0.3 (OpenJDK 64-Bit Server VM 21.0.13.0.3+5-LTS)
+
+JMH settings:
+
+- QuadMathBench: 2 forks, warmup 3 × 1 s, measurement 3 × 1 s, -Xms2g -Xmx2g
+
+How to read:
+
+- Times are in nanoseconds per operation. A value is the median of the mean times of the forks (separate runs of the JVM).
+- ± is the half-range of the fork means, (max - min) / 2: how much the value may differ from run to run.
+- A fork whose mean differs from the median by more than 5% is an outlier (e.g. the JIT compiled the code differently in that run): it is not included in ±, the value is marked with *, and the fork is listed below the table.
+
+Other benchmarks
+
+QuadMathBench.asin
+
+Fork 1
+	Score, ns/op
+Iteration 1	855
+Iteration 2	872
+Iteration 3	856
+Mean	861
+Min	855
+Max	872
+
+Fork 2
+	Score, ns/op
+Iteration 1	865
+Iteration 2	860
+Iteration 3	852
+Mean	859
+Min	852
+Max	865
+
+All forks
+	Score, ns/op
+Median of forks	860
+± (half-range)	1
+Outlier forks	
+JMH: mean	860
+JMH: error (99.9%)	21
+
+QuadMathBench.atan
+
+Fork 1
+	Score, ns/op
+Iteration 1	503
+Iteration 2	520
+Iteration 3	509
+Mean	511
+Min	503
+Max	520
+
+Fork 2
+	Score, ns/op
+Iteration 1	535
+Iteration 2	523
+Iteration 3	522
+Mean	527
+Min	522
+Max	535
+
+All forks
+	Score, ns/op
+Median of forks	519
+± (half-range)	8
+Outlier forks	
+JMH: mean	519
+JMH: error (99.9%)	31
+
+QuadMathBench.cbrt
+
+Fork 1
+	Score, ns/op
+Iteration 1	290
+Iteration 2	287
+Iteration 3	287
+Mean	288
+Min	287
+Max	290
+
+Fork 2
+	Score, ns/op
+Iteration 1	286
+Iteration 2	285
+Iteration 3	286
+Mean	286
+Min	285
+Max	286
+
+All forks
+	Score, ns/op
+Median of forks	287
+± (half-range)	1
+Outlier forks	
+JMH: mean	287
+JMH: error (99.9%)	5
+
+QuadMathBench.cos
+
+Fork 1
+	Score, ns/op
+Iteration 1	479
+Iteration 2	478
+Iteration 3	477
+Mean	478
+Min	477
+Max	479
+
+Fork 2
+	Score, ns/op
+Iteration 1	478
+Iteration 2	481
+Iteration 3	480
+Mean	480
+Min	478
+Max	481
+
+All forks
+	Score, ns/op
+Median of forks	479
+± (half-range)	1
+Outlier forks	
+JMH: mean	479
+JMH: error (99.9%)	4
+
+QuadMathBench.exp
+
+Fork 1
+	Score, ns/op
+Iteration 1	276
+Iteration 2	281
+Iteration 3	280
+Mean	279
+Min	276
+Max	281
+
+Fork 2
+	Score, ns/op
+Iteration 1	276
+Iteration 2	281
+Iteration 3	276
+Mean	277
+Min	276
+Max	281
+
+All forks
+	Score, ns/op
+Median of forks	278
+± (half-range)	1
+Outlier forks	
+JMH: mean	278
+JMH: error (99.9%)	7
+
+QuadMathBench.fma
+
+Fork 1
+	Score, ns/op
+Iteration 1	47.3
+Iteration 2	47.2
+Iteration 3	46.8
+Mean	47.1
+Min	46.8
+Max	47.3
+
+Fork 2
+	Score, ns/op
+Iteration 1	46.9
+Iteration 2	47.0
+Iteration 3	46.9
+Mean	46.9
+Min	46.9
+Max	47.0
+
+All forks
+	Score, ns/op
+Median of forks	47.0
+± (half-range)	0.1
+Outlier forks	
+JMH: mean	47.0
+JMH: error (99.9%)	0.6
+
+QuadMathBench.hypot
+
+Fork 1
+	Score, ns/op
+Iteration 1	127
+Iteration 2	127
+Iteration 3	127
+Mean	127
+Min	127
+Max	127
+
+Fork 2
+	Score, ns/op
+Iteration 1	129
+Iteration 2	127
+Iteration 3	127
+Mean	127
+Min	127
+Max	129
+
+All forks
+	Score, ns/op
+Median of forks	127
+± (half-range)	0
+Outlier forks	
+JMH: mean	127
+JMH: error (99.9%)	2
+
+QuadMathBench.log
+
+Fork 1
+	Score, ns/op
+Iteration 1	358
+Iteration 2	357
+Iteration 3	359
+Mean	358
+Min	357
+Max	359
+
+Fork 2
+	Score, ns/op
+Iteration 1	359
+Iteration 2	363
+Iteration 3	362
+Mean	361
+Min	359
+Max	363
+
+All forks
+	Score, ns/op
+Median of forks	359
+± (half-range)	2
+Outlier forks	
+JMH: mean	359
+JMH: error (99.9%)	6
+
+QuadMathBench.pow
+
+Fork 1
+	Score, ns/op
+Iteration 1	1344
+Iteration 2	1326
+Iteration 3	1334
+Mean	1334
+Min	1326
+Max	1344
+
+Fork 2
+	Score, ns/op
+Iteration 1	1344
+Iteration 2	1345
+Iteration 3	1353
+Mean	1347
+Min	1344
+Max	1353
+
+All forks
+	Score, ns/op
+Median of forks	1341
+± (half-range)	7
+Outlier forks	
+JMH: mean	1341
+JMH: error (99.9%)	27
+
+QuadMathBench.powSmallInteger
+
+Fork 1
+	Score, ns/op
+Iteration 1	103
+Iteration 2	103
+Iteration 3	102
+Mean	103
+Min	102
+Max	103
+
+Fork 2
+	Score, ns/op
+Iteration 1	106
+Iteration 2	106
+Iteration 3	107
+Mean	106
+Min	106
+Max	107
+
+All forks
+	Score, ns/op
+Median of forks	105
+± (half-range)	2
+Outlier forks	
+JMH: mean	105
+JMH: error (99.9%)	6
+
+QuadMathBench.sin
+
+Fork 1
+	Score, ns/op
+Iteration 1	478
+Iteration 2	478
+Iteration 3	475
+Mean	477
+Min	475
+Max	478
+
+Fork 2
+	Score, ns/op
+Iteration 1	478
+Iteration 2	483
+Iteration 3	481
+Mean	481
+Min	478
+Max	483
+
+All forks
+	Score, ns/op
+Median of forks	479
+± (half-range)	2
+Outlier forks	
+JMH: mean	479
+JMH: error (99.9%)	8
+
+QuadMathBench.tan
+
+Fork 1
+	Score, ns/op
+Iteration 1	659
+Iteration 2	658
+Iteration 3	654
+Mean	657
+Min	654
+Max	659
+
+Fork 2
+	Score, ns/op
+Iteration 1	666
+Iteration 2	670
+Iteration 3	675
+Mean	671
+Min	666
+Max	675
+
+All forks
+	Score, ns/op
+Median of forks	664
+± (half-range)	7
+Outlier forks	
+JMH: mean	664
+JMH: error (99.9%)	23
+

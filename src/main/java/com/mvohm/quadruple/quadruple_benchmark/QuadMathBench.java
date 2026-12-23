@@ -29,7 +29,7 @@ import com.mvohm.quadruple.Quadruple;
  * <p>The arguments are random, with all the 128 bits of the mantissa, in the ranges typical for each function
  * (e.g. {@code -20 < x < 20} for {@code exp} and {@code sin}, {@code e^-20 < x < e^20} for {@code log});
  * as in {@link QuadShuffledBench}, they are taken in a different order in each invocation,
- * and the pairs of arguments of {@code pow} are combined differently.
+ * and the pairs (triples) of arguments of {@code pow}, {@code hypot} and {@code fma} are combined differently.
  *
  * <p>This class is not compiled for the previous versions of Quadruple, see the {@code before-1.4}
  * and {@code before-1.6} profiles in pom.xml, so no other class may refer to it.
@@ -50,7 +50,7 @@ public class QuadMathBench {
   private Quadruple[] moderate;
   /** Within {@code (e^-20, e^20)}: arguments of log and the bases of pow */
   private Quadruple[] positive;
-  /** Within {@code (-1, 1)}: arguments of asin */
+  /** Within {@code (-1, 1)}: arguments of asin, the addends of fma */
   private Quadruple[] unit;
   /** 2, 3 or 4: integer exponents of pow */
   private long[] smallIntegers;
@@ -82,6 +82,29 @@ public class QuadMathBench {
   private int nextShift()  { return shift = shift + QuadShuffledBench.SHIFT_STEP & MASK; }
 
   private int nextStride() { return stride = stride + QuadShuffledBench.STRIDE_STEP & MASK; }
+
+  /** {@code fma(a, b, c)}: the product of values of different magnitudes, plus a value within (-1, 1) */
+  @Benchmark @OperationsPerInvocation(SIZE)
+  public void fma(Blackhole bh) {
+    final int shift = nextShift(), stride = nextStride();
+    for (int i = 0; i < SIZE; i++)
+      bh.consume(QuadMath.fma(positive[i], moderate[i + shift & MASK], unit[i * stride & MASK]));
+  }
+
+  /** {@code hypot(x, y)}: the exponents of x and y differ by up to about 30 */
+  @Benchmark @OperationsPerInvocation(SIZE)
+  public void hypot(Blackhole bh) {
+    final int shift = nextShift();
+    for (int i = 0; i < SIZE; i++)
+      bh.consume(QuadMath.hypot(positive[i], moderate[i + shift & MASK]));
+  }
+
+  @Benchmark @OperationsPerInvocation(SIZE)
+  public void cbrt(Blackhole bh) {
+    final int stride = nextStride();
+    for (int i = 0; i < SIZE; i++)
+      bh.consume(QuadMath.cbrt(moderate[i * stride & MASK]));
+  }
 
   @Benchmark @OperationsPerInvocation(SIZE)
   public void exp(Blackhole bh) {
