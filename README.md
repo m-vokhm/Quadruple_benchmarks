@@ -93,15 +93,16 @@ as the heap fills up (with 4 GB, about 80% of it is taken by live data).
 
 ## Building
 
-Requires Java 17+ and Maven. The version of `Quadruple` is set by the `quadruple.version` property (default 1.4.0);
+Requires Java 17+ and Maven. The version of `Quadruple` is set by the `quadruple.version` property (default 1.7.1);
 it is taken from the local Maven repository, so a version not published to Maven Central
 must first be installed there with `mvn install` in the Quadruple project.
 
-    mvn clean package                              # -> target/benchmarks-1.4.0.jar
+    mvn clean package                              # -> target/benchmarks-1.7.1.jar
     mvn clean package -Dquadruple.version=1.3.1 -P before-1.4   # -> target/benchmarks-1.3.1.jar
 
 The versions before 1.4.0 don't have the class `QuadValue`, so the profile `before-1.4` excludes its benchmark
-(`run.sh` activates it by itself). The name of the jar includes the version of `Quadruple`, so jars for different versions can coexist.
+(and that of `QuadMath`); the versions before 1.6.0 don't have all the functions of `QuadMath` measured here,
+so the profile `before-1.6` excludes `QuadMathBench` (`run.sh` activates the right profile by itself). The name of the jar includes the version of `Quadruple`, so jars for different versions can coexist.
 
 ## Running
 
@@ -296,7 +297,7 @@ Each run made by `run.sh` (or `RunBenchmarks`) is saved into `runs/<YYYY_MM_DD>/
 
 The directory `results/` contains the full results for each release of Quadruple, starting from 1.2.1,
 in `results/<version>/<version>_full.*` (for 1.4.0, only `1.4.0_shuffled.*`, since the code of `Quadruple` that the other
-benchmarks measure is the same as in 1.3.1; for 1.6.1, only `1.6.1_math.*`, the functions of `QuadMath`). Some of them are assembled from several runs, where a benchmark was
+benchmarks measure is the same as in 1.3.1; for 1.6.1, only `1.6.1_math.*`, the functions of `QuadMath`; 1.7.0 has a full run again, on Java 21, where the jar of Quadruple is a multi-release one). Some of them are assembled from several runs, where a benchmark was
 taken from a run of another version if the code it measures is the same in both; `SOURCES.md` in each directory
 tells which run each benchmark is from. All the results there were obtained with the same benchmarks
 on the same machine and can be compared with each other, except for the times of `BigDecimal`: before 1.3.0

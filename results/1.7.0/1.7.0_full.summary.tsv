@@ -1,0 +1,170 @@
+Quadruple 1.7.0 benchmarks: summary
+
+Source: 1.7.0_full_1453.json
+
+Quadruple version: 1.7.0
+Date: 2026-12-22T14:53:55+02:00
+Benchmarks commit: f84bee4
+Run: -e Size16M -prof gc -prof com.mvohm.quadruple.quadruple_benchmark.CpuTimeProfiler
+Cooling: warm-up run; cool down to 50 °C before each benchmark; at most 4 forks in a row (more in groups, cooling down before each); if the CPU slows down (a fork's frequency > 3 % below the best), up to 2 retries after cooling down to 48 and 47 °C (none with 3 or more busy cores)
+
+CPU: AMD Ryzen 7 170 with Radeon Graphics
+CPU(s):                                  16
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+CPU max MHz:                             4830.6001
+L1d cache:                               256 KiB (8 instances)
+L2 cache:                                4 MiB (8 instances)
+L3 cache:                                16 MiB (1 instance)
+
+CPU freq: driver amd-pstate-epp, governor powersave, EPP balance_performance, power profile "balanced", on AC power
+Memory: 14.9 GiB
+OS: Ubuntu 24.04.5 LTS, kernel 7.0.0-42-generic
+
+openjdk version "21.0.13.0.3" 2026-10-24 LTS
+OpenJDK Runtime Environment (build 21.0.13.0.3+5-LTS)
+OpenJDK 64-Bit Server VM (build 21.0.13.0.3+5-LTS, mixed mode, sharing)
+
+JMH 1.37, JDK 21.0.13.0.3 (OpenJDK 64-Bit Server VM 21.0.13.0.3+5-LTS)
+
+JMH settings:
+
+- BigDecimalArithmeticBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+- BigDecimalConversionBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+- BigDecimalParseBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+- BigDecimalShuffledBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+- ConversionBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+- LargeArrayBench.Size4K: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+- LargeArrayBench.Size4M: 3 forks, warmup 3 × 1 s, measurement 5 × 1 s, -Xms4g -Xmx4g
+- LargeArrayBench.Size8M: 3 forks, warmup 3 × 1 s, measurement 5 × 1 s, -Xms8g -Xmx8g
+- LargeArrayBench.Size8M_Heap4G: 3 forks, warmup 3 × 1 s, measurement 5 × 1 s, -Xms4g -Xmx4g
+- LargeArrayBench.Size8M_Heap5G: 3 forks, warmup 3 × 1 s, measurement 5 × 1 s, -Xms5g -Xmx5g
+- LargeArrayBench.Size8M_Heap6G: 3 forks, warmup 3 × 1 s, measurement 5 × 1 s, -Xms6g -Xmx6g
+- ParseBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+- QuadArithmeticBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+- QuadMathBench: 2 forks, warmup 3 × 1 s, measurement 3 × 1 s, -Xms2g -Xmx2g
+- QuadShuffledBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+- QuadValueShuffledBench: 3 forks, warmup 5 × 1 s, measurement 5 × 1 s, -Xms2g -Xmx2g
+
+How to read:
+
+- Times are in nanoseconds per operation. A value is the median of the mean times of the forks (separate runs of the JVM).
+- ± is the half-range of the fork means, (max - min) / 2: how much the value may differ from run to run.
+- A fork whose mean differs from the median by more than 5% is an outlier (e.g. the JIT compiled the code differently in that run): it is not included in ±, the value is marked with *, and the fork is listed below the table.
+- BD/Q is the time of BigDecimal divided by the time of Quadruple (of its instance form for arithmetic): how many times Quadruple is faster.
+- Arithmetic and conversions use the NORMAL data set only; all the data sets are in the details.
+- Operands repeated: the same 4096 pairs over and over, the branch predictor of the CPU memorizes them. Operands shuffled: the pairs are always new, as in most of real calculations.
+- Large arrays: clock is the wall-clock time; total CPU is the CPU time of all the threads of the JVM, including the garbage collector, i.e. clock × the number of busy cores.
+
+Time, ns/op
+
+Arithmetic, operands repeated
+Operation	Quad. instance	±		Quad. static	±		BigDecimal	±		BD/Q
+add	9.92	0.07		11.2	0.0		185	1		19
+subtract	10.2	0.0		11.1	0.1		190	1		19
+multiply	14.2	0.1		15.1	0.1		183	6		13
+divide	25.4	0.0		25.8	0.2		188	2		7.4
+sqrt	15.6	0.1		16.2	0.1		2301	3		148
+
+Arithmetic, operands shuffled
+Operation	Quad. instance	±		Quad. static	±		QuadValue	±		BigDecimal	±		BD/Q
+add	12.9	0.1		12.8	0.2		13.7	0.1		185	2		14
+subtract	13.3	0.0		13.0	0.0		13.9	0.1		189	2		14
+multiply	14.8	0.1		15.4	0.0		15.2	0.1		186	4		13
+divide	25.0	0.1		26.0	0.1		27.8	0.1		187	3		7.5
+sqrt	18.0	0.1		17.7	0.1		20.9	0.1		2357	17		131
+
+Conversions
+Operation	Quadruple	±		BigDecimal	±		BD/Q
+assign(long)	1.12	0.01		3.69	0.02		3.3
+assign(double)	1.60	0.03		1023	11		640
+assign(double), subnormal	1.51	0.02		—			
+assign(BigDecimal), ~100 digits	235	1		—			
+assign(BigDecimal), up to 19 digits	52.8	0.1		—			
+doubleValue()	3.23	0.04		134	1		42
+bigDecimalValue()	189	1		—			
+toString()	144	1		431	7		3.0
+BigDecimal counterparts: assign(long) -- BigDecimal.valueOf(long); assign(double) -- new BigDecimal(double, MathContext(38)); doubleValue(), toString() -- the same methods of BigDecimal, on values rounded to 38 digits.
+
+Parsing: assign(String) / new BigDecimal(String, MathContext(38))
+Mantissa	Quadruple	±		BigDecimal	±		BD/Q
+20 digits	127	3		111	0		0.87
+40 digits	177	1		252	5		1.4
+80 digits	273	3		537	7		2.0
+
+Memory allocated on the heap, bytes/op
+
+Arithmetic
+Operation	Quad. instance	Quad. static	QuadValue	BigDecimal
+add	0	40	40	501
+subtract	0	40	40	581
+multiply	0	40	40	448
+divide	0	40	80	408
+sqrt	0	40	80	6002
+
+Conversions
+Operation	Quadruple	BigDecimal
+assign(long)	0	39
+assign(double)	0	3106
+assign(double), subnormal	0	—
+assign(BigDecimal), ~100 digits	394	—
+assign(BigDecimal), up to 19 digits	256	—
+doubleValue()	0	397
+bigDecimalValue()	514	—
+toString()	312	1636
+
+Parsing
+Mantissa	Quadruple	BigDecimal
+20 digits	0	258
+40 digits	0	528
+80 digits	0	848
+
+Arithmetic over large arrays, ns/op
+
+4K elements (heap 2 GB)
+	Quad. instance			Quad. static			BigDecimal			BD/Q	
+Operation	clock		total CPU	clock		total CPU	clock		total CPU	clock	total CPU
+add	9.86		9.88	12.8		13.2	182		186	18	19
+subtract	10.5		10.5	12.9		13.2	194		200	18	19
+multiply	13.4		13.5	17.2		17.7	183		187	14	14
+divide	25.4		25.4	28.0		28.5	188		192	7.4	7.5
+
+4M elements (heap 4 GB)
+	Quad. instance			Quad. static			BigDecimal			BD/Q	
+Operation	clock		total CPU	clock		total CPU	clock		total CPU	clock	total CPU
+add	14.1		14.2	14.8		19.9	212		619	15	44
+subtract	14.2		14.2	14.8		20.0	220		673	15	47
+multiply	15.4		15.4	17.6		22.9	212		625	14	41
+divide	26.2		26.2	29.3		35.5	221		658	8.4	25
+
+8M elements (heap 8 GB)
+	Quad. instance			Quad. static			BigDecimal			BD/Q	
+Operation	clock		total CPU	clock		total CPU	clock		total CPU	clock	total CPU
+add	14.3		14.3	20.5		23.8	214		669	15	47
+subtract	14.2		14.1	20.1		23.3	221		684	16	48
+multiply	15.5		15.5	24.6		28.6	222		712	14	46
+divide	26.1		26.1	39.8		55.2	223		682	8.5	26
+
+BigDecimal on 8M elements with different heap sizes
+	heap 8 GB			heap 6 GB			heap 5 GB			heap 4 GB		
+Operation	clock		total CPU	clock		total CPU	clock		total CPU	clock		total CPU
+add	214		669	219		738	222		832	231		982
+subtract	221		684	228		803	231		864	243		1062
+multiply	222		712	226		732	230		842	245	*	1076
+divide	223		682	229		745	233		852	244		1011
+* multiply, heap 4 GB: fork 1 of 3: 231 ns/op (-6%)
+
+Other benchmarks
+
+Benchmark	Score	±		Unit
+QuadMathBench.asin	844	3		ns/op
+QuadMathBench.atan	499	4		ns/op
+QuadMathBench.cos	479	2		ns/op
+QuadMathBench.exp	271	1		ns/op
+QuadMathBench.log	349	0		ns/op
+QuadMathBench.pow	1308	1		ns/op
+QuadMathBench.powSmallInteger	101	0		ns/op
+QuadMathBench.sin	472	0		ns/op
+QuadMathBench.tan	655	5		ns/op
+
