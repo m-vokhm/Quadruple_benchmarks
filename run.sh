@@ -4,8 +4,10 @@
 # (see RunBenchmarks).
 #
 # Usage: ./run.sh [-Q <Quadruple version>] [JMH options and benchmark names]
-#   -Q  the version of Quadruple to test (must be in the local Maven repository);
-#       by default, the version set in pom.xml. The jar for it is built if it does not exist.
+#   -Q  the version of Quadruple to test (1.7.1 and later are taken from Maven Central, the earlier ones
+#       must be in the local Maven repository); by default, the version set in pom.xml.
+#       The jar for it is built if it does not exist.
+# On Windows, use run.cmd.
 # Options for RunBenchmarks itself (system properties, see Cooling) go into JAVA_OPTS, e.g.
 #   JAVA_OPTS="-Dcooling=off" ./run.sh ParseBench
 # Examples:
@@ -38,7 +40,12 @@ if [[ ! -f "$jar" ]]; then
   if (( ${#profile[@]} )); then
     rm -rf target/classes target/generated-sources  # There may be classes that use QuadValue or QuadMath
   fi
-  mvn -q package -Dquadruple.version="$version" "${profile[@]}"
+  coords=()
+  # Maven Central has the versions from 1.7.1, the earlier ones exist only under the old coordinates
+  if older_than 1.7.1; then
+    coords=(-Dquadruple.groupId=com.mvohm.quadruple -Dquadruple.artifactId=Quadruple)
+  fi
+  mvn -q package -Dquadruple.version="$version" "${profile[@]}" "${coords[@]}"
 fi
 
 exec java ${JAVA_OPTS:-} -cp "$jar" com.mvohm.quadruple.quadruple_benchmark.RunBenchmarks "$@"

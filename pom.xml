@@ -47,6 +47,10 @@ THE POSSIBILITY OF SUCH DAMAGE.
     <jmh.version>1.37</jmh.version>
     <!-- The Quadruple version to benchmark; override with -Dquadruple.version=... -->
     <quadruple.version>1.7.1</quadruple.version>
+    <!-- The coordinates of Quadruple in Maven Central (from 1.7.1). The earlier versions exist only under the old ones,
+         -Dquadruple.groupId=com.mvohm.quadruple -Dquadruple.artifactId=Quadruple (run.sh and run.cmd set them by themselves) -->
+    <quadruple.groupId>io.github.m-vokhm</quadruple.groupId>
+    <quadruple.artifactId>quadruple</quadruple.artifactId>
     <uberjar.name>benchmarks-${quadruple.version}</uberjar.name>
   </properties>
 
@@ -69,8 +73,8 @@ THE POSSIBILITY OF SUCH DAMAGE.
       <version>2.11.0</version>
     </dependency>
     <dependency>
-      <groupId>com.mvohm.quadruple</groupId>
-      <artifactId>Quadruple</artifactId>
+      <groupId>${quadruple.groupId}</groupId>
+      <artifactId>${quadruple.artifactId}</artifactId>
       <version>${quadruple.version}</version>
     </dependency>
   </dependencies>

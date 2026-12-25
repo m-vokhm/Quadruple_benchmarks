@@ -93,16 +93,20 @@ as the heap fills up (with 4 GB, about 80% of it is taken by live data).
 
 ## Building
 
-Requires Java 17+ and Maven. The version of `Quadruple` is set by the `quadruple.version` property (default 1.7.1);
-it is taken from the local Maven repository, so a version not published to Maven Central
-must first be installed there with `mvn install` in the Quadruple project.
+Requires Java 17+ and Maven. The version of `Quadruple` is set by the `quadruple.version` property (default 1.7.1).
+The versions from 1.7.1 on are taken from Maven Central (`io.github.m-vokhm:quadruple`); the earlier ones exist only
+under the old coordinates `com.mvohm.quadruple:Quadruple` and must first be installed to the local Maven repository,
+with `mvn install` in the Quadruple project or from the jars of its [releases](https://github.com/m-vokhm/Quadruple/releases)
+(`mvn install:install-file -Dfile=Quadruple-1.3.1.jar`). For them, the old coordinates are set by two more properties
+(`run.sh` and `run.cmd` do it by themselves):
 
     mvn clean package                              # -> target/benchmarks-1.7.1.jar
-    mvn clean package -Dquadruple.version=1.3.1 -P before-1.4   # -> target/benchmarks-1.3.1.jar
+    mvn clean package -Dquadruple.version=1.3.1 -Dquadruple.groupId=com.mvohm.quadruple \
+                      -Dquadruple.artifactId=Quadruple -P before-1.4   # -> target/benchmarks-1.3.1.jar
 
 The versions before 1.4.0 don't have the class `QuadValue`, so the profile `before-1.4` excludes its benchmark
 (and that of `QuadMath`); the versions before 1.6.0 don't have all the functions of `QuadMath` measured here,
-so the profile `before-1.6` excludes `QuadMathBench` (`run.sh` activates the right profile by itself). The name of the jar includes the version of `Quadruple`, so jars for different versions can coexist.
+so the profile `before-1.6` excludes `QuadMathBench` (`run.sh` and `run.cmd` activate the right profile by themselves). The name of the jar includes the version of `Quadruple`, so jars for different versions can coexist.
 
 ## Running
 
@@ -110,6 +114,9 @@ The simplest way is the script `run.sh`, which runs JMH and saves everything abo
 (see [Results](#results)):
 
     ./run.sh [-Q <Quadruple version>] [JMH options] [benchmarks]
+
+On Windows, the same is done by `run.cmd`, with the same arguments (`run.cmd -Q 1.3.1 QuadArithmeticBench`),
+but without the cooling of the CPU described below, which needs the sensors of Linux.
 
 `-Q` selects the version of `Quadruple` (by default the one in `pom.xml`); the jar for it is built if it does not exist.
 Everything else is passed to JMH. On Linux, the script also lets the CPU cool down to the same temperature before
